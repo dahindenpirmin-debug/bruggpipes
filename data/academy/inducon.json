@@ -1,0 +1,37 @@
+{
+ "title": "INDUCON: the induction-welded joint",
+ "order": 2,
+ "audience": "Installers, site supervisors and engineers",
+ "description": "Self-paced course on the INDUCON induction-welded joint casing for PREMANT: why and how it works, equipment, safety, joint and weld preparation, welding, testing and troubleshooting. Eight lessons with knowledge checks, a coil finder and a final test.",
+ "cover": "/academy/inducon/media/hero.jpg",
+ "product": "premant",
+ "source": "academy-inducon",
+ "summary": "8 lessons · coil finder · final test",
+ "modules": [],
+ "documents": [
+  {
+   "id": "docs/inducon-operating-instructions.pdf",
+   "title": "INDUCON Operating Instructions",
+   "description": "Welding generator WG-2.0: equipment, consumables, preparation, welding, inspection, error codes; metric",
+   "note": "18 pages · English",
+   "file": "/premant/docs/inducon-operating-instructions.pdf",
+   "download_name": "8_PRE_INDUCON Operating Instructions_2026 Feb.pdf"
+  },
+  {
+   "id": "docs/inducon-brochure.pdf",
+   "title": "INDUCON brochure",
+   "description": "Contactless induction welding for PE joint casings",
+   "note": "4 pages",
+   "file": "/premant/docs/inducon-brochure.pdf",
+   "download_name": "2_PRE_INDUCON Brochure_2025 Feb.pdf"
+  },
+  {
+   "id": "docs/technical-data-sheet-joints.pdf",
+   "title": "Technical Data Sheet Joints",
+   "description": "UNLINCON, LINCON, INDUCON, EWELCON: design, sizes, technical data",
+   "note": "4 pages · draft",
+   "file": "/premant/docs/technical-data-sheet-joints.pdf",
+   "download_name": "3_PRE_Technical Data Sheet Joints_2026 Nov.pdf"
+  }
+ ]
+}

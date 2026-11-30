@@ -37,6 +37,7 @@ document_fields: &document_fields
   - { label: File name for the download, name: download_name, widget: string, required: false, hint: '[Stage]_[Code]_[Document]_[Year Month].pdf, for example 3_CPX_Technical Data Sheet_2026 Nov.pdf' }
   - { label: 'Academy: installation library', name: library, widget: select, required: false, hint: 'Choose a category to list this item in the Academy installation library. Leave empty for everything else.', options: [ { label: 'General installation', value: general }, { label: 'End connections and fittings', value: connections }, { label: 'Joints, branches and casings', value: joints }, { label: 'Tools', value: tools } ] }
   - { label: Internal ID, name: id, widget: hidden }
+  - { label: Online course, name: course, widget: hidden }
 
 collections:
   - name: groups
@@ -85,6 +86,9 @@ collections:
         summary: '{{fields.title}}'
         fields: *document_fields
       - { label: Hand-built page, name: legacy, widget: hidden, default: false }
+      - { label: Summary line, name: summary, widget: string, required: false, hint: 'Shown on the course card instead of the video count, for example 8 lessons · final test' }
+      - { label: Product group, name: product, widget: hidden }
+      - { label: Hand-built course page, name: source, widget: hidden }
   - name: academy
     label: Academy courses
     label_singular: Course
@@ -115,3 +119,6 @@ collections:
         summary: '{{fields.title}}'
         fields: *document_fields
       - { label: Hand-built page, name: legacy, widget: hidden, default: false }
+      - { label: Summary line, name: summary, widget: string, required: false, hint: 'Shown on the course card instead of the video count, for example 8 lessons · final test' }
+      - { label: Product group, name: product, widget: hidden }
+      - { label: Hand-built course page, name: source, widget: hidden }

@@ -70,7 +70,9 @@ def build_extra():
     os.makedirs(SITE+'/academy',exist_ok=True); cards=''
     for n,(slug,A) in enumerate(sorted(ACADEMY.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])),1):
         M=items(A,'modules'); D=items(A,'documents')
-        cards+=f'<a class="card wide" href="{slug}/"><div class="pic"><img src="{e(A.get("cover") or "/media/logo.png")}" alt="{e(A["title"])}"></div><div class="txt"><span class="no">{n}</span><h3>{e(A["title"])}</h3><span class="tag">{e(A.get("audience") or "Course")}</span><ul><li>{e(A.get("description"))}</li><li>{len(M)} video modules'+(f' · {len(D)} documents' if D else '')+'</li></ul><span class="go">Open course</span></div></a>'
+        what=e(A.get('summary')) if A.get('summary') else f'{len(M)} video modules'
+        prod=GROUPS.get(A.get('product') or '',{}).get('name')
+        cards+=f'<a class="card wide" href="{slug}/"><div class="pic"><img src="{e(A.get("cover") or "/media/logo.png")}" alt="{e(A["title"])}"></div><div class="txt"><span class="no">{n}</span><h3>{e(A["title"])}</h3><span class="tag">{e(A.get("audience") or "Course")}</span>'+(f' <span class="tag heat">Part of {e(prod)}</span>' if prod else '')+f'<ul><li>{e(A.get("description"))}</li><li>{what}'+(f' · {len(D)} documents' if D else '')+'</li></ul><span class="go">Open course</span></div></a>'
     # installation library: every installation video and manual of the live product groups, by category
     CATS=[('general','General installation','Unloading, trench, laying and commissioning: the whole job for each system.'),('connections','End connections and fittings','Connecting the pipe ends to the building or plant pipework.'),('joints','Joints, branches and casings','Straight joints, T-branches, elbows and their insulation shells in the trench.'),('tools','Tools','Laying, unwinding and service tools.')]
     lib={k:[] for k,_,_ in CATS}
@@ -89,6 +91,7 @@ def build_extra():
         o=f'<li data-g="{slug}"><span class="tag">{e(name)}</span><div><b>{e(t)}</b><span>{e(desc)}</span></div><p class="act">'
         if v: o+=f'<a class="dl sm" href="/{slug}/?v={e(v["id"])}#installation">Video'+(f' · {e(v.get("duration"))}' if v.get('duration') else '')+'</a>'
         if d: n=e(d.get('download_name') or os.path.basename(d['file'])); o+=f'<a class="dl sm" href="{e(d["file"])}" target="_blank" rel="noopener" download="{n}">Manual (PDF)'+(f' · {e(d.get("note"))}' if d.get('note') and 'page' in d['note'] else '')+'</a>'
+        if d and d.get('course'): o+=f'<a class="dl sm solid" href="{e(d["course"])}">Online course</a>'
         return o+'</p></li>'
     nlib=sum(len(x) for x in lib.values())
     libhtml='<style>.lib{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}.lib li{display:grid;grid-template-columns:150px 1fr auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.lib .tag{justify-self:start}.lib b{display:block;font:700 16.5px var(--body)}.lib div span{font-size:14.5px;color:var(--grey)}.lib .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:0}.libcat{margin-top:44px}.libcat h3{font:700 22px var(--body);margin:0 0 4px}.libcat>p{color:var(--grey);margin:0;font-size:15px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.chips a{font:700 13px var(--body);padding:8px 12px;border:1.5px solid var(--blue);color:var(--blue);text-decoration:none}.chips a:hover{background:var(--blue);color:#fff}.chips i{font-style:normal}.chips{margin-top:14px}.libfilter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:26px}.libfilter span{font:700 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-right:6px}.libfilter button{font:700 13.5px var(--body);padding:9px 14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.libfilter button:hover{border-color:var(--blue)}.libfilter button.on{background:var(--blue);border-color:var(--blue);color:#fff}[hidden]{display:none!important}#libcount{margin:10px 0 0;min-height:1.4em}@media (max-width:760px){.lib li{grid-template-columns:1fr;gap:8px}.lib .act{justify-content:flex-start}}</style>'
@@ -128,6 +131,14 @@ def build_extra():
             js=[]; h=re.sub(r'<script>(.*?)</script>',lambda m:(js.append(m.group(1)),'')[1],h,flags=re.S)
             open(f'{SITE}/academy/{slug}/course.js','w',encoding='utf-8').write('"use strict";\n'+'\n'.join(js))
             h=h.replace('</body>','<script src="course.js" defer></script>\n</body>')
+        elif A.get('source') and os.path.exists(f'{SRC}/{A["source"]}.html'):
+            # hand-built self-training course (body from src/, script from src/<source>.js; same header, contact and footer as all pages)
+            body=open(f'{SRC}/{A["source"]}.html',encoding='utf-8').read().replace('<!--DOCS-->',doc_lists(D))
+            prod=GROUPS.get(A.get('product') or '',{}).get('name')
+            h=page(f'{A["title"]}: BRUGG Pipes Academy','../../',[('Academy','../'),('Lessons','#l1'),('Coil finder','#finder'),('Final test','#exam'),('Downloads','#documents')]+([(prod,f'../../{A["product"]}/')] if prod else []),body,'Training material based on the BRUGG INDUCON operating instructions (version 01, January 14, 2026). Metric values govern. It does not replace the hands-on training and certification required for INDUCON welding.',A.get('description') or A['title'])
+            if os.path.exists(f'{SRC}/{A["source"]}.js'):
+                open(f'{SITE}/academy/{slug}/course.js','w',encoding='utf-8').write('"use strict";\n'+open(f'{SRC}/{A["source"]}.js',encoding='utf-8').read())
+                h=h.replace('</body>','<script src="course.js" defer></script>\n</body>')
         else:
             body=_hero(f'<a href="../../">Products</a> / <a href="../">Academy</a> / <b>{e(A["title"])}</b>','BRUGG Pipes Academy',A['title'],A.get('description'),A.get('cover'),A['title'],'<a class="btn solid" href="#modules">Start</a>')+'</header>\n<main>'
             body+=f'<section id="modules"><div class="wrap"><p class="eyebrow">Modules</p><h2>{len(M)} video modules.</h2>{_figs(M)}</div></section>'
