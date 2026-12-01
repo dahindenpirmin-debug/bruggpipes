@@ -138,7 +138,7 @@ def build_extra():
             h=page(f'{A["title"]}: BRUGG Pipes Academy','../../',[('Academy','../'),('Modules','#m1'),('Certification test','#test'),('Downloads','#documents')]+([(prod,f'../../{A["product"]}/')] if prod else []),body,'Training material based on the BRUGG INDUCON operating instructions (version 01, January 14, 2026). Metric values govern. The online test is the theory part of the INDUCON certification; welding additionally requires the hands-on training by BRUGG.',A.get('description') or A['title'])
             if os.path.exists(f'{SRC}/{A["source"]}.js'):
                 open(f'{SITE}/academy/{slug}/course.js','w',encoding='utf-8').write('"use strict";\n'+open(f'{SRC}/{A["source"]}.js',encoding='utf-8').read())
-                h=h.replace('</body>','<script src="course.js" defer></script>\n<script src="/assets/zoom.js" defer></script>\n</body>')
+                h=h.replace('</body>','<script src="course.js" defer></script>\n</body>')
         else:
             body=_hero(f'<a href="../../">Products</a> / <a href="../">Academy</a> / <b>{e(A["title"])}</b>','BRUGG Pipes Academy',A['title'],A.get('description'),A.get('cover'),A['title'],'<a class="btn solid" href="#modules">Start</a>')+'</header>\n<main>'
             body+=f'<section id="modules"><div class="wrap"><p class="eyebrow">Modules</p><h2>{len(M)} video modules.</h2>{_figs(M)}</div></section>'
