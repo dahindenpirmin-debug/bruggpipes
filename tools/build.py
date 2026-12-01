@@ -138,7 +138,9 @@ for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0
     more.append(f'<a href="{slug}/#range">Sizes</a>' if legacy else '')
     if D: more.append(f'<a href="{slug}/#documents">Downloads</a>')
     for k2,G2 in GROUPS.items():
-        if G2.get('parent')==slug and G2.get('status')=='live': more.append(f'<a href="{k2}/">{e(G2["name"])}</a>')
+        if G2.get('parent')==slug and G2.get('status')=='live':
+            more.append(f'<a href="{k2}/">{e(G2["name"])} product page</a>')
+            if os.path.exists(f'{SITE}/academy/{k2}/index.html') or os.path.exists(f'{ROOT}/data/academy/{k2}.json'): more.append(f'<a href="academy/{k2}/">{e(G2["name"])} Academy page</a>')
     if os.path.exists(f'{SRC}/{slug}-sizing.html'): more.insert(0,f'<a href="{slug}/sizing.html">Sizing tool</a>'); more=[m for m in more if '#range' not in m]
     cards.append(f'<article class="card"><a class="pic" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="">{usa}</a>'
       f'<div class="txt">{tag}<h3><a href="{slug}/">{e(G["name"])}</a></h3><p class="line">{e(line)}</p><ul>'+''.join(f'<li>{e(b)}</li>' for b in (G.get('card_bullets') or []))+'</ul></div>'
