@@ -92,6 +92,33 @@ def footer(root,note):
 </div></div><div class="fbar"><div class="fwrap"><p class="fnote">{note}</p>{SOCIAL}</div></div></footer>'''
 def headtags(title,desc):
     return f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="BRUGG Pipes North America"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://bruggpipes-us.netlify.app/media/og.jpg"><link rel="stylesheet" href="/assets/chrome.css">'
+RANGE_CSS="""<style>
+details.rng{border-top:1px solid var(--line,#C9CED8);margin:0}details.rng:last-of-type{border-bottom:1px solid var(--line,#C9CED8)}
+details.rng>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font:700 19px/1.3 var(--body,Inter),sans-serif;color:var(--ink,#16181D)}
+details.rng>summary::-webkit-details-marker{display:none}
+details.rng>summary:hover span,details.rng>summary:focus-visible span{color:var(--blue,#293D91)}details.rng>summary:focus-visible{outline:2px solid var(--blue,#293D91);outline-offset:2px}
+details.rng>summary em{font:600 13.5px var(--body,Inter),sans-serif;font-style:normal;color:var(--grey,#4A5160);background:var(--tint,#EEF1F8);padding:4px 9px;white-space:nowrap}
+details.rng>summary:after{content:"";margin-left:auto;flex:0 0 auto;width:11px;height:11px;border-right:2.5px solid var(--blue,#293D91);border-bottom:2.5px solid var(--blue,#293D91);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
+details.rng[open]>summary:after{transform:rotate(-135deg)}details.rng>.scroll{margin:0 0 22px}
+.rng-all{display:flex;justify-content:flex-end;margin:26px 0 6px}.rng-all a{font:600 14px var(--body,Inter),sans-serif;color:var(--blue,#293D91);cursor:pointer;text-decoration:underline}
+@media print{details.rng>.scroll{display:block}}
+</style>"""
+def collapse_ranges(h):
+    """turn every size table in the Range section into a closed, expandable block (title + number of sizes)"""
+    m=re.search(r'<section id="range".*?</section>',h,re.S)
+    if not m: return h
+    sec=m.group(0)
+    def rep(t):
+        title,table=t.group(1),t.group(2)
+        body=re.search(r'<tbody>(.*?)</tbody>',table,re.S)
+        rows=len(re.findall(r'<tr',body.group(1) if body else table))-(0 if body else 1)
+        lbl=f'{rows} size{"s" if rows!=1 else ""}' if rows>0 else 'Table'
+        if re.search(r'accessor|connection|fitting|component',title,re.I): lbl=f'{rows} item{"s" if rows!=1 else ""}'
+        return f'<details class="rng"><summary><span>{title}</span><em>{lbl}</em></summary><div class="scroll">{table}</div></details>'
+    new,n=re.subn(r'<h3 class="sub">(.*?)</h3>\s*<div class="scroll">(<table.*?</table>)\s*</div>',rep,sec,flags=re.S)
+    if not n: return h
+    if n>1: new=new.replace('<details class="rng">','<p class="rng-all"><a href="#range" data-rng="toggle">Show all sizes</a></p><details class="rng">',1)
+    return h.replace(sec,new).replace('</head>',RANGE_CSS+'</head>',1)
 def restyle(h,root,active,title,desc,extra_tabs=()):
     """give a hand-built page the common header, section navigation and footer"""
     old=re.search(r'<nav class="tabs3".*?</nav>',h,re.S).group(0)
@@ -307,11 +334,13 @@ for p,t in TITLE.items():
     for t,tb in re.findall(r'<h3 class="sub"[^>]*>(.*?)</h3><div class="scroll">(<table[^>]*>.*?</table>)</div>',h,re.S):
         if html.unescape(t) in TABLES.get(p,{}): h=h.replace(tb,TABLES[p][html.unescape(t)])
     h=apply_group(h,GROUPS[p],p)
+    h=collapse_ranges(h)
     h=h.replace(' oncontextmenu="return false"','')
     js=[]
     h=re.sub(r'<script>(.*?)</script>',lambda m:(js.append(m.group(1)),'')[1],h,flags=re.S)
     if not os.path.exists(f'{SITE}/{p}/docs/guide-specification.docx'): h=re.sub(r'<li>(?:(?!</li>).)*guide-specification\.docx(?:(?!</li>).)*</li>','',h,flags=re.S)
     js.append('''(function(){var q=new URLSearchParams(location.search).get('v');if(!q)return;var t=document.querySelector('.tab[data-v="'+q.replace(/[^a-z0-9-]/g,'')+'"]');if(t)t.click();})();''')
+    if 'data-rng="toggle"' in h: js.append('''(function(){var a=document.querySelector('[data-rng="toggle"]');if(!a)return;var d=[].slice.call(document.querySelectorAll('details.rng'));function upd(){var o=d.every(function(x){return x.open});a.textContent=o?'Hide all sizes':'Show all sizes';}a.addEventListener('click',function(e){e.preventDefault();var o=!d.every(function(x){return x.open});d.forEach(function(x){x.open=o});upd();});d.forEach(function(x){x.addEventListener('toggle',upd)});})();''')
     open(f'{SITE}/{p}/product.js','w',encoding='utf-8').write('"use strict";\n'+'\n'.join(js))
     h=h.replace('src="media/logo.png"','src="/media/logo.png"')
     h=h.replace('</body>','<script src="product.js" defer></script>\n</body>')

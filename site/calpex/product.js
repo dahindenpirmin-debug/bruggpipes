@@ -22,3 +22,4 @@ dlp.then(function(d){ if(!d) return;
 
 
 (function(){var q=new URLSearchParams(location.search).get('v');if(!q)return;var t=document.querySelector('.tab[data-v="'+q.replace(/[^a-z0-9-]/g,'')+'"]');if(t)t.click();})();
+(function(){var a=document.querySelector('[data-rng="toggle"]');if(!a)return;var d=[].slice.call(document.querySelectorAll('details.rng'));function upd(){var o=d.every(function(x){return x.open});a.textContent=o?'Hide all sizes':'Show all sizes';}a.addEventListener('click',function(e){e.preventDefault();var o=!d.every(function(x){return x.open});d.forEach(function(x){x.open=o});upd();});d.forEach(function(x){x.addEventListener('toggle',upd)});})();
