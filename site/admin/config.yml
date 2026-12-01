@@ -86,9 +86,7 @@ collections:
         summary: '{{fields.title}}'
         fields: *document_fields
       - { label: Hand-built page, name: legacy, widget: hidden, default: false }
-      - { label: Summary line, name: summary, widget: string, required: false, hint: 'Shown on the course card instead of the video count, for example 8 lessons · final test' }
-      - { label: Product group, name: product, widget: hidden }
-      - { label: Hand-built course page, name: source, widget: hidden }
+      - { label: Parent product (accessory), name: parent, widget: hidden, required: false }
   - name: academy
     label: Academy courses
     label_singular: Course

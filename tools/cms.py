@@ -135,7 +135,7 @@ def build_extra():
             # hand-built self-training course (body from src/, script from src/<source>.js; same header, contact and footer as all pages)
             body=open(f'{SRC}/{A["source"]}.html',encoding='utf-8').read().replace('<!--DOCS-->',doc_lists(D))
             prod=GROUPS.get(A.get('product') or '',{}).get('name')
-            h=page(f'{A["title"]}: BRUGG Pipes Academy','../../',[('Academy','../'),('Lessons','#l1'),('Coil finder','#finder'),('Final test','#exam'),('Downloads','#documents')]+([(prod,f'../../{A["product"]}/')] if prod else []),body,'Training material based on the BRUGG INDUCON operating instructions (version 01, January 14, 2026). Metric values govern. It does not replace the hands-on training and certification required for INDUCON welding.',A.get('description') or A['title'])
+            h=page(f'{A["title"]}: BRUGG Pipes Academy','../../',[('Academy','../'),('Modules','#m1'),('Certification test','#test'),('Downloads','#documents')]+([(prod,f'../../{A["product"]}/')] if prod else []),body,'Training material based on the BRUGG INDUCON operating instructions (version 01, January 14, 2026). Metric values govern. The online test is the theory part of the INDUCON certification; welding additionally requires the hands-on training by BRUGG.',A.get('description') or A['title'])
             if os.path.exists(f'{SRC}/{A["source"]}.js'):
                 open(f'{SITE}/academy/{slug}/course.js','w',encoding='utf-8').write('"use strict";\n'+open(f'{SRC}/{A["source"]}.js',encoding='utf-8').read())
                 h=h.replace('</body>','<script src="course.js" defer></script>\n</body>')

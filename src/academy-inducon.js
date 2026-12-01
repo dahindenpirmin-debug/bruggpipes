@@ -1,79 +1,46 @@
 (function(){
-// ---- knowledge checks: answers stay in this window, nothing is stored or sent ----
-var lessons=['l1','l2','l3','l4','l5','l6','l7','l8'];
-function progress(){
-  var n=0;
-  lessons.forEach(function(l){
-    var z=document.querySelector('.quiz[data-quiz="'+l+'"]'); if(!z) return;
-    var all=z.querySelectorAll('.q').length, done=z.querySelectorAll('.q.done').length;
-    var a=document.querySelector('#toc a[data-l="'+l+'"]');
-    if(all&&done===all){n++; if(a) a.classList.add('done');}
-  });
-  var t=document.getElementById('progtxt'), b=document.getElementById('progbar');
-  if(t) t.textContent=n+' of '+lessons.length+' lessons checked';
-  if(b) b.style.width=Math.round(100*n/lessons.length)+'%';
-}
-document.querySelectorAll('.quiz').forEach(function(z){
-  var qs=z.querySelectorAll('.q'), sc=z.querySelector('.score');
-  qs.forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
-    if(q.classList.contains('done')) return; q.classList.add('done');
-    var c=q.dataset.c; q.dataset.r=(b.dataset.i===c)?'1':'0';
-    q.querySelectorAll('button').forEach(function(o){ if(o.dataset.i===c) o.classList.add('ok'); else if(o===b) o.classList.add('no'); o.setAttribute('aria-disabled','true'); });
-    var done=z.querySelectorAll('.q.done').length, right=z.querySelectorAll('.q[data-r="1"]').length;
-    if(sc) sc.textContent=right+' of '+qs.length+' correct'+(done<qs.length?' so far':'');
-    progress();
-    if(z.dataset.quiz==='exam'&&done===qs.length) exam(right,qs.length);
-  })})});
-});
-// ---- final test result and printable completion page ----
-function exam(right,all){
-  var r=document.getElementById('result'), pass=right>=8;
-  r.classList.add('show'); r.classList.toggle('fail',!pass);
-  document.getElementById('r-title').textContent=pass?'Passed: '+right+' of '+all+' correct':'Not yet: '+right+' of '+all+' correct';
-  document.getElementById('r-text').textContent=pass?'You have completed the online course. Next step: hands-on INDUCON training for your crew.':'You need 8 correct answers. Go back over the lessons and reload the page to try again.';
-  document.getElementById('r-print').hidden=!pass;
-  document.getElementById('c-score').textContent=right+' of '+all;
-  document.getElementById('c-date').textContent=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-}
-var rb=document.getElementById('r-btn');
-if(rb) rb.addEventListener('click',function(){
-  var n=(document.getElementById('r-name').value||'').trim();
-  document.getElementById('c-name').textContent=n||'Participant';
-  window.print();
-});
-// ---- coil finder: tables of the INDUCON operating instructions (metric values govern) ----
-var NPS={20:'¾',25:'1',32:'1¼',40:'1½',50:'2',65:'2½',80:'3',100:'4',125:'5',150:'6',200:'8',250:'10',300:'12',350:'14',400:'16',450:'18',500:'20',600:'24',700:'28',800:'32'};
-var UNO={20:[26.9,90,110,125],25:[33.7,90,110,125],32:[42.4,110,125,140],40:[48.3,110,125,140],50:[60.3,125,140,160],65:[76.1,140,160,180],80:[88.9,160,180,200],100:[114.3,200,225,250],125:[139.7,225,250,280],150:[168.3,250,280,315],200:[219.1,315,355,400],250:[273.0,400,450,500],300:[323.9,450,500,560],350:[355.6,500,560,630],400:[406.4,560,630,710],450:[457.2,630,710,800],500:[508.0,710,800,900],600:[610.0,800,900,1000],700:[711.0,900,1000,1100],800:[813.0,1000,1100,1200]};
-var DUO={25:[33.7,160],32:[42.4,180],40:[48.3,180],50:[60.3,225],65:[76.1,250],80:[88.9,280],100:[114.3,355],150:[168.3,500]};
-var COIL=[[90,110,'4004559'],[125,140,'4004561'],[160,180,'4004563'],[200,200,'4004564'],[225,225,'4004565'],[250,250,'4004566'],[280,280,'4004567'],[315,315,'4004568'],[355,355,'4004569'],[400,400,'4004570'],[450,450,'4004571'],[500,500,'4004572'],[560,560,'4004573'],[630,630,'4004554'],[670,670,'4004560'],[710,710,'4003593'],[800,800,'4004575'],[900,900,'4004576'],[1000,1000,'4004577'],[1200,1200,'4004578']];
-function inch(mm,d){return (mm/25.4).toFixed(d===undefined?2:d)+' in';}
-function fmt(mm){return mm.toLocaleString('en-US')+' mm';}
-var sys=document.getElementById('f-sys'), dn=document.getElementById('f-dn'), it=document.getElementById('f-it'), out=document.getElementById('f-out');
-if(!sys) return;
-function opt(sel,list){var v=sel.value; sel.innerHTML=''; list.forEach(function(x){var o=document.createElement('option'); o.value=x[0]; o.textContent=x[1]; sel.appendChild(o);}); if(list.some(function(x){return String(x[0])===v;})) sel.value=v;}
-function fill(){
-  var d=sys.value==='duo'?DUO:UNO;
-  opt(dn,Object.keys(d).map(Number).sort(function(a,b){return a-b}).map(function(k){return [k,(sys.value==='duo'?'2 × ':'')+'NPS '+NPS[k]+' (DN '+k+')'];}));
-  opt(it,sys.value==='duo'?[[2,'Series 2']]:[[1,'Series 1'],[2,'Series 2'],[3,'Series 3']]);
-  calc();
-}
-function li(k,v){return '<li><span>'+k+'</span><b>'+v+'</b></li>';}
-function calc(){
-  var duo=sys.value==='duo', row=(duo?DUO:UNO)[dn.value]; if(!row) return;
-  var D=duo?row[1]:row[Number(it.value)];
-  var c=COIL.filter(function(x){return D>=x[0]&&D<=x[1];})[0];
-  var band=D<=560?'Welding band 20: 0.79 in (20 mm)':'Welding band 30: 1.18 in (30 mm)';
-  var x=D<=315?'at least 0.79 in (20 mm)':'at least 1.18 in (30 mm)';
-  var h='<ul class="facts">'+li('Steel service pipe OD',inch(row[0])+' ('+row[0].toFixed(1)+' mm)'+(duo?', two pipes':''))
-    +li('Casing (jacket) OD',inch(D)+' ('+fmt(D)+')')
-    +li('Coil tool',c?(c[0]===c[1]?fmt(c[0]):fmt(c[0])+' to '+fmt(c[1]))+' · art. no. '+c[2]:'Ask BRUGG Pipes')
-    +li('Coil winding',D<=180?'Twice around the pipe, with spacer':'Once around the pipe')
-    +li('Welding band',band)
-    +li('Band distance from casing edge',x)
-    +li('PTFE and crepe tape',D>=710?'Not required':'2 layers PTFE, 6 to 8 layers crepe tape')
-    +li('Generator setting',duo?'8 (PREMANT DUO)':'IT '+it.value)+'</ul>';
-  out.innerHTML=h;
-}
-sys.addEventListener('change',fill); dn.addEventListener('change',calc); it.addEventListener('change',calc);
-fill(); progress();
+// ---- quick checks after each module: answers stay in this window ----
+var mods=['m1','m2','m3','m4','m5','m6'];
+function progress(){var n=0;mods.forEach(function(l){var z=document.querySelector('.quiz[data-quiz="'+l+'"]');if(!z)return;var all=z.querySelectorAll('.q').length,done=z.querySelectorAll('.q.done').length,a=document.querySelector('#toc a[data-l="'+l+'"]');if(all&&done===all){n++;if(a)a.classList.add('done');}});
+ var t=document.getElementById('progtxt'),b=document.getElementById('progbar');if(t)t.textContent=n+' of '+mods.length+' modules checked';if(b)b.style.width=Math.round(100*n/mods.length)+'%';}
+document.querySelectorAll('.quiz').forEach(function(z){var qs=z.querySelectorAll('.q'),sc=z.querySelector('.score');
+ qs.forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(q.classList.contains('done'))return;q.classList.add('done');var c=q.dataset.c;q.dataset.r=(b.dataset.i===c)?'1':'0';
+  q.querySelectorAll('button').forEach(function(o){if(o.dataset.i===c)o.classList.add('ok');else if(o===b)o.classList.add('no');o.setAttribute('aria-disabled','true');});
+  var done=z.querySelectorAll('.q.done').length,right=z.querySelectorAll('.q[data-r="1"]').length;if(sc)sc.textContent=right+' of '+qs.length+' correct'+(done<qs.length?' so far':'');progress();});});});});
+progress();
+// ---- certification test ----
+var POOL=[{"q": "What makes the INDUCON seam watertight?", "o": ["Hot-melt adhesive under the casing", "Butyl tape and shrink sleeves", "Casing and jacket fused into one material at the welding band", "Foam pressure"], "c": 2}, {"q": "Casing 13.98 in (355 mm): welding band and band distance?", "o": ["Band 20, at least 1.2 in (30 mm) from the edge", "Band 30, at least 0.8 in (20 mm)", "Band 20, at least 0.8 in (20 mm)", "Band 30, at least 1.2 in (30 mm)"], "c": 0}, {"q": "Which surface preparation is correct?", "o": ["Flap disc, then water", "Rotating wire brush, then alcohol", "Alcohol only, no abrading", "Clean, abrade with Scotch-Brite, clean again with alcohol"], "c": 3}, {"q": "The casing is at 131 °F (55 °C). What do you do?", "o": ["Weld now; the program compensates", "Wait until it is below 122 °F (50 °C), without coolants", "Cool it with a wet cloth", "Raise P2 by 10 %"], "c": 1}, {"q": "How many layers of PTFE and crepe tape go over the weld zone?", "o": ["1 PTFE, 2 crepe", "None below 710 mm", "2 PTFE, then 6 to 8 crepe", "4 PTFE, no crepe"], "c": 2}, {"q": "Where is the plug of the coil tool placed?", "o": ["On top, with at least 2.8 in (70 mm) clearance", "At the bottom of the pipe", "At the side, touching the trench wall", "It does not matter"], "c": 0}, {"q": "During the weld a colleague wants to adjust the coil. Allowed?", "o": ["Yes, if it is quick", "Yes, with gloves", "Only in the cooling phase", "No. The coil must not move while welding"], "c": 3}, {"q": "The display shows “ER” with the weld number. What does that mean?", "o": ["Welding still running", "The weld is faulty", "The generator is online", "The weld is OK"], "c": 1}, {"q": "Leak test of a finished joint?", "o": ["Water at 1.3 × design pressure", "None, the generator confirms the seam", "2.9 psi (0.2 bar) for 3 minutes, no drop, leak spray on the seams", "14.5 psi (1 bar) overnight"], "c": 2}, {"q": "Who may weld INDUCON joints on a project?", "o": ["Trained and certified installers, at least level L3", "Anyone who has passed this online test", "Any certified steel welder", "The site supervisor"], "c": 0}, {"q": "Casing OD 9.84 in (250 mm). Minimum distance of the welding band from the casing edge?", "o": ["0.79 in (20 mm)", "1.18 in (30 mm)", "Directly at the edge", "2.0 in (50 mm)"], "c": 0}, {"q": "What do you enter on the generator before the first weld of the day?", "o": ["Nothing, it starts automatically", "Your activation code and the daily report number", "The ambient temperature", "The pipe length"], "c": 1}, {"q": "How is the coil tool for a 6.30 in (160 mm) casing mounted?", "o": ["Once around the pipe", "It is not used at this size", "Twice around the pipe, with a heat-resistant spacer between the bands", "Two coils side by side"], "c": 2}, {"q": "When is the vent hole drilled?", "o": ["Before cleaning", "After welding", "After the leak test", "After shrinking the first end, before shrinking the second"], "c": 3}, {"q": "Which generator setting is used for PREMANT DUO?", "o": ["8", "IT 1", "4", "IT 3"], "c": 0}, {"q": "From which casing size are PTFE and crepe tape no longer needed?", "o": ["From 6.30 in (160 mm)", "From 27.95 in (710 mm)", "From 14.0 in (355 mm)", "They are always needed"], "c": 1}, {"q": "It starts to rain on site. What about the welding generator?", "o": ["Nothing, it is waterproof", "Cover it with the casing film", "Protect it: protection class IP 20 means no protection against water", "Switch to a higher power setting"], "c": 2}, {"q": "You have two welding generators on one job. How do you use them?", "o": ["Both ends of one casing at the same time", "Both on the same end", "One for welding, one as a spare power source", "One on the supply pipe, one on the return pipe"], "c": 3}, {"q": "The display shows error 10. What is the cause?", "o": ["Mains voltage outside 150 to 270 V AC", "Coil not on the band", "Aborted by user", "Generator too hot"], "c": 0}, {"q": "U.S. job site. Which power source is within the generator specification?", "o": ["Any 120 V outlet", "U.S. inverter generator plus 60/50 Hz frequency converter (230 V, 50 Hz output)", "A 240 V welder outlet at 60 Hz without approval", "A battery pack"], "c": 1}], N=15, PASS=12;
+var form=document.getElementById('regform'); if(!form) return;
+var $=function(id){return document.getElementById(id)};
+var st={}, attempt=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(s){['st-reg','st-q','st-res'].forEach(function(x){$(x).hidden=(x!==s)});$('exambox').scrollIntoView({behavior:'smooth',block:'start'});}
+function rid(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var r=new Uint32Array(8);crypto.getRandomValues(r);for(var i=0;i<8;i++)s+=c[r[i]%c.length];return 'IND-'+s;}
+['r-name','r-email','r-company','r-ok'].forEach(function(id){$(id).addEventListener('input',function(){$('r-err').textContent='';});});
+form.addEventListener('submit',function(ev){ev.preventDefault();var n=$('r-name').value.trim(),m=$('r-email').value.trim(),c=$('r-company').value.trim();
+ if(!n||!c||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('r-err').textContent='Please enter your full name, a valid email and your company.';return;}
+ if(!$('r-ok').checked){$('r-err').textContent='Please agree that your result is sent to BRUGG Pipes.';return;}
+ $('r-err').textContent='';start();});
+function start(){attempt++;st={items:shuffle(POOL).slice(0,N).map(function(x){var idx=shuffle(x.o.map(function(_,i){return i}));return {q:x.q,o:idx.map(function(i){return x.o[i]}),c:idx.indexOf(x.c),a:-1};}),i:0,started:new Date().toISOString()};render();show('st-q');}
+function render(){var it=st.items[st.i];$('q-count').textContent='Question '+(st.i+1)+' of '+N;$('q-bar').style.width=Math.round(100*(st.i+1)/N)+'%';$('q-text').textContent=it.q;
+ var box=$('q-opts');box.textContent='';it.o.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.textContent=t;if(it.a===j)b.classList.add('sel');b.setAttribute('aria-pressed',it.a===j?'true':'false');
+  b.addEventListener('click',function(){it.a=j;$('q-err').textContent='';render();});box.appendChild(b);});
+ $('q-back').hidden=(st.i===0);$('q-next').textContent=(st.i===N-1)?'Submit test':'Next';}
+$('q-next').addEventListener('click',function(){if(st.items[st.i].a<0){$('q-err').textContent='Please choose an answer.';return;}if(st.i<N-1){st.i++;render();}else finish();});
+$('q-back').addEventListener('click',function(){if(st.i>0){st.i--;$('q-err').textContent='';render();}});
+function restart(){if(st.items&&!st.sent&&!confirm('Restart the test? Your current answers are discarded.'))return;start();}
+$('q-restart').addEventListener('click',restart);$('res-restart').addEventListener('click',function(){st.sent=true;restart();});
+function finish(){var right=st.items.filter(function(x){return x.a===x.c}).length,pass=right>=PASS,id=rid(),now=new Date();
+ var lines=st.items.map(function(x,i){return (i+1)+'. '+(x.a===x.c?'RIGHT':'WRONG')+' | '+x.q+' | answer: '+x.o[x.a]+(x.a===x.c?'':' | correct: '+x.o[x.c]);});
+ var f=form.elements, n=$('r-name').value.trim(), co=$('r-company').value.trim();
+ f['result'].value=pass?'PASSED':'FAILED';f['score'].value=right+' of '+N+' ('+Math.round(100*right/N)+' %)';f['attempt'].value=String(attempt);f['started'].value=st.started;f['finished'].value=now.toISOString();f['certificate_id'].value=pass?id:'';f['answers'].value=lines.join('\n');
+ f['subject'].value='INDUCON test '+(pass?'PASSED':'FAILED')+': '+n+', '+co+' ('+right+'/'+N+')';
+ $('res-box').classList.toggle('fail',!pass);$('res-title').textContent=pass?'Passed: '+right+' of '+N+' correct':'Not passed: '+right+' of '+N+' correct';
+ $('res-text').textContent=pass?'Well done. BRUGG Pipes receives your result and contacts you about the hands-on training. Print your certificate for your records.':'You need '+PASS+' correct answers. Watch the modules again and restart the test; questions and answers are drawn again.';
+ $('res-print').hidden=!pass;$('c-name').textContent=n;$('c-company').textContent=co;$('c-score').textContent=right+' of '+N;$('c-date').textContent=now.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});$('c-id').textContent=id;
+ $('res-send').textContent='Sending your result to BRUGG Pipes ...';show('st-res');
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+ .then(function(r){if(!r.ok)throw new Error(r.status);st.sent=true;$('res-send').textContent='Your result has been sent to BRUGG Pipes.';})
+ .catch(function(){$('res-send').textContent='Your result could not be sent. Please email a screenshot of this page to sales.bpna@brugg.com.';});}
+$('res-print').addEventListener('click',function(){window.print();});
 })();

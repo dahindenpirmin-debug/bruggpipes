@@ -1,0 +1,104 @@
+{
+  "name": "INDUCON",
+  "order": 2,
+  "category": "heating",
+  "status": "live",
+  "parent": "premant",
+  "made_in_usa": false,
+  "card_image": "/inducon/media/hero.jpg",
+  "card_bullets": [
+    "Induction-welded joint casing for PREMANT",
+    "No wires leave the joint",
+    "Casing OD 3.5 to 47.2 in (90 to 1,200 mm)"
+  ],
+  "legacy": true,
+  "tagline": "INDUCON – Induction-Welded Joint Casing for PREMANT",
+  "description": "",
+  "hero_image": "/inducon/media/hero.jpg",
+  "key_figures": [
+    {
+      "value": "2 welds",
+      "label": "per joint, fused 360°"
+    },
+    {
+      "value": "0 wires",
+      "label": "leave the joint"
+    },
+    {
+      "value": "3.5–47.2 in",
+      "label": "casing OD (90–1,200 mm)"
+    },
+    {
+      "value": "19.8 lb",
+      "label": "welding generator (9 kg)"
+    }
+  ],
+  "videos": [
+    {
+      "id": "product",
+      "title": "INDUCON product video",
+      "description": "Advantages, function and why BRUGG",
+      "duration": "3:48 min",
+      "file": "/inducon/media/product.mp4",
+      "poster": "/inducon/media/poster-product.jpg"
+    }
+  ],
+  "documents": [
+    {
+      "id": "docs/usp.pdf",
+      "section": "",
+      "title": "USP Page",
+      "description": "Six reasons to specify INDUCON",
+      "note": "1 page",
+      "file": "/inducon/docs/usp.pdf",
+      "download_name": "1_PRE_INDUCON USP_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/brochure.pdf",
+      "section": "",
+      "title": "INDUCON brochure",
+      "description": "Contactless induction welding for PE joint casings (BRUGG original)",
+      "note": "4 pages",
+      "file": "/inducon/docs/brochure.pdf",
+      "download_name": "2_PRE_INDUCON Brochure_2025 Feb.pdf"
+    },
+    {
+      "id": "docs/technical-data-sheet.pdf",
+      "section": "",
+      "title": "Technical Data Sheet",
+      "description": "Joint casing, welding generator, coil tools, welding band, casing OD by pipe size, power supply",
+      "note": "4 pages · draft",
+      "file": "/inducon/docs/technical-data-sheet.pdf",
+      "download_name": "3_PRE_INDUCON Technical Data Sheet_2026 Dec.pdf"
+    },
+    {
+      "id": "/premant/docs/technical-data-sheet-joints.pdf",
+      "section": "",
+      "title": "Technical Data Sheet Joints (PREMANT)",
+      "description": "All PREMANT joint systems compared: UNLINCON, LINCON, INDUCON, EWELCON",
+      "note": "4 pages · draft",
+      "file": "/premant/docs/technical-data-sheet-joints.pdf",
+      "download_name": "3_PRE_Technical Data Sheet Joints_2026 Nov.pdf"
+    },
+    {
+      "id": "docs/installation-manual.pdf",
+      "section": "",
+      "title": "Installation Manual, U.S. edition",
+      "description": "Eight steps from cleaning to leak test, power supply, adjusting, error codes; U.S. units first",
+      "note": "6 pages",
+      "file": "/inducon/docs/installation-manual.pdf",
+      "download_name": "8_PRE_INDUCON Installation Manual_2026 Dec.pdf",
+      "library": "joints",
+      "course": "/academy/inducon/"
+    },
+    {
+      "id": "docs/operating-instructions.pdf",
+      "section": "",
+      "title": "Operating Instructions (BRUGG original)",
+      "description": "Welding generator WG-2.0, full factory instructions; metric",
+      "note": "18 pages",
+      "file": "/inducon/docs/operating-instructions.pdf",
+      "download_name": "8_PRE_INDUCON Operating Instructions_2026 Feb.pdf"
+    }
+  ]
+}

@@ -112,26 +112,6 @@
       "download_name": "3_PRE_Technical Data Sheet Joints_2026 Nov.pdf"
     },
     {
-      "id": "docs/inducon-brochure.pdf",
-      "section": "",
-      "title": "INDUCON brochure",
-      "description": "Contactless induction welding for PE joint casings",
-      "note": "4 pages",
-      "file": "/premant/docs/inducon-brochure.pdf",
-      "download_name": "2_PRE_INDUCON Brochure_2025 Feb.pdf"
-    },
-    {
-      "id": "docs/inducon-operating-instructions.pdf",
-      "section": "",
-      "title": "INDUCON Operating Instructions",
-      "description": "Welding generator WG-2.0: preparation, welding, leak test, error codes",
-      "note": "18 pages",
-      "file": "/premant/docs/inducon-operating-instructions.pdf",
-      "download_name": "8_PRE_INDUCON Operating Instructions_2026 Feb.pdf",
-      "library": "joints",
-      "course": "/academy/inducon/"
-    },
-    {
       "id": "docs/catalog-uno.pdf",
       "section": "",
       "title": "Catalog PREMANT UNO",

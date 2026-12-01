@@ -80,7 +80,7 @@ def subnav(tabs):
     return ('<nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span>'+''.join(f'<a href="{h}">{l}</a>' for l,h in a)+'</div></nav>') if a else ''
 SOCIAL='<p class="links social"><a href="https://www.facebook.com/bruggpipes" target="_blank" rel="noopener">Facebook</a><a href="https://www.youtube.com/c/BRUGGPipes" target="_blank" rel="noopener">YouTube</a><a href="https://www.bruggpipes.com/linkedin" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/bruggpipes" target="_blank" rel="noopener">Instagram</a><a href="https://twitter.com/BRUGG_Pipes" target="_blank" rel="noopener">X</a></p>'
 def footer(root,note):
-    live=[(k,G) for k,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])) if G.get('status')=='live']
+    live=[(k,G) for k,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])) if G.get('status')=='live' and not G.get('parent')]
     prods=''.join(f'<li><a href="{root}{k}/">{e(G["name"])}</a></li>' for k,G in live)
     x=' target="_blank" rel="noopener"'
     return f'''<footer class="site-footer"><div class="fwrap"><div class="fgrid">
@@ -125,6 +125,7 @@ SOC=''
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
     if G.get('status')!='live': continue   # products without a page are not shown
+    if G.get('parent'): continue   # accessories are reached from their parent product
     cat=G.get('category')=='cooling'; legacy=bool(G.get('legacy'))
     usa='<img class="usa" src="media/usa.png" alt="Made in USA">' if G.get('made_in_usa') else ''
     tag='<span class="tag">Cooling and cold water</span>' if cat else '<span class="tag heat">Heating</span>'
@@ -136,6 +137,8 @@ for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0
     if V: more.append(f'<a href="{slug}/#{"video" if legacy else "videos"}">Videos</a>')
     more.append(f'<a href="{slug}/#range">Sizes</a>' if legacy else '')
     if D: more.append(f'<a href="{slug}/#documents">Downloads</a>')
+    for k2,G2 in GROUPS.items():
+        if G2.get('parent')==slug and G2.get('status')=='live': more.append(f'<a href="{k2}/">{e(G2["name"])}</a>')
     if os.path.exists(f'{SRC}/{slug}-sizing.html'): more.insert(0,f'<a href="{slug}/sizing.html">Sizing tool</a>'); more=[m for m in more if '#range' not in m]
     cards.append(f'<article class="card"><a class="pic" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="">{usa}</a>'
       f'<div class="txt">{tag}<h3><a href="{slug}/">{e(G["name"])}</a></h3><p class="line">{e(line)}</p><ul>'+''.join(f'<li>{e(b)}</li>' for b in (G.get('card_bullets') or []))+'</ul></div>'
@@ -288,14 +291,16 @@ secs=[sec('uno','Single pipe','ARMOPEX UNO','Seven sizes in coils. Aramid-reinfo
 subpage('armopex','ARMOPEX by BRUGG Pipes: Sub-products','ARMOPEX – Flexible Pipe for Medium-Pressure District Heating','ARMOPEX','Pipe, connectors and installation.',cards,secs,d,'ARMOPEX pipes in the trench')
 
 # ---------- patch product pages ----------
-TITLE={'casaflex':'CASAFLEX by BRUGG Pipes','premant':'PREMANT by BRUGG Pipes','calpex':'CALPEX by BRUGG Pipes','armopex':'ARMOPEX by BRUGG Pipes','bioflex':'BIOFLEX by BRUGG Pipes','secon-x':'SECON-X by BRUGG Pipes','flexwell-hl':'FLEXWELL-HL by BRUGG Pipes'}
+TITLE={'casaflex':'CASAFLEX by BRUGG Pipes','premant':'PREMANT by BRUGG Pipes','calpex':'CALPEX by BRUGG Pipes','armopex':'ARMOPEX by BRUGG Pipes','bioflex':'BIOFLEX by BRUGG Pipes','secon-x':'SECON-X by BRUGG Pipes','flexwell-hl':'FLEXWELL-HL by BRUGG Pipes','inducon':'INDUCON by BRUGG Pipes'}
 for p,t in TITLE.items():
     h=rd(p); N=p.upper()
     h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+CSPMETA,1)
     h=re.sub(r'<title>.*?</title>',f'<title>{t}</title><link rel="icon" href="../media/logo.png">',h,count=1)
     h=h.replace('<a class="brand" href="#top">','<a class="brand" href="../">')
     h=h.replace('<a href="https://www.bruggpipes.com/us/products/" target="_blank" rel="noopener">All products</a>',f'<a href="../">All products</a><a href="../configurator/">Configurator</a><a href="../academy/">Academy</a><a href="https://brugg.partcommunity.com/3d-cad-models/sso/?languageIso=en" target="_blank" rel="noopener">CAD / BIM library</a>')
-    h=re.sub(r'<p class="crumb">.*?</p>',f'<p class="crumb"><a href="../" style="color:inherit">Products</a> / <b>{N}</b></p>',h,count=1,flags=re.S)
+    par=GROUPS[p].get('parent')
+    crumb=f'<a href="../" style="color:inherit">Products</a> / '+(f'<a href="../{par}/" style="color:inherit">{e(GROUPS[par]["name"])}</a> / <a href="../{par}/#inducon" style="color:inherit">Accessories</a> / ' if par else '')+f'<b>{N}</b>'
+    h=re.sub(r'<p class="crumb">.*?</p>',f'<p class="crumb">{crumb}</p>',h,count=1,flags=re.S)
     h=re.sub(r'(<a class="dl[^"]*" href="[^"]+" target="_blank" rel="noopener")( data-file="[^"]+" data-name="([^"]+)")',lambda m:f'{m.group(1)} download="{m.group(3)}"{m.group(2)}',h)
     for t,tb in re.findall(r'<h3 class="sub"[^>]*>(.*?)</h3><div class="scroll">(<table[^>]*>.*?</table>)</div>',h,re.S):
         if html.unescape(t) in TABLES.get(p,{}): h=h.replace(tb,TABLES[p][html.unescape(t)])
