@@ -15,4 +15,19 @@
   }
   setup('heatpick', '.hz', '.frow', 'svc', 's', 'heatmsg', 'Pick a service to see which system fits.', 'no standard system. Talk to us about your project: sales.bpna@brugg.com, +1 815 927 7355.');
   setup('fuelpick', '.fz', '.fr', 'media', 'm', 'fuelmsg', 'Pick a fuel to see which system fits.', 'on request.');
+  // switch between the two views of the overview: selection or product cards
+  var sw = document.getElementById('viewsw'), fi = document.getElementById('finder'), pr = document.getElementById('products');
+  if (sw && fi && pr) {
+    var wrap = sw.parentNode, tabs = sw.querySelectorAll('button');
+    var view = function (v, scroll) {
+      fi.hidden = v !== 'finder'; pr.hidden = v !== 'products'; wrap.classList.toggle('p', v === 'products');
+      tabs.forEach(function (b) { var on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      if (scroll) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    var fromHash = function (scroll) { var h = location.hash; if (h === '#products') view('products', scroll); else if (h === '#finder') view('finder', scroll); };
+    wrap.classList.add('js'); view(location.hash === '#products' ? 'products' : 'finder', false);
+    tabs.forEach(function (b) { b.addEventListener('click', function () { view(b.dataset.v, false); try { history.replaceState(null, '', '#' + b.dataset.v); } catch (e) {} }); });
+    window.addEventListener('hashchange', function () { fromHash(true); });
+    document.querySelectorAll('a[href="#products"],a[href="#finder"]').forEach(function (a) { a.addEventListener('click', function () { view(a.getAttribute('href').slice(1), true); }); });
+  }
 })();
