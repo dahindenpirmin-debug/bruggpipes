@@ -1,16 +1,6 @@
 "use strict";
 
 (function(){
-document.querySelectorAll('.quiz').forEach(function(z){
- var qs=z.querySelectorAll('.q'),sc=z.querySelector('.score');
- qs.forEach(function(q){q.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
-  if(q.classList.contains('done')) return; q.classList.add('done');
-  var c=q.dataset.c; q.dataset.r=(b.dataset.i===c)?'1':'0';
-  q.querySelectorAll('button').forEach(function(o){ if(o.dataset.i===c) o.classList.add('ok'); else if(o===b) o.classList.add('no'); o.setAttribute('aria-disabled','true'); });
-  var done=z.querySelectorAll('.q.done').length, right=z.querySelectorAll('.q[data-r="1"]').length;
-  sc.textContent=right+' of '+qs.length+' correct'+(done<qs.length?' so far':'');
- })})});
-});
 var msg=document.getElementById('dlmsg');
 var dlp=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(function(){return null}):Promise.resolve(null);
 dlp.then(function(d){ if(!d) return;
@@ -22,4 +12,45 @@ dlp.then(function(d){ if(!d) return;
   .then(function(){a.removeAttribute('aria-busy')});
  })});
 });
+})();
+
+(function(){
+// ---- final test: registration, 20 questions (4 per module, random), result on screen and to BRUGG Pipes (Netlify Forms) ----
+var POOL=[{"m": "m1", "q": "What does “235” in P235GH stand for?", "o": ["The maximum operating temperature in °F", "The minimum yield strength of 235 N/mm² at room temperature", "The tensile strength in ksi", "The carbon content in hundredths of a percent"], "c": 1}, {"m": "m1", "q": "Which value is the basis for the permissible stresses in pipe statics?", "o": ["Tensile strength", "Elongation at break", "Yield strength", "Modulus of elasticity"], "c": 2}, {"m": "m1", "q": "How much does one meter of steel grow when it is heated by 80 K (144 °F)?", "o": ["About 0.1 mm", "About 1 mm", "About 10 mm", "About 80 mm"], "c": 1}, {"m": "m1", "q": "Why is the carbon content of P235GH kept below about 0.16 %?", "o": ["To lower the price", "To keep the steel easy to weld, without cracking or hardening at the weld", "To raise the thermal expansion", "To make the pipe lighter"], "c": 1}, {"m": "m1", "q": "Why does a restrained PEX pipe build up far less force than a steel pipe?", "o": ["PEX expands less than steel", "PEX is far less stiff: its modulus of elasticity is over 200 times lower", "PEX has a higher yield strength", "PEX does not expand at all"], "c": 1}, {"m": "m2", "q": "What is the permissible axial stress in the steel service pipe?", "o": ["5.8 psi (0.04 N/mm²)", "21.7 psi (0.15 N/mm²)", "27.6 ksi (190 N/mm²)", "34.1 ksi (235 N/mm²)"], "c": 2}, {"m": "m2", "q": "Below which operating temperature can the maximum installation length be ignored?", "o": ["140 °F (60 °C)", "188 °F (87 °C)", "248 °F (120 °C)", "291 °F (144 °C)"], "c": 1}, {"m": "m2", "q": "Where on a straight buried run is the movement largest?", "o": ["At the natural anchor point", "In the adhesion zone", "At the free ends, next to the expansion elements", "It is the same everywhere"], "c": 2}, {"m": "m2", "q": "What is the risk of too much cover?", "o": ["The pipe buckles upward", "The shear stress in the bond gets too high and the steel can separate from the foam", "The jacket overheats", "The monitoring wires fail"], "c": 1}, {"m": "m2", "q": "How much movement does one layer of expansion pad absorb?", "o": ["About 1/8 in (3 mm)", "About 1 in (25 mm)", "About 2 in (50 mm)", "About 4 in (100 mm)"], "c": 1}, {"m": "m2", "q": "What does bedding material with too much friction do to a bonded pipe?", "o": ["Nothing, more friction is always better", "The steel pipe moves, the jacket is held, and the foam tears off", "The jacket melts", "The pipe floats"], "c": 1}, {"m": "m3", "q": "How long may a direct service connection from a 45° tee be?", "o": ["6.5 ft (2 m)", "19.5 ft (6 m)", "39 ft (12 m)", "98 ft (30 m)"], "c": 1}, {"m": "m3", "q": "Which single bend between two long legs loads the steel most?", "o": ["90°", "70°", "45°", "20°"], "c": 3}, {"m": "m3", "q": "What does thermal prestressing change?", "o": ["It raises the yield strength of the steel", "It reduces the temperature difference between backfilling and operation", "It removes the need for joints", "It increases soil friction"], "c": 1}, {"m": "m3", "q": "Why is the permissible installation length of DUO pipe shorter than that of single pipe?", "o": ["The jacket is thinner", "The plates that tie supply and return together use up part of the available stress", "DUO pipe has no monitoring wires", "The foam is softer"], "c": 1}, {"m": "m3", "q": "Which bedding material does SN EN 13941-2 ask for?", "o": ["Crushed stone 4 to 8 mm", "Round, washed sand 0 to 8 mm", "Excavated material as dug", "Crushed glass"], "c": 1}, {"m": "m3", "q": "Which branch fittings exist for PREMANT DUO twin pipe?", "o": ["45° tee and parallel tee", "Only the 90° tee", "Only the parallel tee", "All three types"], "c": 1}, {"m": "m3", "q": "The final depth of a valve is not known when ordering. Which combined valve do you choose?", "o": ["One with factory-made vents", "One with stubs; the vent is welded on at the right height on site", "A single valve without vent", "It does not matter"], "c": 1}, {"m": "m4", "q": "Which of the three systems needs pipe statics?", "o": ["PREMANT", "CASAFLEX", "CALPEX", "All three"], "c": 0}, {"m": "m4", "q": "Through which path does most heat cross PUR foam?", "o": ["Convection in the cells", "Conduction through the cell gas", "Radiation", "Conduction through the cell walls"], "c": 1}, {"m": "m4", "q": "Which blowing agent is used for district heating pipe today?", "o": ["CFC-11", "HFC-245fa", "Cyclopentane", "Air"], "c": 2}, {"m": "m4", "q": "What protects the foam from water and oxygen?", "o": ["The monitoring wires", "The PE jacket", "The steel pipe", "The sand bedding"], "c": 1}, {"m": "m4", "q": "How is a flexible pipe connected to a prefabricated BRUGG T-section or chamber?", "o": ["It is welded on site", "With an attached fitting, without welding", "With a shrink sleeve only", "It cannot be connected"], "c": 1}, {"m": "m5", "q": "Roughly what share of pipeline construction cost is civil works?", "o": ["20 %", "40 %", "60 %", "90 %"], "c": 2}, {"m": "m5", "q": "Which temporary pipe supports are allowed in the trench?", "o": ["Timber blocks", "Sandbags or polystyrene blocks", "Bricks", "Steel beams"], "c": 1}, {"m": "m5", "q": "How is the water pressure test carried out?", "o": ["1.1 × design pressure for 1 h", "1.3 × design pressure for 1 h, then 1.1 × for 8 h", "2 × design pressure for 24 h", "Operating pressure for 10 min"], "c": 1}, {"m": "m5", "q": "What share of welds is tested by radiography?", "o": ["None", "5 to 20 % of a lot, extended to 100 % if defects are found", "Always 100 %", "Exactly 50 %"], "c": 1}, {"m": "m5", "q": "Why does the joint casing stay in its weather film until it is installed?", "o": ["To keep it clean only", "So that it does not shrink early in the sun", "To protect the monitoring wires", "Because of the foam"], "c": 1}], MODS={"m1": "Materials", "m2": "Pipe statics: fundamentals", "m3": "Pipe statics: applications", "m4": "Flexible pipes and insulation", "m5": "Civil works, welding and joints"}, PER=4, N=20, PASS=16;
+var form=document.getElementById('regform'); if(!form) return;
+var $=function(id){return document.getElementById(id)};
+var st={}, attempt=0;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function show(s){['st-reg','st-q','st-res'].forEach(function(x){$(x).hidden=(x!==s)});$('exambox').scrollIntoView({behavior:'smooth',block:'start'});}
+function rid(){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';var r=new Uint32Array(8);crypto.getRandomValues(r);for(var i=0;i<8;i++)s+=c[r[i]%c.length];return 'PST-'+s;}
+['r-name','r-email','r-company','r-ok'].forEach(function(id){$(id).addEventListener('input',function(){$('r-err').textContent='';});});
+form.addEventListener('submit',function(ev){ev.preventDefault();var n=$('r-name').value.trim(),m=$('r-email').value.trim(),c=$('r-company').value.trim();
+ if(!n||!c||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('r-err').textContent='Please enter your full name, your company and a valid email.';return;}
+ if(!$('r-ok').checked){$('r-err').textContent='Please agree that your result is sent to BRUGG Pipes.';return;}
+ $('r-err').textContent='';start();});
+function draw(){var out=[];Object.keys(MODS).forEach(function(m){out=out.concat(shuffle(POOL.filter(function(x){return x.m===m})).slice(0,PER));});return shuffle(out);}
+function start(){attempt++;st={items:draw().map(function(x){var idx=shuffle(x.o.map(function(_,i){return i}));return {m:x.m,q:x.q,o:idx.map(function(i){return x.o[i]}),c:idx.indexOf(x.c),a:-1};}),i:0,started:new Date().toISOString()};render();show('st-q');}
+function render(){var it=st.items[st.i];$('q-count').textContent='Question '+(st.i+1)+' of '+N;$('q-bar').style.width=Math.round(100*(st.i+1)/N)+'%';$('q-text').textContent=it.q;
+ var box=$('q-opts');box.textContent='';it.o.forEach(function(t,j){var b=document.createElement('button');b.type='button';b.textContent=t;if(it.a===j)b.classList.add('sel');b.setAttribute('aria-pressed',it.a===j?'true':'false');
+  b.addEventListener('click',function(){it.a=j;$('q-err').textContent='';render();});box.appendChild(b);});
+ $('q-back').hidden=(st.i===0);$('q-next').textContent=(st.i===N-1)?'Submit test':'Next';}
+$('q-next').addEventListener('click',function(){if(st.items[st.i].a<0){$('q-err').textContent='Please choose an answer.';return;}if(st.i<N-1){st.i++;render();}else finish();});
+$('q-back').addEventListener('click',function(){if(st.i>0){st.i--;$('q-err').textContent='';render();}});
+function restart(){if(st.items&&!st.done&&!confirm('Restart the test? Your current answers are discarded.'))return;start();}
+$('q-restart').addEventListener('click',restart);$('res-restart').addEventListener('click',function(){restart();});
+function finish(){st.done=true;var right=st.items.filter(function(x){return x.a===x.c}).length,pass=right>=PASS,id=rid(),now=new Date();
+ var lines=st.items.map(function(x,i){return (i+1)+'. '+(x.a===x.c?'RIGHT':'WRONG')+' | '+MODS[x.m]+' | '+x.q+' | answer: '+x.o[x.a]+(x.a===x.c?'':' | correct: '+x.o[x.c]);});
+ var by=Object.keys(MODS).map(function(m){var q=st.items.filter(function(x){return x.m===m});return [MODS[m],q.filter(function(x){return x.a===x.c}).length,q.length];});
+ var f=form.elements, n=$('r-name').value.trim(), co=$('r-company').value.trim();
+ f['result'].value=pass?'PASSED':'FAILED';f['score'].value=right+' of '+N+' ('+Math.round(100*right/N)+' %)';f['by_module'].value=by.map(function(x){return x[0]+': '+x[1]+'/'+x[2]}).join('; ');f['attempt'].value=String(attempt);f['started'].value=st.started;f['finished'].value=now.toISOString();f['certificate_id'].value=pass?id:'';f['answers'].value=lines.join('\n');
+ f['subject'].value='PREMANT pipe statics test '+(pass?'PASSED':'FAILED')+': '+n+', '+co+' ('+right+'/'+N+')';
+ $('res-box').classList.toggle('fail',!pass);$('res-title').textContent=(pass?'Passed: ':'Not passed: ')+right+' of '+N+' correct ('+Math.round(100*right/N)+' %)';
+ $('res-text').textContent=pass?'Well done, '+n+'. You can print a confirmation for your records.':'You need '+PASS+' correct answers. The table shows where to look again. Watch those modules and restart the test; questions and answers are drawn again.';
+ var t=$('res-mod');t.textContent='';by.forEach(function(x){var r=t.insertRow(),a=r.insertCell(),b=r.insertCell();a.textContent=x[0];b.textContent=x[1]+' of '+x[2];});
+ $('res-print').hidden=!pass;$('c-name').textContent=n;$('c-company').textContent=co;$('c-score').textContent=right+' of '+N;$('c-date').textContent=now.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});$('c-id').textContent=id;
+ $('res-send').textContent='Sending your result to BRUGG Pipes ...';show('st-res');
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
+ .then(function(r){if(!r.ok)throw new Error(r.status);$('res-send').textContent='Your result has been sent to BRUGG Pipes.';})
+ .catch(function(){$('res-send').textContent='Your result could not be sent. Please email a screenshot of this page to sales.bpna@brugg.com.';});}
+$('res-print').addEventListener('click',function(){window.print();});
 })();

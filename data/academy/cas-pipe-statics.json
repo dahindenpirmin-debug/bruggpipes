@@ -3,7 +3,7 @@
  "order": 1,
  "legacy": true,
  "audience": "Engineers, planners and installers",
- "description": "Five video modules with knowledge checks: materials, pipe statics fundamentals and applications, flexible pipes and thermal insulation, civil works, welding and joints. Based on the BRUGG Pipes CAS course material on thermal networks.",
+ "description": "Five video modules and a final test: materials, pipe statics fundamentals and applications, flexible pipes and thermal insulation, civil works, welding and joints. Based on the BRUGG Pipes CAS course material on thermal networks.",
  "cover": "/academy/cas-pipe-statics/media/poster-m2.jpg",
  "modules": [
   {
