@@ -93,3 +93,6 @@ td i{color:#4A5160}
 /* narrow screens: the "On this page" bar fades out at the right edge to show that it scrolls sideways */
 @media (max-width:900px){.subnav .wrap{padding-right:40px}.subnav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%);pointer-events:none}.subnav a{padding:15px 0 12px}}
 @media (max-width:520px){.subnav span{display:none}.subnav .wrap{gap:24px}}
+
+/* touch screens: service selector, view switch and card buttons on the overview reach 44 px tap height (look unchanged with a mouse) */
+@media (pointer:coarse),(max-width:900px){.tm,.viewsw button{min-height:44px}.go{padding-top:15px;padding-bottom:15px}}
