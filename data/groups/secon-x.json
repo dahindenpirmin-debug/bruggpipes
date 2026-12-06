@@ -35,13 +35,22 @@
   "videos": [],
   "documents": [
     {
-      "id": "docs/data-sheet.pdf",
+      "id": "docs/usp.pdf",
       "section": "",
-      "title": "Data Sheet",
-      "description": "Description, sizes and pressure ratings, technical data of all four sizes",
-      "note": "2 pages · BRUGG original",
-      "file": "/secon-x/docs/data-sheet.pdf",
-      "download_name": "3_SEC_Data Sheet_2022 Feb.pdf"
+      "title": "USP Page",
+      "description": "Six reasons to specify SECON-X",
+      "note": "1 page",
+      "file": "/secon-x/docs/usp.pdf",
+      "download_name": "1_SEC_USP_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/product-information.pdf",
+      "section": "",
+      "title": "Product Information",
+      "description": "Benefits, applications, system description, range and installation",
+      "note": "4 pages",
+      "file": "/secon-x/docs/product-information.pdf",
+      "download_name": "2_SEC_Product Information_2026 Dec.pdf"
     },
     {
       "id": "docs/technical-details.pdf",
@@ -51,6 +60,42 @@
       "note": "20 pages · BRUGG original, metric",
       "file": "/secon-x/docs/technical-details.pdf",
       "download_name": "2_SEC_Technical Details_2021 May.pdf"
+    },
+    {
+      "id": "docs/technical-data-sheet.pdf",
+      "section": "",
+      "title": "Technical Data Sheet",
+      "description": "Construction, operating limits, dimensions with project column for submittals",
+      "note": "2 pages · draft",
+      "file": "/secon-x/docs/technical-data-sheet.pdf",
+      "download_name": "3_SEC_Technical Data Sheet_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/data-sheet.pdf",
+      "section": "",
+      "title": "Data Sheet",
+      "description": "Description, sizes and pressure ratings, technical data of all four sizes",
+      "note": "2 pages · final file",
+      "file": "/secon-x/docs/data-sheet.pdf",
+      "download_name": "3_SEC_Data Sheet_2022 Feb.pdf"
+    },
+    {
+      "id": "docs/guide-specification.pdf",
+      "section": "",
+      "title": "Guide Specification",
+      "description": "Section 33 52 16 in CSI three-part format, editable for your project manual",
+      "note": "6 pages",
+      "file": "/secon-x/docs/guide-specification.pdf",
+      "download_name": "4_SEC_Guide Specification_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/guide-specification-word",
+      "section": "",
+      "title": "Guide Specification (Word)",
+      "description": "Editable version to copy into your project specification.",
+      "note": "",
+      "file": "/secon-x/docs/guide-specification.docx",
+      "download_name": "4_SEC_Guide Specification_2026 Dec.docx"
     },
     {
       "id": "ul-certificate",
