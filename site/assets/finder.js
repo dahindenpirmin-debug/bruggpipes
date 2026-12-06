@@ -16,6 +16,35 @@
   }
   setup('heatpick', '.hz', '.srow', 'svc', 's', 'heatmsg', 'Pick a service to see which system fits.', 'no standard system. Talk to us about your project: sales.bpna@brugg.com, +1 815 927 7355.');
   setup('fuelpick', '.fz', '.fr', 'media', 'm', 'fuelmsg', 'Pick a fuel to see which system fits.', 'on request.');
+  // heating and cooling: supply temperature slider, or chilled water / steam condensate
+  var tsl = document.getElementById('tsl');
+  if (tsl) {
+    var range = document.getElementById('trange'), out = document.getElementById('tout'), tmsg = document.getElementById('tmsg'), sl = document.getElementById('tslider');
+    var modes = tsl.querySelectorAll('.tm'), cards = tsl.querySelectorAll('.tc'), mode = 'hot';
+    var draw = function () {
+      var v = +range.value, n = 0, pk = 0;
+      if (mode === 'hot') {
+        var pct = (v - +range.min) / (+range.max - +range.min), w = range.offsetWidth - 28;
+        out.style.left = (14 + pct * w) + 'px';
+        var cls = v <= 250 ? 'low-temperature water (LTW)' : v <= 350 ? 'medium-temperature water (MTW)' : 'high-temperature water (HTW)';
+        out.textContent = v + ' \u00B0F (' + Math.round((v - 32) / 1.8) + ' \u00B0C)';
+        cards.forEach(function (c) {
+          var t = +c.dataset.t, p = +c.dataset.peak || 0, st = v <= t ? 'yes' : (p && v <= p ? 'peak' : 'no');
+          c.classList.remove('yes', 'peak', 'no'); c.classList.add(st); if (st === 'yes') n++; if (st === 'peak') pk++;
+          c.querySelector('.tst').textContent = st === 'yes' ? 'Suitable' : st === 'peak' ? 'Short-term peak only' : 'Below your temperature';
+        });
+        tmsg.textContent = v + ' \u00B0F is ' + cls + ': ' + (n ? n + (n === 1 ? ' system runs' : ' systems run') + ' at this temperature' + (pk ? ', ' + pk + ' more for short peaks.' : '.') : (pk ? 'short-term peaks only. Talk to us: sales.bpna@brugg.com, +1 815 927 7355.' : 'no standard system. Talk to us: sales.bpna@brugg.com, +1 815 927 7355.'));
+      } else {
+        cards.forEach(function (c) {
+          var ok = c.dataset.svc.split('|').indexOf(mode) > -1; c.classList.remove('yes', 'peak', 'no'); c.classList.add(ok ? 'yes' : 'no'); if (ok) n++;
+          c.querySelector('.tst').textContent = ok ? 'Suitable' : (mode === 'chw' ? 'On request' : 'Not for this service');
+        });
+        tmsg.textContent = (mode === 'chw' ? 'Chilled water (40 to 55 \u00B0F): ' : 'Steam condensate return: ') + n + (n === 1 ? ' system suitable.' : ' systems suitable.');
+      }
+    };
+    modes.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; modes.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); sl.hidden = mode !== 'hot'; draw(); }); });
+    range.addEventListener('input', draw); window.addEventListener('resize', draw); draw();
+  }
   // both views stay on the page; the switch jumps between them and follows the scroll position
   var sw = document.getElementById('viewsw'), fi = document.getElementById('finder'), pr = document.getElementById('products');
   if (sw && fi && pr) {
