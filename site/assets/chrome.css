@@ -71,3 +71,6 @@ section[id]{scroll-margin-top:56px}
 
 /* size tables: metric values beside the imperial ones in body grey (7.9:1 on white) instead of light steel (3.1:1) */
 td i{color:#4A5160}
+
+/* document lists: download buttons carry the file size and line up */
+.docs .dl{min-width:196px;text-align:center}
