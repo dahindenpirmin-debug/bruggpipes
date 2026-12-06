@@ -36,7 +36,7 @@ ff=''.join("@font-face{font-family:'%s';font-style:normal;font-weight:%d;font-di
 extra='''
 /* ---- site pages: overview and sub-product pages ---- */
 .crumb a{color:var(--grey)}.util a.ext:after{content:" \\2197"}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px;margin-top:40px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
 .card:hover{border-color:var(--blue);box-shadow:0 22px 44px -28px rgba(27,42,107,.65);transform:translateY(-2px)}
 .card .pic{position:relative;display:flex;align-items:flex-end;justify-content:center;height:210px;padding:18px 18px 0;background:var(--tint);overflow:hidden}
@@ -44,12 +44,12 @@ extra='''
 .card .usa{position:absolute;left:14px;top:14px;width:44px}
 .card .txt{padding:20px 22px 0;flex:1}
 .card h3{font:700 22px/1.2 var(--body);margin:10px 0 6px}.card h3 a{color:var(--blue);text-decoration:none}
-.card .line{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:500;margin:0;min-height:42px}
+.card .line{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:500;margin:0;height:42px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.card .pic svg{margin-bottom:14px}
 .tag{display:inline-block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:var(--blue);background:var(--tint)}.tag.heat{color:#C8402F;background:#FBEDEA}
 .card ul{list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--grey);font-weight:400}.card li{padding:7px 0;border-top:1px solid var(--line)}
 .card .foot{padding:18px 22px 20px;margin-top:auto}
 .go{display:block;font:700 14px var(--body);color:#fff;background:var(--blue);padding:12px 16px;text-align:center;text-decoration:none}.go:after{content:" \\2192"}.go:hover{background:#1B2A6B}
-.card .more{display:flex;gap:18px;justify-content:center;margin:12px 0 0;font-size:13px;font-weight:600}.card .more a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}.card .more a:hover{border-bottom-color:var(--blue)}
+.card .more{display:flex;gap:6px 16px;justify-content:center;margin:12px 0 0;font-size:13px;font-weight:600;white-space:nowrap;height:20px;overflow:hidden;flex-wrap:wrap}.card .more a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}.card .more a:hover{border-bottom-color:var(--blue)}
 .card.help{background:var(--blue);border-color:var(--blue);color:#fff;padding:26px 22px 20px;justify-content:flex-start}.card.help .eyebrow{color:#fff;opacity:.8;margin:0 0 10px}.card.help h3{color:#fff;font-size:24px;margin:0 0 12px}.card.help p{font-size:15px;line-height:1.5;margin:0}.card.help .go{margin-top:auto;background:#fff;color:var(--blue)}
 .card .no{min-width:24px;height:24px;padding:0 5px;background:var(--blue);color:#fff;font:700 12px/24px var(--body);text-align:center}
 .card.wide{padding:22px 20px 20px;gap:14px}.card.wide .pic{height:auto;padding:0;background:none;display:block}.card.wide .pic>img:first-child{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);mix-blend-mode:normal}.card.wide .txt{padding:0}.card.wide .no{float:right;margin-left:10px}.card.wide h3{color:var(--blue)}.card.wide .go{margin-top:14px}
@@ -148,6 +148,48 @@ def page(title,root,tabs,body,footline,desc):
 </body></html>"""
 
 SOC=''
+
+# ---------- cost comparison: the calculation behind every bar, shown on hover, focus or tap ----------
+def _flex(name,exc,hrs,cost,inst):
+    return [exc,hrs,cost,inst]
+RIG375=dict(exc=('Rigid, welded: excavation',[('Trench width','44 in (112 cm)'),('Why','working space for welding'),('Route','375 ft (114 m)'),('Excavation and backfill','157 cu yd (120 m³)')]),
+  hrs=('Rigid, welded: labor hours',[('Trench, crew of 3','90 h'),('Laying 20 pipe lengths','24 h'),('Field welds, 30 × 2.5 h','75 h'),('Joint casings, 26 × 1.5 h','39 h'),('Total','228 h')]),
+  cost=('Rigid, welded: labor cost',[('Trench labor, 90 h × $120','$10,800'),('Pipe installation, 138 h × $120','$16,560'),('Total','$27,360')]),
+  inst=('Rigid, welded: pipe installation',[('Laying','24 h'),('Field welds','75 h'),('Joint casings','39 h'),('Installation labor','138 h'),('Two pipefitters, 8 h days','7 days')]))
+COSTTIPS={
+ 'calpex':[[RIG375['exc'],('CALPEX: excavation',[('Trench width','25.6 in (65 cm)'),('Trench depth','35.4 in (90 cm)'),('Excavation and backfill','88 cu yd (67 m³)'),('Against rigid','−44 %')])],
+   [RIG375['hrs'],('CALPEX: labor hours',[('Trench, crew of 3','50 h'),('Laying two coils','8 h'),('End connections, 4 × 2.5 h','10 h'),('Field welds, joint casings','none'),('Total','68 h')])],
+   [RIG375['cost'],('CALPEX: labor cost',[('Trench labor, 50 h × $120','$6,000'),('Pipe installation, 18 h × $120','$2,160'),('Total','$8,160'),('Saving','$19,200 (−70 %)')])],
+   [RIG375['inst'],('CALPEX: pipe installation',[('Laying two coils','8 h'),('End connections, 4 × 2.5 h','10 h'),('Installation labor','18 h'),('On site','1 day')])]],
+ 'casaflex':[[RIG375['exc'],('CASAFLEX: excavation',[('Trench width','26 in (65 cm)'),('Trench depth','35 in (90 cm)'),('Excavation and backfill','88 cu yd (67 m³)'),('Against rigid','69 cu yd less')])],
+   [RIG375['hrs'],('CASAFLEX: labor hours',[('Trench, crew of 3','51 h'),('Unrolling both coils','12 h'),('Connection fittings, 4 × 1.5 h','6 h'),('Field welds, joint casings','none'),('Total','69 h')])],
+   [RIG375['cost'],('CASAFLEX: labor cost',[('Trench labor, 51 h × $120','$6,120'),('Pipe installation, 18 h × $120','$2,160'),('Total','$8,280'),('Saving','$19,080 (−70 %)')])],
+   [RIG375['inst'],('CASAFLEX: pipe work on site',[('Unrolling both coils','12 h'),('Connection fittings, 4 × 1.5 h','6 h'),('Installation labor','18 h'),('On site','1 day')])]],
+ 'armopex':[[('Rigid, welded: excavation',[('Trench width, two pipes','44 in'),('Route','400 ft (122 m)'),('Excavation','166 cu yd')]),('ARMOPEX: excavation',[('Trench width, two pipes','26 in'),('Route','400 ft (122 m)'),('Excavation','93 cu yd')])],
+   [('Rigid, welded: labor hours',[('Trench, crew of 3','96 h'),('Pipe work: lay, weld, insulate, loop','146 h'),('of which field welds','32'),('of which joint casings','28'),('Total','242 h')]),('ARMOPEX: labor hours',[('Trench, crew of 3','54 h'),('Uncoil and lay, 4 h × 4 people','16 h'),('Clamp connections, 8 × 2 h','16 h'),('Joint casings, 2 × 1.5 h','3 h'),('Total','89 h')])],
+   [('Rigid, welded: labor cost',[('Trench labor, 96 h × $120','$11,520'),('Pipe installation, 146 h × $120','$17,520'),('Total','$29,040')]),('ARMOPEX: labor cost',[('Trench labor, 54 h × $120','$6,480'),('Pipe installation, 35 h × $120','$4,200'),('Total','$10,680'),('Saving','$18,360 (−63 %)')])],
+   [('Rigid, welded: pipe installation',[('Lay, weld, insulate joints, expansion loop','146 h'),('Field welds','32'),('Joint casings','28'),('Expansion loop','1')]),('ARMOPEX: pipe installation',[('Uncoil and lay, 4 h × 4 people','16 h'),('Clamp connections, 8 × 2 h','16 h'),('Joint casings, 2 × 1.5 h','3 h'),('Total','35 h')])]],
+ 'bioflex':[[('BIOFLEX: installation time',[('Work in the tank','unroll, clamp, two end fittings'),('Joints in the substrate','none'),('Installation time','8 h')]),('Welded steel: installation time',[('Work in the tank','bend, weld, pickle, pressure test each section'),('Installation time','80 h')]),('PEX / plastic: installation time',[('Work in the tank','many supports and manifolds'),('Circuits, wall penetrations','13, 26'),('Installation time','120 h')])],
+   [('BIOFLEX: pipe for 100 kW',[('Heat transfer surface factor','1.5'),('Circuits, wall penetrations','1, 2'),('Pipe','476 ft (145 m)')]),('Welded steel: pipe for 100 kW',[('Heat transfer surface factor','1.0'),('Pipe, calculated from the factor','about 715 ft (218 m)')]),('PEX / plastic: pipe for 100 kW',[('Heat transfer surface factor','0.4'),('Circuits, wall penetrations','13, 26'),('Pipe','3,071 ft (936 m)')])],
+   [('BIOFLEX: joints in the substrate',[('Pipe','one continuous length'),('Joints','0')]),('Welded steel: joints in the substrate',[('Pipe lengths','about 20 ft each'),('Pipe','about 715 ft'),('Welds or threads','about 36')]),('PEX / plastic: joints in the substrate',[('On the wall','0'),('Cast in concrete','not accessible')])]]}
+def cost_tips(h,slug):
+    T=COSTTIPS.get(slug)
+    m=re.search(r'<section id="cost".*?</section>',h,re.S)
+    if not T or not m: return h
+    sec=m.group(0); pairs=re.findall(r'<div class="pair">.*?<div class="leg">',sec,re.S)
+    if len(pairs)!=len(T): return h
+    out=sec
+    for pr,tp in zip(pairs,T):
+        bars=re.findall(r'<div class="bar [^>]*>.*?</div>',pr,re.S)
+        if len(bars)!=len(tp): return h
+        new=pr
+        for k,(b,(ttl,rows)) in enumerate(zip(bars,tp)):
+            pos='tl' if k==0 else ('tr' if k==len(bars)-1 else 'tc')
+            tip=f'<span class="tip {pos}" role="tooltip"><strong>{e(ttl)}</strong>'+''.join(f'<span class="r'+(' sum' if l in ('Total','Saving','Installation time','Pipe','Joints','Welds or threads') else '')+f'"><span>{e(l)}</span><span>{e(v)}</span></span>' for l,v in rows)+'</span>'
+            new=new.replace(b,b.replace('<div class="bar ','<div tabindex="0" class="bar has-tip ',1)[:-6]+tip+'</div>',1)
+        out=out.replace(pr,new,1)
+    out=re.sub(r'(<div class="cost[^"]*">.*?</div></div></div>)',r'\1<p class="tiphint">Move the pointer over a bar, or tap it, to see the calculation behind it.</p>',out,count=1,flags=re.S)
+    return h.replace(sec,out,1)
 # ---------- root overview ----------
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
@@ -166,18 +208,17 @@ for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0
     if D: more.append(f'<a href="{slug}/#documents">Downloads</a>')
     for k2,G2 in GROUPS.items():
         if G2.get('parent')==slug and G2.get('status')=='live':
-            more.append(f'<a href="{k2}/">{e(G2["name"])} product page</a>')
-            if os.path.exists(f'{SITE}/academy/{k2}/index.html') or os.path.exists(f'{ROOT}/data/academy/{k2}.json'): more.append(f'<a href="academy/{k2}/">{e(G2["name"])} Academy page</a>')
+            more.append(f'<a href="{k2}/">{e(G2["name"])}</a>')
     if os.path.exists(f'{SRC}/{slug}-sizing.html'): more.insert(0,f'<a href="{slug}/sizing.html">Sizing tool</a>'); more=[m for m in more if '#range' not in m]
     cards.append(f'<article class="card"><a class="pic" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="">{usa}</a>'
       f'<div class="txt">{tag}<h3><a href="{slug}/">{e(G["name"])}</a></h3><p class="line">{e(line)}</p><ul>'+''.join(f'<li>{e(b)}</li>' for b in (G.get('card_bullets') or []))+'</ul></div>'
       f'<div class="foot"><a class="go" href="{slug}/">Open product page</a><p class="more">{"".join(more)}</p></div></article>')
-if len(cards)%3==2: cards.append('<a class="card help" href="configurator/"><p class="eyebrow">Configurator</p><h3>Not sure which system fits?</h3><p>Enter temperatures, heat load and route. The configurator proposes system, sizes, fittings and transport.</p><span class="go">Open the configurator</span></a>')
+CFGPIC='<svg viewBox="0 0 300 190" role="img" aria-label="Route with boiler room and three buildings" style="height:100%;width:auto;max-width:100%"><g fill="none" stroke="#293D91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 150 H128 V92 H206 V44 H262"/><path d="M128 150 H206" stroke="#8C93A3" stroke-dasharray="2 10"/></g><g fill="#fff" stroke="#293D91" stroke-width="4"><rect x="22" y="128" width="44" height="40"/><rect x="108" y="74" width="40" height="36"/><rect x="186" y="74" width="40" height="36"/><rect x="246" y="24" width="40" height="36"/></g><g font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#293D91" text-anchor="middle"><text x="44" y="184">Boiler room</text><text x="128" y="66">1</text><text x="206" y="66">2</text><text x="266" y="16">3</text></g></svg>'
+cards.append('<article class="card tool"><a class="pic" href="configurator/" tabindex="-1" aria-hidden="true">'+CFGPIC+'</a><div class="txt"><span class="tag">Tool</span><h3><a href="configurator/">Configurator</a></h3><p class="line">Size your line in five steps, in imperial or metric units.</p><ul><li>Route in connected sections</li><li>Pipe sizes with velocity and pressure loss</li><li>Fittings, building entries and truck loads</li><li>Project summary as PDF and email draft</li></ul></div><div class="foot"><a class="go" href="configurator/">Open the configurator</a><p class="more"><a href="bioflex/sizing.html">BIOFLEX sizing tool</a><a href="academy/">Academy</a></p></div></article>')
 body=f'''<div class="wrap intro"><p class="eyebrow">North America</p><h1>District Heating and Cooling Solutions</h1>
 <p class="sub">Pre-insulated pipe systems for North America. Pick a product to open its page with data, videos and documents, or let the configurator size your line.</p><div class="cta"><a class="btn solid" href="configurator/">Open the configurator</a><a class="btn" href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener">Talk to sales</a></div></div></header>
 <main>
 <section id="products" style="padding-top:20px"><div class="wrap"><p class="eyebrow">Products</p><h2>Pipe systems for energy, biogas and fuel.</h2><div class="grid">{''.join(cards)}</div></div></section>
-<section id="configurator-teaser" style="padding-bottom:0"><div class="wrap split" style="grid-template-columns:1.4fr 1fr"><div><p class="eyebrow">Configurator</p><h2>Size your line in five steps.</h2><p class="lead">Enter temperatures, heat load and route length in US units. The configurator shows the suitable BRUGG Pipes systems with velocity and pressure loss for every size and prepares your request for a quote.</p></div><div><a class="btn solid" href="configurator/">Open the configurator</a></div></div></section>
 <section id="cad"><div class="wrap split" style="grid-template-columns:1.4fr 1fr"><div><p class="eyebrow">3D CAD and BIM</p><h2>Models for your drawings, straight from the BRUGG Pipes BIM library.</h2><p class="lead">3D CAD models and BIM objects of BRUGG Pipes products for download in your CAD format. The library opens in English in a new tab; a free account with your business email is required.</p></div><div><a class="btn solid" href="https://brugg.partcommunity.com/3d-cad-models/sso/?languageIso=en" target="_blank" rel="noopener">Open the CAD / BIM library</a></div></div></section>'''
 open(f'{SITE}/index.html','w',encoding='utf-8').write(page('BRUGG Pipes North America: Product Overview','',[('Products','#products'),('Configurator','configurator/'),('Academy','academy/'),('CAD / BIM','#cad'),('Contact','https://www.bruggpipes.com/us/contact/')],body,'Values as on the BRUGG Pipes product overview. Subject to technical changes.','BRUGG Pipes North America: pre-insulated pipe systems for district heating and cooling, with data, videos and documents.'))
 
@@ -348,6 +389,7 @@ for p,t in TITLE.items():
     h=h.replace('<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>','<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>'+SOC)
     h=h.replace('<a class="btn" href="#documents">Downloads</a></div>','<a class="btn" href="#documents">Downloads</a><a class="btn" href="../configurator/">Configurator</a></div>',1)
     h=restyle(h,'../','products',t,f'{N} by BRUGG Pipes: data, videos and documents for North America.')
+    h=cost_tips(h,p)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):

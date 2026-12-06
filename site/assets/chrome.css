@@ -29,3 +29,14 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:1080px){.tabs3 a{padding:14px 15px 13px;font-size:14.5px}}
 @media (max-width:900px){.hrow{align-items:flex-start;flex-direction:column;gap:6px}.hnav{align-items:flex-start;width:100%;gap:14px}.util{justify-content:flex-start;gap:18px}.util a{font-size:13.5px}.tabs3{width:100%;flex-wrap:wrap}.tabs3 a{flex:1 1 30%;text-align:center;padding:12px 6px;font-size:13.5px}}
 @media print{.subnav{display:none}}
+
+/* cost comparison: calculation behind a bar */
+.bar.has-tip{cursor:help;outline:0}.bar.has-tip:hover,.bar.has-tip:focus{filter:brightness(1.12)}.bar.has-tip:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #293D91}
+.bar .tip{position:absolute;z-index:30;bottom:calc(100% + 38px);width:max-content;max-width:min(300px,82vw);background:#16181D;color:#fff;padding:14px 16px 12px;font:400 13px/1.4 Inter,Arial,sans-serif;text-align:left;box-shadow:0 18px 40px -18px rgba(22,24,29,.7);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.bar .tip.tl{left:0}.bar .tip.tr{right:0}.bar .tip.tc{left:50%;margin-left:-150px;width:300px}
+.bar .tip strong{display:block;font-weight:700;font-size:13.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.28)}
+.bar .tip .r{display:flex;justify-content:space-between;gap:18px;padding:2.5px 0}.bar .tip .r span:first-child{color:#C9CED8}.bar .tip .r span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.bar .tip .r.sum{margin-top:5px;padding-top:6px;border-top:1px solid rgba(255,255,255,.28)}.bar .tip .r.sum span{color:#fff;font-weight:700}
+.bar.has-tip:hover .tip,.bar.has-tip:focus .tip{opacity:1;visibility:visible;transform:none}
+.tiphint{font:500 13.5px Inter,Arial,sans-serif;color:#4A5160;margin:18px 0 0}
+@media print{.bar .tip,.tiphint{display:none}}
