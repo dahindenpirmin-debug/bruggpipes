@@ -86,3 +86,6 @@ td i{color:#4A5160}
 .site-footer .social a{padding:12px 0}
 .rng-all a{display:inline-block;padding:12px 0}
 }
+
+/* phones: data of an opened pipe part reads label above value instead of two cramped columns */
+@media (max-width:520px){.xp-parts dl{grid-template-columns:1fr;gap:0}.xp-parts dt{margin-top:8px;font-size:13.5px}}
