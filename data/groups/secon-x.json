@@ -78,8 +78,10 @@
       "Ethanol blends",
       "Biodiesel",
       "DEF",
-      "Marine and jet fuel"
+      "Marine fuel",
+      "Jet fuel"
     ],
-    "kind": "Stainless steel in plastic secondary pipe"
+    "kind": "Stainless steel primary pipe in a plastic secondary pipe",
+    "where": "Underground, UL 971A, 145 psig"
   }
 }

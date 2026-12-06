@@ -50,8 +50,12 @@
       "Diesel",
       "Ethanol blends",
       "Biodiesel",
+      "DEF",
+      "Marine fuel",
+      "Jet fuel",
       "LPG"
     ],
-    "kind": "Double-wall stainless steel, 2 h fire rated"
+    "kind": "Two stainless steel pipes, one inside the other",
+    "where": "Above and below ground, 2 h fire rating (UL 1369), 145 psig"
   }
 }
