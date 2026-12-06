@@ -35,13 +35,58 @@
   "videos": [],
   "documents": [
     {
+      "id": "docs/usp.pdf",
+      "section": "",
+      "title": "USP Page",
+      "description": "Six reasons to specify FLEXWELL-HL, key data on one page",
+      "note": "1 page",
+      "file": "/flexwell-hl/docs/usp.pdf",
+      "download_name": "1_FSR_USP_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/product-information.pdf",
+      "section": "",
+      "title": "Product Information",
+      "description": "Benefits, applications, system description, range",
+      "note": "4 pages",
+      "file": "/flexwell-hl/docs/product-information.pdf",
+      "download_name": "2_FSR_Product Information_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/technical-data-sheet.pdf",
+      "section": "",
+      "title": "Technical Data Sheet",
+      "description": "Operating limits, design, leak detection, end fittings, sizes with project column for submittals",
+      "note": "2 pages",
+      "file": "/flexwell-hl/docs/technical-data-sheet.pdf",
+      "download_name": "3_FSR_Technical Data Sheet_2026 Dec.pdf"
+    },
+    {
       "id": "docs/data-sheet.pdf",
       "section": "",
       "title": "Data Sheet",
       "description": "Description, construction, leak detection, physical properties of the four sizes",
       "note": "2 pages · BRUGG original",
       "file": "/flexwell-hl/docs/data-sheet.pdf",
-      "download_name": "4_FSR_Data Sheet_2021 Mar.pdf"
+      "download_name": "3_FSR_Data Sheet_2021 Mar.pdf"
+    },
+    {
+      "id": "docs/guide-specification.pdf",
+      "section": "",
+      "title": "Guide Specification",
+      "description": "Section 33 52 13 in CSI three-part format, editable for your project manual",
+      "note": "5 pages",
+      "file": "/flexwell-hl/docs/guide-specification.pdf",
+      "download_name": "4_FSR_Guide Specification_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/guide-specification-word",
+      "section": "",
+      "title": "Guide Specification (Word)",
+      "description": "Editable version to copy into your project specification.",
+      "note": "",
+      "file": "/flexwell-hl/docs/guide-specification.docx",
+      "download_name": "4_FSR_Guide Specification_2026 Dec.docx"
     }
   ],
   "finder": {
