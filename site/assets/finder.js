@@ -45,6 +45,18 @@
     modes.forEach(function (b) { b.addEventListener('click', function () { mode = b.dataset.mode; modes.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); }); sl.hidden = mode !== 'hot'; draw(); }); });
     range.addEventListener('input', draw); window.addEventListener('resize', draw); draw();
   }
+  // fuel: pick the application
+  var apk = document.getElementById('apppick');
+  if (apk) {
+    var abs = apk.querySelectorAll('.ap'), acs = apk.parentNode.querySelectorAll('.tc'), amsg = document.getElementById('appmsg');
+    var apick = function (a) {
+      var n = 0;
+      abs.forEach(function (b) { var on = b.dataset.a === a; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      acs.forEach(function (c) { var ok = a && c.dataset.apps.split('|').indexOf(a) > -1; c.classList.remove('yes', 'no'); if (a) c.classList.add(ok ? 'yes' : 'no'); if (ok) n++; c.querySelector('.tst').textContent = !a ? '' : ok ? 'Suitable' : 'On request'; });
+      amsg.textContent = a ? a + ': ' + n + (n === 1 ? ' system suitable.' : ' systems suitable.') : 'Pick your application to see which system fits.';
+    };
+    abs.forEach(function (b) { b.addEventListener('click', function () { apick(b.classList.contains('on') ? '' : b.dataset.a); }); });
+  }
   // both views stay on the page; the switch jumps between them and follows the scroll position
   var sw = document.getElementById('viewsw'), fi = document.getElementById('finder'), pr = document.getElementById('products');
   if (sw && fi && pr) {
