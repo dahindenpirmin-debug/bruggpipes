@@ -89,3 +89,7 @@ td i{color:#4A5160}
 
 /* phones: data of an opened pipe part reads label above value instead of two cramped columns */
 @media (max-width:520px){.xp-parts dl{grid-template-columns:1fr;gap:0}.xp-parts dt{margin-top:8px;font-size:13.5px}}
+
+/* narrow screens: the "On this page" bar fades out at the right edge to show that it scrolls sideways */
+@media (max-width:900px){.subnav .wrap{padding-right:40px}.subnav::after{content:"";position:absolute;top:0;right:0;bottom:0;width:36px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 80%);pointer-events:none}.subnav a{padding:15px 0 12px}}
+@media (max-width:520px){.subnav span{display:none}.subnav .wrap{gap:24px}}
