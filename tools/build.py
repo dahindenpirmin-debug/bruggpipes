@@ -221,7 +221,7 @@ def explorer(h,slug):
     out=out.replace('<div class="two">','<p class="xp-hint">Move the pointer over a number or a line, or tap it, to see what each part is.</p><div class="two xp'+wide+'">',1)
     return h.replace(sec,out,1).replace('</body>','<script src="/assets/explorer.js" defer></script>\n</body>',1)
 
-SHOW_FINDER=os.environ.get('SHOW_FINDER')=='1'   # preview only until approved
+SHOW_FINDER=os.environ.get('SHOW_FINDER','1')=='1'   # set SHOW_FINDER=0 to build without the section
 # ---------- overview: find your system (heating by temperature, fuel by medium) ----------
 def finder_html():
     L=[(k,G) for k,G in GROUPS.items() if G.get('status')=='live' and G.get('finder')]
