@@ -2,6 +2,66 @@
 
 Runs of the `cx-reviewer` agent (.claude/agents/cx-reviewer.md). Newest first.
 
+## 2026-12-06 · run 2 (document review)
+
+Scope: USP Page, Product Information, Technical Data Sheet(s) and Guide Specification (PDF and Word) of PREMANT, CASAFLEX, CALPEX, ARMOPEX, BIOFLEX, SECON-X, FLEXWELL-HL and INDUCON: 21 PDFs with 72 pages and 2 Word files. All pages read as text and viewed on contact sheets at 60 dpi; conversions recomputed by script and by hand. Only the two Guide Specifications with a .docx in the repo (PREMANT, CASAFLEX) can be regenerated; every other PDF has no source in the repo.
+
+### Changed (one commit each)
+
+| # | Document / place | Change | Commit |
+|---|------------------|--------|--------|
+| 1 | PREMANT Guide Specification (Word + PDF), page 2 and 3 | 2.3.D monitoring wire "1.5 mm² (0.0023 in²)"; 2.4.G "PN 16 (232 psi)"; 2.4.H "PN 16 (232 psi) [PN 25 (362 psi)]". Regenerated, still 4 pages | `bbca889` |
+| 2 | SECON-X Data Sheet download name (`data/groups/secon-x.json`, `src/secon-x.html`) | `3_SEC_Data Sheet_2025.pdf` → `3_SEC_Data Sheet_2022 Feb.pdf` (rule needs year and month; edition mark on the sheet is US 02/22) | `6dee6e7` |
+| 3 | Academy INDUCON course (`data/academy/inducon.json`) | Note of the Technical Data Sheet "4 pages · draft" → "4 pages" | `e2ab0bf` |
+
+Checks after the changes at 1440 / 820 / 390: no console or page errors, no HTTP 4xx, `scrollWidth == clientWidth` on 14 pages, 105 internal links resolve, build prints `0 files referenced in data/ are not in site/`.
+
+### Findings that need a new PDF (no source in the repo)
+
+Project rules
+
+- SECON-X Data Sheet, pages 1 and 2: the published file is a printer's proof (slug "93828_bruca SECONX 1 Proof" and crop marks visible). Page 2 footer carries two street addresses (Rome GA, Wunstorf) and bruggpipe.com. Typo "vauum". Temperature "–13 °F to +122 °F" without °C.
+- FLEXWELL-HL Data Sheet, page 2: footer with two street addresses and pipesystems.com. Page 1 typos: "316lL", "interstital" (twice), "can operated as a suction or pressure systems".
+- CASAFLEX USP Page and Product Information (all pages): footer has only "bruggpipes.com"; email and phone are missing, pattern differs from PREMANT / ARMOPEX / INDUCON.
+- TDS of PREMANT, PREMANT Joints, CASAFLEX, CALPEX, ARMOPEX: contact footer on the last page only.
+- Metric values without imperial: PREMANT TDS p.2 wire cross-sections 1.5 / 0.5 / 0.8 mm², p.3 "fines ≤ 0.25 mm", p.5 and p.6 soil 1.2 W/mK, jacket 0.4 W/mK, foam 0.0270 / 0.0260 W/mK; PREMANT Joints TDS p.4 column "Reduced to D, mm"; PREMANT USP / Product Information "100s of km"; CASAFLEX Product Information p.2 "λ ≤ 0.025 W/m·K" and "1.2 W/m·K"; CASAFLEX TDS p.3 "300 kN"; CALPEX TDS p.1 carrier pipe density "932-935 kg/m3" and "0.38 W/mK", p.2 "2x 40 mm"; CALPEX Product Information p.4 "75–160 mm", "76–126 mm", "76–202 mm"; BIOFLEX USP "100 kW"; INDUCON TDS p.1 "About 2 kW ... 5.5 kW" (electrical, no conversion needed).
+- US spelling: ARMOPEX TDS p.1 "Aluminium foil" → "Aluminum foil", "fulfils" → "fulfills". CALPEX TDS p.1 line breaks "hea-ting", "techno-logy".
+- Layout: INDUCON TDS p.3 and p.4 start with table rows without their header (coil tool table, DUO table).
+
+Wrong or loose conversions
+
+- CALPEX Guide Specification p.2, 1.3.C.3.a: "160 psi at 73.4 °F (1,055 kPa at 23 °C)" → 1,103 kPa (the section says SI values govern; 1,055 kPa is 153 psi).
+- CALPEX USP ("3.07 to 7.20 in (76 to 182 mm)") and Product Information p.2 and p.3 (3.07 (76), 3.66 (91), 4.45 (111), 5.03 (126), 5.63 (142), 6.42 (162), 7.20 (182)): inch values of the real jacket OD beside the nominal type number. TDS and Guide Specification give 78 / 93 / 113 / 128 / 143 / 163 / 183 mm.
+- CALPEX TDS p.4 and p.5 and Guide Specification p.7 and p.8, minimum bending radius rounded down: 1.6 ft (0.50 m) → 1.7; 1.8 (0.55) → 1.9; 2.1 (0.65) → 2.2; 2.6 (0.80) → 2.7; 3.6 (1.10) → 3.7; 3.9 (1.20) → 4.0. The website already shows the rounded-up values.
+- CALPEX TDS p.4: type 1.00"/3.66" weight "0.8 lb/ft (1.3 kg/m)" → 0.9 (same 1.3 kg/m is 0.9 in the next row). Jacket OD "5.03 (128)" → 5.04 (TDS, Guide Specification, Product Information; ARMOPEX has 5.04). Jacket wall "0.08 (1.90)" → 0.07, "0.10 (2.70)" → 0.11.
+- ARMOPEX TDS p.3: jacket wall 63/126 "0.10 (2.70)" → 0.11 (Product Information p.4 has 0.11).
+- BIOFLEX USP, Installation Manual and website: "70 psi (5 bar)"; 5 bar is 72.5 psi, 70 psi is 4.8 bar.
+- PREMANT Product Information p.4: water content NPS 32 "40.02" gal/ft, TDS p.4 "40.01".
+- SECON-X Data Sheet p.2: OD 2 in pipe "2.9 / 75" (2.95), bending radius 3 in "41 / 1050" (41.3; website rounds up to 42).
+
+### Value mismatches and content questions for the factory
+
+- INDUCON casing range: PREMANT Joints TDS p.1 and p.2 "3.54 to 27.95 in (90 to 710 mm)", welding band 20 mm only, equipment "approx. 33 lb (15 kg)", "operated with a standard power generator". INDUCON TDS, INDUCON USP and the website: 90 to 1,200 mm, band 20 and 30, generator 19.8 lb (9 kg), frequency converter needed in North America. The Joints TDS looks outdated (source: brochure February 2025).
+- INDUCON USP "DUO 2 × 1–6 in (DN 25–150)": the TDS p.4 excludes DUO DN 125.
+- CALPEX coil lengths: TDS p.4 and p.5 "Max. Coil Length" (2,300 / 1,400 / 985 / 700 / 350 / 300 / 120 ft, coil OD 96 in) against Product Information p.2 and p.3 "Longest coil, flatbed" for the same 96 in coil (2,850 / 1,650 / 1,200 / 800 / 400 / 350 / 140 ft). Which is the standard coil?
+- CALPEX Guide Specification p.2: "Continuous operating temperature 176 °F (80 °C)" and "203 °F (95 °C), fluctuating"; USP, Product Information and TDS only give "max. 203 °F". Guide Specification p.4: foam "0.0216 W/(m·K)" for jackets above 143 mm; the TDS gives ≤ 0.0199 for all sizes. Guide Specification p.4 and Product Information p.4: electrofusion couplers "75 to 160 mm", range ends at 140 mm.
+- CALPEX TDS p.4: bending radius 1.50"/3.66" is 1.8 ft (0.55 m) but 1.00" and 1.25" in the same jacket are 2.3 ft (0.70 m); 2.00"/4.45" is 2.0 ft (0.60 m) but 1.50"/4.45" is 2.5 ft (0.75 m).
+- CASAFLEX type 127/202: jacket OD "8.27 in (210 mm)" in TDS p.4, Product Information p.3 and Guide Specification p.7, but "7.95 (202)" in the TDS trench table p.3 and "8.0 in 202 mm" in the Product Information trench table p.3.
+- CASAFLEX Guide Specification: 2.4.C / 2.5.B "compact press-type fitting" is not in the TDS or Product Information. 1.7 warranty "[one year] from delivery" differs from the agreed wording (standard, per the BRUGG Pipes General Terms and Conditions); CALPEX Guide Specification 1.7 has "[___] years from the date of shipment"; PREMANT has no warranty article. The specifier note says "US customary units govern", while the CASAFLEX TDS and the PREMANT and CALPEX specifications say metric / SI values govern.
+- PREMANT: Product Information p.4 lists NPS 36 and 40 as range ("22 sizes"), TDS p.4 says "NPS 36 and 40 on request". DUO water content per pipe (TDS p.6, Product Information p.5) differs from UNO for the same steel pipe (NPS 1¼: 0.082 against 0.088 gal/ft; 1½: 0.111 / 0.118; 2: 0.184 / 0.188; 2½: 0.308 / 0.312; 6: 1.63 / 1.62). Guide Specification 2.6.A expansion pads "closed-cell crosslinked polyethylene foam", TDS p.2 "PE particle foam".
+- SECON-X Data Sheet p.2: size "SEC 3"" has "Nominal ID 4" / 100"; overview card says "Pressure: 145 psig, Sizes: 1" to 3"" although the 3 in size is rated 50 psig (the product page says so).
+- ARMOPEX overview card "Sizes: 1¼" to 5"": the largest carrier pipe is 4.61 in OD / 4.02 in ID; fittings are listed "1¼ in to 4 in".
+- Download names: FLEXWELL-HL data sheet is stage 4 (`4_FSR_Data Sheet_2021 Mar`), SECON-X data sheet stage 3. Which stage number is right for a data sheet?
+- Claims without a source in the document: "Top 3 manufacturer" (PREMANT USP, Product Information); "BRUGG is the only supplier with the full portfolio" (CALPEX Product Information p.4); "Best-in-class insulation ... Winner of the Danish Technological Institute test ... seven years in a row" (CALPEX USP); "UV-resistant for 20 years" (CALPEX TDS p.1); "1,000+ digesters", "8 h against about 80 h" (BIOFLEX USP).
+- No Guide Specification exists for ARMOPEX, BIOFLEX, SECON-X, FLEXWELL-HL and INDUCON; no Word file for CALPEX in the repo ("Word file on request"). BIOFLEX, SECON-X and FLEXWELL-HL have no Product Information and no TDS in the project layout.
+
+### Not checked
+
+- Catalogs, installation manuals, submittal documents, cost calculation sheets, brochures, SECON-X Technical Details, operating instructions (outside the four document types).
+- The values against the factory catalogs; standards texts (ASTM, EN, CEN/TS) themselves.
+- Pages only at 60 dpi on contact sheets: layout level, not every character; the text layer was read in full.
+- The live Netlify deployment, real phones, Safari and Firefox.
+
 ## 2026-12-06 · run 1
 
 Restore point before the run: `c718d77`. Personas walked: consulting engineer, owner/operator, contractor, buyer/distributor, first-time phone visitor; Canada check. Pages: overview, PREMANT, CASAFLEX, CALPEX, ARMOPEX, BIOFLEX, BIOFLEX sizing tool, SECON-X, FLEXWELL-HL, INDUCON, configurator, academy, both course pages, at 1440 / 820 / 390 px.
