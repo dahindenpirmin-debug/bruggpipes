@@ -68,3 +68,6 @@ section[id]{scroll-margin-top:56px}
 /* overview: CAD / BIM block, text beside the button on wide screens, stacked on tablets and phones */
 .split.cadrow{grid-template-columns:1.4fr 1fr}
 @media (max-width:900px){.split.cadrow{grid-template-columns:1fr;gap:24px}}
+
+/* size tables: metric values beside the imperial ones in body grey (7.9:1 on white) instead of light steel (3.1:1) */
+td i{color:#4A5160}
