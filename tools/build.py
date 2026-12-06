@@ -45,7 +45,7 @@ extra='''
 .card .txt{padding:20px 22px 0;flex:1}
 .card h3{font:700 22px/1.2 var(--body);margin:10px 0 6px}.card h3 a{color:var(--blue);text-decoration:none}
 .card .line{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:500;margin:0;height:42px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.card .pic svg{margin-bottom:14px}
-.tag{display:inline-block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:var(--blue);background:var(--tint)}.tag.heat{color:#C8402F;background:#FBEDEA}
+.tag{display:inline-block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:var(--blue);background:var(--tint)}.tag.heat{color:#B03626;background:#FBEDEA}
 .card ul{list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--grey);font-weight:400}.card li{padding:7px 0;border-top:1px solid var(--line)}.card .facts li{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.card .facts span{color:var(--grey);white-space:nowrap}.card .facts b{font-weight:600;color:var(--ink);text-align:right}
 .card .foot{padding:18px 22px 20px;margin-top:auto}
 .go{display:block;font:700 14px var(--body);color:#fff;background:var(--blue);padding:12px 16px;text-align:center;text-decoration:none}.go:after{content:" \\2192"}.go:hover{background:#1B2A6B}
@@ -575,6 +575,10 @@ import glob as _g
 for _f in _g.glob(SITE+'/**/*.html',recursive=True):
     if '/admin/' in _f or _f.endswith('/404.html'): continue
     _h=open(_f,encoding='utf-8').read()
-    if 'assets/zoom.js' not in _h and '</body>' in _h:
-        open(_f,'w',encoding='utf-8').write(_h.replace('</body>','<script src="/assets/zoom.js" defer></script>\n</body>',1))
+    _o=_h
+    if 'assets/zoom.js' not in _h and '</body>' in _h: _h=_h.replace('</body>','<script src="/assets/zoom.js" defer></script>\n</body>',1)
+    # pictures below the first section load only when the visitor scrolls near them (saves mobile data on long product pages)
+    _i=[m.start() for m in re.finditer(r'<section\b',_h)]
+    if len(_i)>1: _h=_h[:_i[1]]+re.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo)','<img loading="lazy" decoding="async" ',_h[_i[1]:])
+    if _h!=_o: open(_f,'w',encoding='utf-8').write(_h)
 print('built;',len(set(MISSING)),'files referenced in data/ are not in site/ and are hidden')
