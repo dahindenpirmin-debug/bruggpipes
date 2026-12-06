@@ -68,3 +68,5 @@
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   }
 })();
+
+(function(){var h=document.getElementById('hero3'),b=document.getElementById('h3p');if(!h||!b)return;b.addEventListener('click',function(){var p=h.classList.toggle('paused');b.setAttribute('aria-pressed',p?'true':'false');b.setAttribute('aria-label',p?'Play background pictures':'Pause background pictures');b.textContent=p?'\u25B6':'II';});})();
