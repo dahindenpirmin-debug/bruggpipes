@@ -96,3 +96,7 @@ td i{color:#4A5160}
 
 /* touch screens: service selector, view switch and card buttons on the overview reach 44 px tap height (look unchanged with a mouse) */
 @media (pointer:coarse),(max-width:900px){.tm,.viewsw button{min-height:44px}.go{padding-top:15px;padding-bottom:15px}}
+
+/* very narrow phones (320 px): nothing may be wider than the screen */
+@media (max-width:360px){figure,img,video,input,select,textarea,label{max-width:100%;box-sizing:border-box}figure{margin-left:0;margin-right:0}main a.btn,main a.dl{max-width:100%;white-space:normal;box-sizing:border-box}}
+@media (max-width:360px){.steps,.reg,.toc{grid-template-columns:minmax(0,1fr)!important}.steps>*,.reg>*,.toc>*{min-width:0}}

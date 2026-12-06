@@ -90,12 +90,16 @@ def build_extra():
                 lib[v['library']].append((G['name'],slug,v.get('title'),v.get('description'),v,d))
         for d in D:
             if d.get('library') in lib and d['id'] not in used: lib[d['library']].append((G['name'],slug,d.get('title'),d.get('description'),None,d))
+    def _pages(d):
+        m=re.search(r'(\d+) pages?',d.get('note') or '')
+        if m: return m.group(0)
+        n=d.get('pages'); return (f'{n} page'+('s' if n!=1 else '')) if n else ''
     def _row(name,slug,title,desc,v,d):
         t=re.sub(r'^Installation Manual[\s,]*','',title or ''); t=(t[:1].upper()+t[1:]) if t else 'Installation manual'
         if not v and 'manual' not in t.lower() and 'nload' not in t: t+=' (manual)'
         o=f'<li data-g="{slug}"><span class="tag">{e(name)}</span><div><b>{e(t)}</b><span>{e(desc)}</span></div><p class="act">'
         if v: o+=f'<a class="dl sm" href="/{slug}/?v={e(v["id"])}#installation">Video'+(f' · {e(v.get("duration"))}' if v.get('duration') else '')+'</a>'
-        if d: n=e(d.get('download_name') or os.path.basename(d['file'])); o+=f'<a class="dl sm" href="{e(d["file"])}" target="_blank" rel="noopener" download="{n}">Manual (PDF)'+(f' · {e(d.get("note"))}' if d.get('note') and 'page' in d['note'] else '')+'</a>'
+        if d: n=e(d.get('download_name') or os.path.basename(d['file'])); o+=f'<a class="dl sm" href="{e(d["file"])}" target="_blank" rel="noopener" download="{n}">Manual (PDF)'+(f' · {_pages(d)}' if _pages(d) else '')+'</a>'
         if d and d.get('course'): o+=f'<a class="dl sm solid" href="{e(d["course"])}">Online course</a>'
         return o+'</p></li>'
     nlib=sum(len(x) for x in lib.values())

@@ -154,7 +154,8 @@
       "note": "German / English",
       "file": "/casaflex/docs/manual-uno-pn16.pdf",
       "download_name": "8_CFL_Installation Manual UNO PN 16_2026 Jan.pdf",
-      "library": "connections"
+      "library": "connections",
+      "pages": 15
     },
     {
       "id": "docs/manual-uno-pn25.pdf",
@@ -164,7 +165,8 @@
       "note": "German / English",
       "file": "/casaflex/docs/manual-uno-pn25.pdf",
       "download_name": "8_CFL_Installation Manual UNO PN 25_2026 Jan.pdf",
-      "library": "connections"
+      "library": "connections",
+      "pages": 17
     },
     {
       "id": "docs/manual-uno-dn100.pdf",
@@ -174,7 +176,8 @@
       "note": "German / English",
       "file": "/casaflex/docs/manual-uno-dn100.pdf",
       "download_name": "8_CFL_Installation Manual UNO DN 100_2026 Jan.pdf",
-      "library": "connections"
+      "library": "connections",
+      "pages": 9
     },
     {
       "id": "docs/manual-duo.pdf",
@@ -184,7 +187,8 @@
       "note": "German / English",
       "file": "/casaflex/docs/manual-duo.pdf",
       "download_name": "8_CFL_Installation Manual DUO_2024 Aug.pdf",
-      "library": "connections"
+      "library": "connections",
+      "pages": 9
     }
   ],
   "finder": {
@@ -197,5 +201,11 @@
       "mtw",
       "cond"
     ]
-  }
+  },
+  "card_metric": [
+    "150 °C",
+    "16 or 25 bar",
+    "DN 20 to DN 100"
+  ],
+  "card_leak": "Monitoring wires"
 }

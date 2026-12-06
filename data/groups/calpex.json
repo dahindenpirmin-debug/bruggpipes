@@ -328,5 +328,10 @@
     ],
     "peak": 210,
     "peak_text": "Peak 210 °F (48 h, SDR 9) or 212 °F (100 h, SDR 11)"
-  }
+  },
+  "card_metric": [
+    "95 °C",
+    "6.9 bar at 82 °C",
+    "25 to 140 mm"
+  ]
 }

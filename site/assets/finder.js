@@ -33,7 +33,8 @@
           c.classList.remove('yes', 'peak', 'no'); c.classList.add(st); if (st === 'yes') n++; if (st === 'peak') pk++;
           c.querySelector('.tst').textContent = st === 'yes' ? 'Suitable' : st === 'peak' ? 'Short-term peak only' : 'Below your temperature';
         });
-        tmsg.textContent = v + ' \u00B0F is ' + cls + ': ' + (n ? n + (n === 1 ? ' system runs' : ' systems run') + ' at this temperature' + (pk ? ', ' + pk + ' more for short peaks.' : '.') : (pk ? 'short-term peaks only. Talk to us: sales.bpna@brugg.com, +1 815 927 7355.' : 'no standard system. Talk to us: sales.bpna@brugg.com, +1 815 927 7355.'));
+        tmsg.textContent = v + ' \u00B0F is ' + cls + ': ' + (n ? n + (n === 1 ? ' system runs' : ' systems run') + ' at this temperature' + (pk ? ', ' + pk + ' more for short peaks.' : '.') : (pk ? 'short-term peaks only. For continuous service we offer ISOBRUGG steel casing pipe: send us your specs, sales.bpna@brugg.com, +1 815 927 7355.' : 'above the range of these systems. We offer ISOBRUGG steel casing pipe: send us your specs, sales.bpna@brugg.com, +1 815 927 7355.'));
+        var iso = document.getElementById('fiso'); if (iso) iso.classList.toggle('hot', v > 302);
       } else {
         cards.forEach(function (c) {
           var ok = c.dataset.svc.split('|').indexOf(mode) > -1; c.classList.remove('yes', 'peak', 'no'); c.classList.add(ok ? 'yes' : 'no'); if (ok) n++;

@@ -50,16 +50,6 @@
       "poster": "/armopex/media/poster-install-en.jpg",
       "manual": "docs/installation-manual.pdf",
       "library": "connections"
-    },
-    {
-      "id": "install-uk",
-      "title": "Screw fitting",
-      "description": "Ukrainian narration, detailed",
-      "duration": "15:44 min",
-      "file": "/armopex/media/install-uk.mp4",
-      "poster": "/armopex/media/poster-install-uk.jpg",
-      "manual": "docs/installation-manual.pdf",
-      "library": "connections"
     }
   ],
   "documents": [
@@ -163,7 +153,8 @@
       "note": "German / English / French / Italian",
       "file": "/armopex/docs/installation-manual-original.pdf",
       "download_name": "8_APX_Installation Manual Original_2026 Aug.pdf",
-      "library": "general"
+      "library": "general",
+      "pages": 15
     }
   ],
   "finder": {
@@ -175,5 +166,10 @@
       "ltw"
     ],
     "peak_text": "Peak 239 °F for 100 h"
-  }
+  },
+  "card_metric": [
+    "85 °C",
+    "12 bar",
+    "40 to 125 mm"
+  ]
 }

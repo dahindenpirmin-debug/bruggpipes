@@ -89,5 +89,11 @@
       "DEF",
       "Industry"
     ]
-  }
+  },
+  "card_metric": [
+    "−25 to +50 °C",
+    "10 bar",
+    "DN 25 to DN 80"
+  ],
+  "card_leak": "Double wall, monitored"
 }

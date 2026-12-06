@@ -66,7 +66,7 @@ var $=function(i){return document.getElementById(i)};
 var FT=3.28084, f0=function(x){return Math.round(x).toLocaleString('en-US')}, f1=function(x){return (Math.round(x*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})};
 var toC=function(f){return (f-32)/1.8}, toF=function(c){return c*1.8+32};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function row(tb,cells,head){var tr=el('tr');cells.forEach(function(c){tr.appendChild(el(head?'th':'td',null,c))});tb.appendChild(tr);return tr}
+function row(tb,cells,head){var tr=el('tr');if(head)tb._h=cells;cells.forEach(function(c,i){var d=el(head?'th':'td',null,c);if(!head&&tb._h&&tb._h[i])d.setAttribute('data-l',tb._h[i]);tr.appendChild(d)});tb.appendChild(tr);return tr}
 var NS='http://www.w3.org/2000/svg';
 function sv(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function draw(p,r){
@@ -160,7 +160,7 @@ function run(){
    ['Flow per circuit / total',f0(gpmC)+' / '+f0(gpm)+' gpm ('+f1(k.m/RHO*3600)+' / '+f1(r.flow/RHO*3600)+' m³/h)'],
    ['Length of one loop',f0(r.loop*FT)+' ft ('+f1(r.loop)+' m)'],
    ['Rows on the wall',k.rows+' rows, 10 in apart; top row '+f1(r.stackTop*FT)+' ft above the floor'],
-   ['Pipe per digester volume',(Math.round(r.rrk*1000)/10)+' cm per m³ (usual range '+r.rrkRange[0]*100+' to '+r.rrkRange[1]*100+')']
+   ['Pipe per digester volume',(Math.round(r.rrk*124.19)/10)+' ft per 1,000 gal ('+(Math.round(r.rrk*1000)/10)+' cm per m³); usual range '+(Math.round(r.rrkRange[0]*124.19)/10)+' to '+(Math.round(r.rrkRange[1]*124.19)/10)+' ft per 1,000 gal ('+r.rrkRange[0]*100+' to '+r.rrkRange[1]*100+' cm per m³)']
   ].forEach(function(x){row(kv,x)});
   var notes=$('notes');notes.textContent='';
   function note(t){notes.appendChild(el('li',null,t))}

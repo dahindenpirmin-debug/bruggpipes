@@ -11,7 +11,7 @@
     "Sizes: ¾\" to 40\""
   ],
   "legacy": true,
-  "tagline": "Rigid district heating pipe from a top manufacturer.",
+  "tagline": "Rigid pre-insulated steel pipe for district heating and cooling mains.",
   "description": "",
   "hero_image": "/premant/media/hero.jpg",
   "key_figures": [
@@ -96,7 +96,7 @@
       "section": "",
       "title": "Technical Data Sheet",
       "description": "Design, dimensions UNO and DUO, heat loss, design values, trench",
-      "note": "6 pages · draft",
+      "note": "6 pages",
       "file": "/premant/docs/technical-data-sheet.pdf",
       "download_name": "3_PRE_Technical Data Sheet_2026 Nov.pdf"
     },
@@ -105,7 +105,7 @@
       "section": "",
       "title": "Technical Data Sheet Joints",
       "description": "UNLINCON, LINCON, INDUCON, EWELCON: design, sizes, technical data",
-      "note": "4 pages · draft",
+      "note": "4 pages",
       "file": "/premant/docs/technical-data-sheet-joints.pdf",
       "download_name": "3_PRE_Technical Data Sheet Joints_2026 Nov.pdf"
     },
@@ -114,7 +114,7 @@
       "section": "",
       "title": "Catalog PREMANT UNO",
       "description": "Complete catalog: pipes, fittings, joints, accessories, planning and installation; metric",
-      "note": "70 pages",
+      "note": "70 pages · metric",
       "file": "/premant/docs/catalog-uno.pdf",
       "download_name": "3_PRE_Catalog UNO_2026 Jun.pdf"
     },
@@ -123,7 +123,7 @@
       "section": "",
       "title": "Catalog PREMANT DUO",
       "description": "Complete catalog for the twin pipe system; metric",
-      "note": "30 pages",
+      "note": "30 pages · metric",
       "file": "/premant/docs/catalog-duo.pdf",
       "download_name": "3_PRE_Catalog DUO_2018 Feb.pdf"
     },
@@ -132,7 +132,7 @@
       "section": "",
       "title": "Guide Specification",
       "description": "Section 33 61 13, three-part format, for the Engineer of Record",
-      "note": "4 pages · draft",
+      "note": "4 pages",
       "file": "/premant/docs/guide-specification.pdf",
       "download_name": "4_PRE_Guide Specification_2026 Nov.pdf"
     },
@@ -159,7 +159,7 @@
       "section": "",
       "title": "Installation Manual",
       "description": "Unloading, trench, laying, welding, joints, expansion pads, backfill, final checks",
-      "note": "8 pages · draft",
+      "note": "8 pages",
       "file": "/premant/docs/manual-installation.pdf",
       "download_name": "8_PRE_Installation Manual_2026 Nov.pdf",
       "library": "general"
@@ -172,7 +172,8 @@
       "note": "German / English",
       "file": "/premant/docs/manual-unlincon.pdf",
       "download_name": "8_PRE_Installation Manual UNLINCON_2026 Mar.pdf",
-      "library": "joints"
+      "library": "joints",
+      "pages": 15
     },
     {
       "id": "docs/manual-unlincon-en.pdf",
@@ -193,5 +194,11 @@
       "ltw",
       "mtw"
     ]
-  }
+  },
+  "card_metric": [
+    "144 °C",
+    "25 bar",
+    "DN 20 to DN 1000"
+  ],
+  "card_leak": "Monitoring wires"
 }

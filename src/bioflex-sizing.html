@@ -116,7 +116,7 @@ footer .group{font:700 12px var(--body);letter-spacing:.14em;color:var(--blue);m
 .duo{display:grid;grid-template-columns:1.3fr 1fr;gap:8px}.form button{margin-top:20px;width:100%;cursor:pointer;font-family:var(--body)}
 #msg{color:#B3261E;font-weight:600;font-size:14.5px;min-height:1.4em;margin:12px 0 0}
 .res{display:grid;grid-template-columns:1.25fr 1fr 1fr;background:var(--blue);color:#fff}.res div{padding:22px 20px;border-left:1px solid rgba(255,255,255,.25)}.res div:first-child{border-left:0}.res b{display:block;font:700 clamp(26px,3.2vw,40px)/1 var(--body);letter-spacing:-.02em}.res span{display:block;margin-top:8px;font-size:13.5px;color:#D5DAF0}.res small{display:block;font:700 11.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:#C5CCEC;margin-bottom:8px}
-#out h3{font:700 19px var(--body);margin:34px 0 0}#out .scroll{margin-top:10px}#out .scroll table{min-width:560px;font-size:14.5px}#out .scroll table.kv{min-width:0}#out .kv td:last-child{overflow-wrap:anywhere}#out tr.sel td{font-weight:600;background:var(--tint)}#out p.fine{margin-top:10px}
+@media (max-width:640px){#out .scroll{overflow:visible}#out .scroll table:not(.kv){min-width:0;display:block}#out table:not(.kv) thead,#out table:not(.kv) tr:first-child:has(th){display:none}#out table:not(.kv) tbody,#out table:not(.kv) tr,#out table:not(.kv) td{display:block}#out table:not(.kv) tr{border:1.5px solid var(--line);padding:8px 12px;margin-bottom:10px;background:#fff}#out table:not(.kv) tr.sel{border-color:var(--blue)}#out table:not(.kv) td{border:0;padding:4px 0;display:grid;grid-template-columns:44% 1fr;gap:10px}#out table:not(.kv) td:before{content:attr(data-l);font:700 11.5px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}}#out h3{font:700 19px var(--body);margin:34px 0 0}#out .scroll{margin-top:10px}#out .scroll table{min-width:560px;font-size:14.5px}#out .scroll table.kv{min-width:0}#out .kv td:last-child{overflow-wrap:anywhere}#out tr.sel td{font-weight:600;background:var(--tint)}#out p.fine{margin-top:10px}
 .figbox{border:1.5px solid var(--line);margin-top:12px;padding:8px;background:#fff}.figbox svg{width:100%;height:auto;display:block}
 .defs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.defs div{background:var(--tint);padding:14px 16px}.defs b{display:block;font:700 15px var(--body);color:var(--blue)}.defs span{display:block;font-size:14px;color:var(--grey);margin-top:4px}
 .nrow{display:grid;grid-template-columns:minmax(200px,1.1fr) 1.2fr 86px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.nrow:first-child{border-top:2px solid var(--ink)}.nt b{display:block;font:700 15.5px var(--body)}.nt span{display:block;font-size:13.5px;color:var(--grey)}.nb{background:var(--tint);height:18px}.nb i{display:block;height:100%}.nb i.blue{background:var(--blue)}.nb i.mid{background:#6F7FC4}.nb i.steel{background:var(--steel)}.nrow em{font:700 18px var(--body);font-style:normal;text-align:right;color:var(--ink)}#need{margin-top:12px}
@@ -246,7 +246,7 @@ var $=function(i){return document.getElementById(i)};
 var FT=3.28084, f0=function(x){return Math.round(x).toLocaleString('en-US')}, f1=function(x){return (Math.round(x*10)/10).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})};
 var toC=function(f){return (f-32)/1.8}, toF=function(c){return c*1.8+32};
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
-function row(tb,cells,head){var tr=el('tr');cells.forEach(function(c){tr.appendChild(el(head?'th':'td',null,c))});tb.appendChild(tr);return tr}
+function row(tb,cells,head){var tr=el('tr');if(head)tb._h=cells;cells.forEach(function(c,i){var d=el(head?'th':'td',null,c);if(!head&&tb._h&&tb._h[i])d.setAttribute('data-l',tb._h[i]);tr.appendChild(d)});tb.appendChild(tr);return tr}
 var NS='http://www.w3.org/2000/svg';
 function sv(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function draw(p,r){
@@ -340,7 +340,7 @@ function run(){
    ['Flow per circuit / total',f0(gpmC)+' / '+f0(gpm)+' gpm ('+f1(k.m/RHO*3600)+' / '+f1(r.flow/RHO*3600)+' m³/h)'],
    ['Length of one loop',f0(r.loop*FT)+' ft ('+f1(r.loop)+' m)'],
    ['Rows on the wall',k.rows+' rows, 10 in apart; top row '+f1(r.stackTop*FT)+' ft above the floor'],
-   ['Pipe per digester volume',(Math.round(r.rrk*1000)/10)+' cm per m³ (usual range '+r.rrkRange[0]*100+' to '+r.rrkRange[1]*100+')']
+   ['Pipe per digester volume',(Math.round(r.rrk*124.19)/10)+' ft per 1,000 gal ('+(Math.round(r.rrk*1000)/10)+' cm per m³); usual range '+(Math.round(r.rrkRange[0]*124.19)/10)+' to '+(Math.round(r.rrkRange[1]*124.19)/10)+' ft per 1,000 gal ('+r.rrkRange[0]*100+' to '+r.rrkRange[1]*100+' cm per m³)']
   ].forEach(function(x){row(kv,x)});
   var notes=$('notes');notes.textContent='';
   function note(t){notes.appendChild(el('li',null,t))}

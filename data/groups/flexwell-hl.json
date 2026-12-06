@@ -65,5 +65,11 @@
       "Industry",
       "LPG"
     ]
-  }
+  },
+  "card_metric": [
+    "−50 to +60 °C",
+    "10 bar",
+    "DN 25 to DN 80"
+  ],
+  "card_leak": "Double wall, monitored"
 }
