@@ -6,10 +6,9 @@
   "made_in_usa": true,
   "card_image": "/media/calpex.png",
   "card_bullets": [
-    "Operating temperature 176 °F (short term 203 °F)",
-    "Operating pressure 87 psi",
-    "0.75\" to 5.5\"",
-    "Up to 2\" NSF 61 certified"
+    "Temperature: 203 °F",
+    "Pressure: 100 psi at 180 °F",
+    "Sizes: ¾\" to 5½\""
   ],
   "legacy": true,
   "tagline": "CALPEX – Flexible Pre-Insulated PEX Pipe for District Heating and Cooling",
@@ -318,5 +317,10 @@
       "download_name": "8_ACC_Installation Manual Electrofusion Coupler for PEX-a_2026 Nov.pdf",
       "library": "connections"
     }
-  ]
+  ],
+  "finder": {
+    "t": 203,
+    "p": "100 psi at 180 °F",
+    "kind": "Flexible, PEX-a"
+  }
 }

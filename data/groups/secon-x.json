@@ -6,10 +6,9 @@
   "made_in_usa": false,
   "card_image": "/media/secon-x.png",
   "card_bullets": [
-    "Gas stations, DEF, marinas, industry",
-    "1 in to 3 in, 316L stainless steel",
-    "145 psig (10 bar), UL 971A",
-    "No welds, no joints in the ground"
+    "Temperature: −13 to +122 °F",
+    "Pressure: 145 psig",
+    "Sizes: 1\" to 3\""
   ],
   "legacy": true,
   "tagline": "SECON-X – Flexible Double-Wall Stainless Steel Fuel Pipe",
@@ -71,5 +70,16 @@
       "file": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/03-industrie/allgemein/EPD_document_EPD-IES-0017460_001_en.pdf",
       "download_name": "EPD.pdf"
     }
-  ]
+  ],
+  "finder": {
+    "media": [
+      "Gasoline",
+      "Diesel",
+      "Ethanol blends",
+      "Biodiesel",
+      "DEF",
+      "Marine and jet fuel"
+    ],
+    "kind": "Stainless steel in plastic secondary pipe"
+  }
 }

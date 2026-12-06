@@ -6,9 +6,9 @@
   "made_in_usa": true,
   "card_image": "/media/armopex.jpg",
   "card_bullets": [
-    "Operating temperature 203 °F (short term 239 °F)",
-    "Operating pressure 174 psi",
-    "1.25\" to 5\" (DN 20–125)"
+    "Temperature: 185 °F",
+    "Pressure: 174 psi",
+    "Sizes: 1¼\" to 5\""
   ],
   "legacy": true,
   "tagline": "ARMOPEX – Flexible Pipe for Medium-Pressure District Heating",
@@ -165,5 +165,11 @@
       "download_name": "8_APX_Installation Manual Original_2026 Aug.pdf",
       "library": "general"
     }
-  ]
+  ],
+  "finder": {
+    "t": 185,
+    "peak": 239,
+    "p": "174 psi",
+    "kind": "Flexible, reinforced PE-Xa"
+  }
 }

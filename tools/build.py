@@ -39,14 +39,14 @@ extra='''
 .grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:22px;margin-top:40px}
 .card{display:flex;flex-direction:column;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
 .card:hover{border-color:var(--blue);box-shadow:0 22px 44px -28px rgba(27,42,107,.65);transform:translateY(-2px)}
-.card .pic{position:relative;display:flex;align-items:flex-end;justify-content:center;height:210px;padding:18px 18px 0;background:var(--tint);overflow:hidden}
+.card .pic{position:relative;display:flex;align-items:flex-end;justify-content:center;height:168px;padding:14px 18px 0;background:var(--tint);overflow:hidden}
 .card .pic>img:first-child{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:bottom;mix-blend-mode:multiply}
 .card .usa{position:absolute;left:14px;top:14px;width:44px}
 .card .txt{padding:20px 22px 0;flex:1}
 .card h3{font:700 22px/1.2 var(--body);margin:10px 0 6px}.card h3 a{color:var(--blue);text-decoration:none}
 .card .line{font-size:14.5px;line-height:1.45;color:var(--ink);font-weight:500;margin:0;height:42px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.card .pic svg{margin-bottom:14px}
 .tag{display:inline-block;font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;color:var(--blue);background:var(--tint)}.tag.heat{color:#C8402F;background:#FBEDEA}
-.card ul{list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--grey);font-weight:400}.card li{padding:7px 0;border-top:1px solid var(--line)}
+.card ul{list-style:none;margin:14px 0 0;padding:0;font-size:14px;color:var(--grey);font-weight:400}.card li{padding:7px 0;border-top:1px solid var(--line)}.card .facts li{display:flex;justify-content:space-between;gap:14px;align-items:baseline}.card .facts span{color:var(--grey);white-space:nowrap}.card .facts b{font-weight:600;color:var(--ink);text-align:right}
 .card .foot{padding:18px 22px 20px;margin-top:auto}
 .go{display:block;font:700 14px var(--body);color:#fff;background:var(--blue);padding:12px 16px;text-align:center;text-decoration:none}.go:after{content:" \\2192"}.go:hover{background:#1B2A6B}
 .card .more{display:flex;gap:6px 16px;justify-content:center;margin:12px 0 0;font-size:13px;font-weight:600;white-space:nowrap;height:20px;overflow:hidden;flex-wrap:wrap}.card .more a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}.card .more a:hover{border-bottom-color:var(--blue)}
@@ -218,6 +218,39 @@ def explorer(h,slug):
     out=re.sub(r'\s*<ol class="legend">.*?</ol>','',out,count=1,flags=re.S)
     out=out.replace('<div class="two">','<p class="xp-hint">Move the pointer over a number or a line, or tap it, to see what each part is.</p><div class="two xp">',1)
     return h.replace(sec,out,1).replace('</body>','<script src="/assets/explorer.js" defer></script>\n</body>',1)
+
+SHOW_FINDER=os.environ.get('SHOW_FINDER')=='1'   # preview only until approved
+# ---------- overview: find your system (heating by temperature, fuel by medium) ----------
+def finder_html():
+    L=[(k,G) for k,G in GROUPS.items() if G.get('status')=='live' and G.get('finder')]
+    heat=sorted([(k,G) for k,G in L if G['finder'].get('t')],key=lambda kv:-(kv[1]['finder'].get('peak') or kv[1]['finder']['t']))
+    fuel=[(k,G) for k,G in L if G['finder'].get('media')]
+    if not heat and not fuel: return ''
+    MAX=380.0; rows=''
+    for k,G in heat:
+        f=G['finder']; t=f['t']; pk=f.get('peak')
+        bar=f'<span class="fb" style="width:{t/MAX*100:.1f}%"></span>'+(f'<span class="fp" style="left:{t/MAX*100:.1f}%;width:{(pk-t)/MAX*100:.1f}%"></span>' if pk else '')
+        rows+=f'<a class="frow" href="{k}/"><span class="fn"><b>{e(G["name"])}</b><i>{e(f.get("kind",""))}</i></span><span class="ft">{bar}<em style="left:{(pk or t)/MAX*100:.1f}%">{t} °F'+(f' <small>peaks {pk} °F</small>' if pk else '')+f'</em></span><span class="fpsi">{e(f.get("p",""))}</span></a>'
+    axis=''.join(f'<span style="left:{v/MAX*100:.1f}%">{v} °F</span>' for v in (100,200,300))
+    media=[]
+    for k,G in fuel:
+        for m in G['finder']['media']:
+            if m not in media: media.append(m)
+    mt=''
+    if fuel:
+        mt='<table class="fm"><thead><tr><th></th>'+''.join(f'<th><a href="{k}/">{e(G["name"])}</a><i>{e(G["finder"].get("kind",""))}</i></th>' for k,G in fuel)+'</tr></thead><tbody>'+''.join('<tr><td>'+e(m)+'</td>'+''.join(('<td class="y" aria-label="yes">●</td>' if m in G['finder']['media'] else '<td class="n" aria-label="not listed">–</td>') for k,G in fuel)+'</tr>' for m in media)+'</tbody></table><p class="ffine">● named in the data sheet. – not listed: ask us.</p>'
+    bio=GROUPS.get('bioflex'); bioh=f'<a class="fbio" href="bioflex/"><b>Heating a biogas digester?</b><span>BIOFLEX: one stainless steel pipe along the tank wall, no welds inside.</span><em>Open BIOFLEX</em></a>' if bio and bio.get('status')=='live' else ''
+    css=('<style>.finder{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:34px;align-items:start}.fbox{border:1.5px solid var(--line);background:#fff;padding:26px 26px 22px}.fbox h3{font:700 20px var(--body);margin:0 0 4px}.fbox>p{font-size:14.5px;color:var(--grey);margin:0 0 20px}'
+     '.frow{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;align-items:center;padding:13px 8px;margin:0 -8px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.frow:hover{background:var(--tint)}.fn b{display:block;font:700 15.5px var(--body);color:var(--blue)}.fn i,.fm th i{display:block;font-style:normal;font-size:12px;color:var(--grey);line-height:1.3;font-weight:400}'
+     '.ft{position:relative;height:30px;background:linear-gradient(90deg,var(--tint),var(--tint)) left/100% 12px no-repeat;background-position:0 9px}.fb{position:absolute;left:0;top:9px;height:12px;background:linear-gradient(90deg,#F2B8A8,#C8402F)}.fp{position:absolute;top:9px;height:12px;background:repeating-linear-gradient(135deg,#C8402F 0 3px,#F2B8A8 3px 6px)}'
+     '.ft em{position:absolute;top:-9px;transform:translateX(-100%);font:700 13px var(--body);font-style:normal;white-space:nowrap;color:var(--ink)}.ft em small{font-weight:500;color:var(--grey);font-size:11.5px}.fpsi{font:600 13px var(--body);text-align:right;color:var(--ink)}'
+     '.faxis{position:relative;height:18px;margin:2px 118px 0 164px;border-top:1px solid var(--line)}.faxis span{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;color:var(--grey)}.fhead{display:grid;grid-template-columns:150px 1fr 118px;gap:14px;font:700 10.5px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding-bottom:8px}.fhead span:last-child{text-align:right}'
+     '.fm{width:100%;border-collapse:collapse;font-size:14.5px}.fm th{text-align:center;vertical-align:bottom;padding:0 6px 12px;width:34%}.fm th:first-child{width:32%}.fm th a{font:700 15.5px var(--body);color:var(--blue);text-decoration:none}.fm td{padding:9px 6px;border-top:1px solid var(--line);text-align:center}.fm td:first-child{text-align:left;font-weight:600}.fm .y{color:var(--blue);font-size:15px}.fm .n{color:var(--grey)}.ffine{font-size:12px!important;margin:12px 0 0!important}'
+     '.fbio{display:grid;grid-template-columns:1fr auto;gap:4px 20px;align-items:center;margin-top:28px;padding:18px 22px;background:var(--tint);text-decoration:none;color:var(--ink)}.fbio b{font:700 16px var(--body)}.fbio span{grid-column:1;font-size:14.5px;color:var(--grey)}.fbio em{grid-row:1/3;grid-column:2;font:700 14px var(--body);font-style:normal;color:#fff;background:var(--blue);padding:11px 16px}.fbio em:after{content:" \\2192"}'
+     '@media (max-width:1000px){.finder{grid-template-columns:1fr}}@media (max-width:560px){.frow,.fhead{grid-template-columns:104px 1fr}.fpsi{grid-column:2;text-align:left;font-weight:500;color:var(--grey)}.fhead span:last-child{display:none}.faxis{margin:2px 0 0 118px}.fbox{padding:20px 16px}.fbio{grid-template-columns:1fr}.fbio em{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}}</style>')
+    hb=f'<div class="fbox"><h3>Heating: pick by temperature</h3><p>Continuous operating temperature. Hatched: short-term peak.</p><div class="fhead"><span>System</span><span>Temperature</span><span>Pressure</span></div>{rows}<div class="faxis">{axis}</div></div>' if heat else ''
+    fb=f'<div class="fbox"><h3>Fuel: pick by medium</h3><p>Double-wall pipe for stations, tanks and plants.</p>{mt}</div>' if fuel else ''
+    return f'<section id="finder" class="tinted" style="padding:56px 0"><div class="wrap"><p class="eyebrow">Find your system</p><h2>Start with what flows through the pipe.</h2>{css}<div class="finder">{hb}{fb}</div>{bioh}</div></section>\n'
 # ---------- root overview ----------
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
@@ -239,16 +272,16 @@ for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0
             more.append(f'<a href="{k2}/">{e(G2["name"])}</a>')
     if os.path.exists(f'{SRC}/{slug}-sizing.html'): more.insert(0,f'<a href="{slug}/sizing.html">Sizing tool</a>'); more=[m for m in more if '#range' not in m]
     cards.append(f'<article class="card"><a class="pic" href="{slug}/" tabindex="-1" aria-hidden="true"><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="">{usa}</a>'
-      f'<div class="txt">{tag}<h3><a href="{slug}/">{e(G["name"])}</a></h3><p class="line">{e(line)}</p><ul>'+''.join(f'<li>{e(b)}</li>' for b in (G.get('card_bullets') or []))+'</ul></div>'
+      f'<div class="txt">{tag}<h3><a href="{slug}/">{e(G["name"])}</a></h3><p class="line">{e(line)}</p><ul class="facts">'+''.join((f'<li><span>{e(b.split(": ",1)[0])}</span><b>{e(b.split(": ",1)[1])}</b></li>' if ': ' in b else f'<li>{e(b)}</li>') for b in (G.get('card_bullets') or [])[:3])+'</ul></div>'
       f'<div class="foot"><a class="go" href="{slug}/">Open product page</a><p class="more">{"".join(more)}</p></div></article>')
 CFGPIC='<svg viewBox="0 0 300 190" role="img" aria-label="Route with boiler room and three buildings" style="height:100%;width:auto;max-width:100%"><g fill="none" stroke="#293D91" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 150 H128 V92 H206 V44 H262"/><path d="M128 150 H206" stroke="#8C93A3" stroke-dasharray="2 10"/></g><g fill="#fff" stroke="#293D91" stroke-width="4"><rect x="22" y="128" width="44" height="40"/><rect x="108" y="74" width="40" height="36"/><rect x="186" y="74" width="40" height="36"/><rect x="246" y="24" width="40" height="36"/></g><g font-family="Inter,Arial,sans-serif" font-size="11" font-weight="700" fill="#293D91" text-anchor="middle"><text x="44" y="184">Boiler room</text><text x="128" y="66">1</text><text x="206" y="66">2</text><text x="266" y="16">3</text></g></svg>'
-cards.append('<article class="card tool"><a class="pic" href="configurator/" tabindex="-1" aria-hidden="true">'+CFGPIC+'</a><div class="txt"><span class="tag">Tool</span><h3><a href="configurator/">Configurator</a></h3><p class="line">Size your line in five steps, in imperial or metric units.</p><ul><li>Route in connected sections</li><li>Pipe sizes with velocity and pressure loss</li><li>Fittings, building entries and truck loads</li><li>Project summary as PDF and email draft</li></ul></div><div class="foot"><a class="go" href="configurator/">Open the configurator</a><p class="more"><a href="bioflex/sizing.html">BIOFLEX sizing tool</a><a href="academy/">Academy</a></p></div></article>')
+cards.append('<article class="card tool"><a class="pic" href="configurator/" tabindex="-1" aria-hidden="true">'+CFGPIC+'</a><div class="txt"><span class="tag">Tool</span><h3><a href="configurator/">Configurator</a></h3><p class="line">Size your line in five steps, in imperial or metric units.</p><ul class="facts"><li><span>Units</span><b>Imperial or metric</b></li><li><span>Result</span><b>Sizes, fittings, trucks</b></li><li><span>Output</span><b>PDF and email draft</b></li></ul></div><div class="foot"><a class="go" href="configurator/">Open the configurator</a><p class="more"><a href="bioflex/sizing.html">BIOFLEX sizing tool</a><a href="academy/">Academy</a></p></div></article>')
 body=f'''<div class="wrap intro"><p class="eyebrow">North America</p><h1>District Heating and Cooling Solutions</h1>
 <p class="sub">Pre-insulated pipe systems for North America. Pick a product to open its page with data, videos and documents, or let the configurator size your line.</p><div class="cta"><a class="btn solid" href="configurator/">Open the configurator</a><a class="btn" href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener">Talk to sales</a></div></div></header>
 <main>
-<section id="products" style="padding-top:20px"><div class="wrap"><p class="eyebrow">Products</p><h2>Pipe systems for energy, biogas and fuel.</h2><div class="grid">{''.join(cards)}</div></div></section>
+{finder_html() if SHOW_FINDER else ''}<section id="products"><div class="wrap"><p class="eyebrow">Products</p><h2>Pipe systems for energy, biogas and fuel.</h2><div class="grid">{''.join(cards)}</div></div></section>
 <section id="cad"><div class="wrap split" style="grid-template-columns:1.4fr 1fr"><div><p class="eyebrow">3D CAD and BIM</p><h2>Models for your drawings, straight from the BRUGG Pipes BIM library.</h2><p class="lead">3D CAD models and BIM objects of BRUGG Pipes products for download in your CAD format. The library opens in English in a new tab; a free account with your business email is required.</p></div><div><a class="btn solid" href="https://brugg.partcommunity.com/3d-cad-models/sso/?languageIso=en" target="_blank" rel="noopener">Open the CAD / BIM library</a></div></div></section>'''
-open(f'{SITE}/index.html','w',encoding='utf-8').write(page('BRUGG Pipes North America: Product Overview','',[('Products','#products'),('Configurator','configurator/'),('Academy','academy/'),('CAD / BIM','#cad'),('Contact','https://www.bruggpipes.com/us/contact/')],body,'Values as on the BRUGG Pipes product overview. Subject to technical changes.','BRUGG Pipes North America: pre-insulated pipe systems for district heating and cooling, with data, videos and documents.'))
+open(f'{SITE}/index.html','w',encoding='utf-8').write(page('BRUGG Pipes North America: Product Overview','',([('Find your system','#finder')] if SHOW_FINDER else [])+[('Products','#products'),('Configurator','configurator/'),('Academy','academy/'),('CAD / BIM','#cad'),('Contact','https://www.bruggpipes.com/us/contact/')],body,'Values as on the BRUGG Pipes product overview. Subject to technical changes.','BRUGG Pipes North America: pre-insulated pipe systems for district heating and cooling, with data, videos and documents.'))
 
 exec(open(ROOT+'/tools/cms.py',encoding='utf-8').read())
 # ---------- helpers on product pages ----------

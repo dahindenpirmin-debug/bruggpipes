@@ -6,11 +6,9 @@
   "made_in_usa": false,
   "card_image": "/media/premant.png",
   "card_bullets": [
-    "Operating temperature 250 °F",
-    "Operating pressure 362 psi",
-    "DN 20–1000",
-    "EN 253 pre-insulated pipe",
-    "Leak detection"
+    "Temperature: 291 °F",
+    "Pressure: 362 psi",
+    "Sizes: ¾\" to 40\""
   ],
   "legacy": true,
   "tagline": "Rigid district heating pipe from a top manufacturer.",
@@ -186,5 +184,10 @@
       "download_name": "8_PRE_Installation Manual UNLINCON English_2026 Nov.pdf",
       "library": "joints"
     }
-  ]
+  ],
+  "finder": {
+    "t": 291,
+    "p": "362 psi",
+    "kind": "Rigid, steel"
+  }
 }

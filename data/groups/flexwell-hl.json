@@ -6,10 +6,9 @@
   "made_in_usa": false,
   "card_image": "/media/flexwell-hl.png",
   "card_bullets": [
-    "Double-wall 316L stainless steel",
-    "145 psi (10 bar), suction or pressure",
-    "1\" to 3\" (DN 25–80), up to 3,000 ft",
-    "2 h fire rating per UL 1369"
+    "Temperature: −58 to +140 °F",
+    "Pressure: 145 psig",
+    "Sizes: 1\" to 3\""
   ],
   "legacy": true,
   "tagline": "FLEXWELL-HL – Flexible Double-Wall Stainless Steel Pipe for Fuel Systems",
@@ -44,5 +43,15 @@
       "file": "/flexwell-hl/docs/data-sheet.pdf",
       "download_name": "4_FSR_Data Sheet_2021 Mar.pdf"
     }
-  ]
+  ],
+  "finder": {
+    "media": [
+      "Gasoline",
+      "Diesel",
+      "Ethanol blends",
+      "Biodiesel",
+      "LPG"
+    ],
+    "kind": "Double-wall stainless steel, 2 h fire rated"
+  }
 }

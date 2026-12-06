@@ -6,10 +6,9 @@
   "made_in_usa": false,
   "card_image": "/media/casaflex.jpg",
   "card_bullets": [
-    "Operating temperature 302 °F",
-    "Operating pressure 362 psi",
-    "¾\" to 4\" (DN 20–100)",
-    "Leak detection"
+    "Temperature: 302 °F",
+    "Pressure: 232 or 362 psi",
+    "Sizes: ¾\" to 4\""
   ],
   "legacy": true,
   "tagline": "CASAFLEX – Flexible Pipe for District Energy and Steam Condensate",
@@ -187,5 +186,11 @@
       "download_name": "8_CFL_Installation Manual DUO_2024 Aug.pdf",
       "library": "connections"
     }
-  ]
+  ],
+  "finder": {
+    "t": 302,
+    "peak": 356,
+    "p": "232 or 362 psi",
+    "kind": "Flexible, stainless steel"
+  }
 }
