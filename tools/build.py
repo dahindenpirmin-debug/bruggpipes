@@ -312,6 +312,46 @@ def finder_html():
     css+=('<style>/* compact */.hero2{padding-top:20px!important;padding-bottom:22px!important;gap:36px!important}.hero2 h1{font-size:clamp(26px,2.8vw,36px)!important;margin-bottom:10px}.hero2 .sub{font-size:16px;margin-bottom:0}.hero2 .cta{margin-top:18px}.hero2 img{height:250px!important}#finder h2,#products h2{font-size:26px;margin-bottom:0}.finder{gap:16px!important;margin-top:20px!important}.fbox{padding:20px 24px 16px!important}.fbox h3{font-size:19px!important;margin-bottom:12px!important}.fstep{font-size:10.5px!important;margin-bottom:3px!important}.svc .hz{min-height:54px!important;padding:7px 4px 8px!important;border-top-width:5px!important}.svc .hz b{font-size:12.5px!important}.svl{padding-bottom:7px!important}.sc{min-height:44px!important}.sc.cov:after{height:10px!important;margin-top:-5px!important}.srow.yes .sc.cov.on:after{height:14px!important;margin-top:-7px!important}.sn{padding:7px 10px 7px 0!important}.sn b{font-size:14.5px!important}.sv{padding:6px 0 6px 8px!important}.sv b{font-size:16px!important}.sv i{font-size:11px!important}.fmsg{margin-top:12px!important;padding:8px 12px!important;min-height:0!important;font-size:13.5px!important}.ffine{padding-top:10px!important;font-size:11.5px!important}.fz{padding:9px 4px 8px!important;gap:6px!important;font-size:12px!important}.fz i{width:30px!important;height:30px!important}.fz i svg{width:15px!important;height:15px!important}.frs{margin-top:12px!important}.fr{padding:12px 14px 11px!important}.fr b{font-size:15.5px!important}.fr em{margin-top:6px!important}.fr u{padding-top:8px!important}.fbio{margin-top:16px!important;padding:12px 18px!important}#products{padding-top:34px;padding-bottom:44px}.grid{gap:18px!important;margin-top:24px!important}.card .pic{height:140px!important}.card .txt{padding:14px 18px 0!important}.card h3{font-size:19px!important;margin:8px 0 4px!important}.card .line{font-size:13.5px!important;height:39px!important}.card ul{margin-top:10px!important;font-size:13.5px!important}.card li{padding:5px 0!important}.card .foot{padding:12px 18px 14px!important}.go{padding:10px 14px!important}.card .more{margin-top:9px!important}@media (max-width:860px){.hero2 img{height:190px!important}}@media (max-width:600px){.fbox{padding:16px 14px 14px!important}.sc{min-height:30px!important}.srow{padding-top:38px!important}}</style>')
     return f'<section id="finder" class="tinted" style="padding:26px 0 36px"><div class="wrap"><p class="eyebrow">Find your system</p><h2>Start with what flows through the pipe.</h2>{css}<div class="finder">{hb}{fb}</div>{bioh}</div></section><script src="/assets/finder.js" defer></script>\n'
 
+
+# ---------- pressure and temperature: chart and table per product, values from the data sheets ----------
+PT={
+ 'calpex':{'h':'How pressure and temperature go together.','lead':'The warmer the water, the lower the permitted pressure. Rated points from the CALPEX Technical Data Sheet.','x':(60,220),'y':(0,180),
+   'series':[('ASTM SDR 9, ¾" to 2"','#293D91',[(73.4,160),(180,100),(200,80)],[(210,150,'48 h')]),('Metric SDR 11, 25 to 140 mm','#D9622F',[(73,125),(180,80),(200,65)],[(212,87,'100 h')])],
+   'note':'Dots are the rated points; the line between them is for orientation only. Open dots: maximum short-term exposure. Maximum operating temperature 203 °F (95 °C).'},
+ 'armopex':{'h':'Permissible pressure by temperature and service life.','lead':'The reinforced carrier pipe allows more than the system rating at every temperature. The system is rated at 174 psi (12 bar), 185 °F (85 °C) continuous.','x':(130,220),'y':(0,320),
+   'series':[('10 years','#8C93A3',[(140,305),(158,261),(176,232),(185,212),(194,247),(203,232),(212,203)],[]),('30 years','#293D91',[(140,276),(158,232),(176,203),(185,184),(194,222),(203,203),(212,189)],[]),('50 years','#D9622F',[(140,264),(158,222),(176,189),(185,171),(194,203),(203,189),(212,174)],[])],
+   'cap':(174,'System rating 174 psi (12 bar)'),
+   'note':'Values from the ARMOPEX Product Information, table "Permissible operating pressure over service life". Safety factor 1.5 up to 185 °F and 1.3 from 194 °F, which is why the curves step up there. Temperatures above 185 °F are peak conditions (TS 17889, profile TR4).'},
+ 'casaflex':{'h':'Full pressure over the whole temperature range.','lead':'The stainless steel carrier pipe is not derated with temperature. The pressure class is set by the connection fittings.','x':(60,380),'y':(0,420),
+   'series':[('PN 25, UNO ¾" to 3"','#293D91',[(68,362),(302,362)],[(356,362,'peak')]),('PN 16, UNO to 4" and DUO','#D9622F',[(68,232),(302,232)],[(356,232,'peak')])],
+   'note':'Continuous operating temperature 302 °F (150 °C), peaks to 356 °F (180 °C). Values from the CASAFLEX Technical Data Sheet.'}}
+def pt_section(h,slug):
+    P=PT.get(slug)
+    if not P or '<section id="range"' not in h: return h
+    W,H,L,R,T,B=760,360,56,20,16,44; (x0,x1),(y0,y1)=P['x'],P['y']
+    X=lambda v:L+(v-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(v-y0)/(y1-y0)*(H-T-B)
+    g=''
+    ystep=50 if y1<=200 else 100
+    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>'
+    xstep=20 if x1-x0<=180 else 40
+    v=(x0//xstep+1)*xstep
+    while v<=x1:
+        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+18}" text-anchor="middle">{v}</text>'; v+=xstep
+    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T+2}" font-weight="700">psi</text>'
+    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+16:.1f}" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+    leg='';rows=''
+    for name,col,pts,short in P['series']:
+        g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
+        for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {b} psi at {a:g} °F</title></circle>'
+        for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {b} psi at {a:g} °F, {e(t)}</title></circle>'
+        leg+=f'<span><i style="background:{col}"></i>{e(name)}</span>'
+        c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
+        rows+=''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>{"Continuous" if not (slug=="armopex" and a>185) else "Peak conditions"}</td></tr>' for a,b in pts)+''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>Short term, {e(t)}</td></tr>' for a,b,t in short)
+    sec=(f'<section id="limits" class="tinted"><div class="wrap"><p class="eyebrow">Pressure and temperature</p><h2>{e(P["h"])}</h2><p class="lead">{e(P["lead"])}</p>'
+         f'<div class="ptc"><div class="ptleg">{leg}</div><svg viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in psi over temperature in degrees Fahrenheit. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg></div>'
+         f'<details class="ptd"><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
+         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}</style></section>\n')
+    return h.replace('<section id="range"',sec+'<section id="range"',1)
 # ---------- root overview ----------
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
@@ -517,6 +557,7 @@ for p,t in TITLE.items():
     h=restyle(h,'../','products',t,f'{N} by BRUGG Pipes: data, videos and documents for North America.')
     h=cost_tips(h,p)
     h=explorer(h,p)
+    h=pt_section(h,p)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):
