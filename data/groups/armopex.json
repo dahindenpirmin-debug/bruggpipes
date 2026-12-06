@@ -170,6 +170,9 @@
     "t": 185,
     "peak": 239,
     "p": "174 psi",
-    "kind": "Flexible, reinforced PE-Xa"
+    "kind": "Flexible, reinforced PE-Xa",
+    "service": [
+      "ltw"
+    ]
   }
 }

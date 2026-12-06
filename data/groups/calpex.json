@@ -321,6 +321,10 @@
   "finder": {
     "t": 203,
     "p": "100 psi at 180 °F",
-    "kind": "Flexible, PEX-a"
+    "kind": "Flexible, PEX-a",
+    "service": [
+      "ltw",
+      "chw"
+    ]
   }
 }

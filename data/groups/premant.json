@@ -188,6 +188,10 @@
   "finder": {
     "t": 291,
     "p": "362 psi",
-    "kind": "Rigid, steel"
+    "kind": "Rigid, steel",
+    "service": [
+      "ltw",
+      "mtw"
+    ]
   }
 }

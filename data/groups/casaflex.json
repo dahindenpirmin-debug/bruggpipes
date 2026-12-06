@@ -191,6 +191,11 @@
     "t": 302,
     "peak": 356,
     "p": "232 or 362 psi",
-    "kind": "Flexible, stainless steel"
+    "kind": "Flexible, stainless steel",
+    "service": [
+      "ltw",
+      "mtw",
+      "cond"
+    ]
   }
 }
