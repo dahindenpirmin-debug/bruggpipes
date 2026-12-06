@@ -64,3 +64,7 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:900px){.two.xp,.two.xp.wide{grid-template-columns:1fr;gap:26px}.xp-stage{position:relative;top:auto}.xp-stage img{max-height:none}}
 @media (prefers-reduced-motion:reduce){.xp-hs::after{animation:none}}
 @media print{.xp-hs,.xp-hint{display:none}.xp-parts .more{grid-template-rows:1fr!important}}
+
+/* overview: CAD / BIM block, text beside the button on wide screens, stacked on tablets and phones */
+.split.cadrow{grid-template-columns:1.4fr 1fr}
+@media (max-width:900px){.split.cadrow{grid-template-columns:1fr;gap:24px}}
