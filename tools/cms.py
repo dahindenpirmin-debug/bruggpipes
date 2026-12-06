@@ -4,6 +4,11 @@ JS_NEW="v.poster=t.dataset.poster;v.src=t.dataset.src;"
 def _label(f):
     x=os.path.splitext(f)[1].lower()
     return {'.pdf':'Download PDF','.docx':'Download Word','.doc':'Download Word','.xlsx':'Download Excel','.pptx':'Download PowerPoint','.zip':'Download ZIP','.dwg':'Download DWG'}.get(x,'Download')
+def _size(f):
+    """file size for the download button, so a visitor on a phone knows what they load"""
+    try: b=os.path.getsize(SITE+str(f))
+    except OSError: return ''
+    return f' · {b/1048576:.1f} MB' if b>=972800 else f' · {max(1,round(b/1024))} KB'
 def doc_lists(D,h3style=' style="margin-top:30px"'):
     secs=[]
     for x in D:
@@ -16,7 +21,7 @@ def doc_lists(D,h3style=' style="margin-top:30px"'):
         out+='<ul class="docs"'+(' style="margin-top:14px"' if s else '')+'>'
         for x in xs:
             n=e(x.get('download_name') or os.path.basename(x['file']))
-            out+=f'<li><div><b>{e(x.get("title") or n)}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["file"])}" target="_blank" rel="noopener" download="{n}" data-file="{e(x["file"])}" data-name="{n}">{_label(x["file"])}</a></li>'
+            out+=f'<li><div><b>{e(x.get("title") or n)}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["file"])}" target="_blank" rel="noopener" download="{n}" data-file="{e(x["file"])}" data-name="{n}" aria-label="{_label(x["file"])}{_size(x["file"])}: {e(x.get("title") or n)}">{_label(x["file"])}{_size(x["file"])}</a></li>'
         out+='</ul>'
     return out
 def apply_group(h,G,p):

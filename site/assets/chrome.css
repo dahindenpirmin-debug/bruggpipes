@@ -64,3 +64,25 @@ section[id]{scroll-margin-top:56px}
 @media (max-width:900px){.two.xp,.two.xp.wide{grid-template-columns:1fr;gap:26px}.xp-stage{position:relative;top:auto}.xp-stage img{max-height:none}}
 @media (prefers-reduced-motion:reduce){.xp-hs::after{animation:none}}
 @media print{.xp-hs,.xp-hint{display:none}.xp-parts .more{grid-template-rows:1fr!important}}
+
+/* overview: CAD / BIM block, text beside the button on wide screens, stacked on tablets and phones */
+.split.cadrow{grid-template-columns:1.4fr 1fr}
+@media (max-width:900px){.split.cadrow{grid-template-columns:1fr;gap:24px}}
+
+/* size tables: metric values beside the imperial ones in body grey (7.9:1 on white) instead of light steel (3.1:1) */
+td i{color:#4A5160}
+
+/* document lists: download buttons carry the file size and line up */
+.docs .dl{min-width:196px;text-align:center}
+
+/* phones: shorter header so the page headline starts higher; phone and email stay one tap away */
+@media (max-width:520px){.hrow{padding-top:14px;gap:2px}.brand{padding-bottom:4px}.brand img{width:116px}.brand span{margin-top:7px;font-size:11.5px}.hnav{gap:8px}.util{gap:0 18px;flex-wrap:nowrap}.util a{font-size:13px;letter-spacing:.06em;padding:11px 0;white-space:nowrap}.util a:nth-child(3){display:none}.tabs3 a{padding:14px 4px}}
+
+/* touch screens and narrow windows: small buttons and footer links get a 44 px tap height */
+@media (pointer:coarse),(max-width:900px){
+.dl.sm,.acc .dl,.chips a,.libfilter button{min-height:44px;display:inline-flex;align-items:center;padding-top:0;padding-bottom:0}
+.site-footer li{padding:0}.site-footer li a{display:block;padding:11px 0}
+.site-footer .fcontact{gap:0}.site-footer .fcontact a{padding:10px 0}
+.site-footer .social a{padding:12px 0}
+.rng-all a{display:inline-block;padding:12px 0}
+}
