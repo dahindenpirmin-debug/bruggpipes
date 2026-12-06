@@ -185,7 +185,7 @@
       "section": "CALPEX PUR-KING (CPX)",
       "title": "Technical Data Sheet",
       "description": "Dimensions, bending radii, weights, coil sizes, trench",
-      "note": "5 pages · revision Nov 2026",
+      "note": "5 pages · revision Dec 2026",
       "file": "/calpex/docs/technical-data-sheet.pdf",
       "download_name": "3_CPX_Technical Data Sheet_2026 Nov.pdf"
     },
@@ -194,9 +194,18 @@
       "section": "CALPEX PUR-KING (CPX)",
       "title": "Guide Specification",
       "description": "Section 33 61 13 in CSI three-part format for the USA and Canada",
-      "note": "8 pages · Word file on request",
+      "note": "8 pages · revision Dec 2026",
       "file": "/calpex/docs/guide-specification.pdf",
       "download_name": "4_CPX_Guide Specification_2026 Nov.pdf"
+    },
+    {
+      "id": "docs/guide-specification-word",
+      "section": "CALPEX PUR-KING (CPX)",
+      "title": "Guide Specification (Word)",
+      "description": "Editable version to copy into your project specification.",
+      "note": "",
+      "file": "/calpex/docs/guide-specification.docx",
+      "download_name": "4_CPX_Guide Specification_2026 Nov.docx"
     },
     {
       "id": "docs/submittal-cover-sheet.pdf",
