@@ -7,7 +7,7 @@
   "card_image": "/media/bioflex.png",
   "card_bullets": [
     "Use: Digester heating",
-    "Test pressure: 70 psi",
+    "Test pressure: 72 psi",
     "Size: 2\" (DN 50)"
   ],
   "legacy": true,
@@ -24,8 +24,8 @@
       "label": "inside the digester: one continuous pipe per circuit"
     },
     {
-      "value": "+40%",
-      "label": "heat transfer area against smooth pipe"
+      "value": "Up to 50%",
+      "label": "more heat transfer surface than smooth pipe"
     },
     {
       "value": "2 in",
@@ -63,6 +63,15 @@
       "download_name": "1_BFX_USP_2026 Nov.pdf"
     },
     {
+      "id": "docs/product-information.pdf",
+      "section": "",
+      "title": "Product Information",
+      "description": "Benefits, system, components and sizing example",
+      "note": "4 pages",
+      "file": "/bioflex/docs/product-information.pdf",
+      "download_name": "2_BFX_Product Information_2026 Dec.pdf"
+    },
+    {
       "id": "docs/brochure.pdf",
       "section": "",
       "title": "Brochure Biogas Technology",
@@ -70,6 +79,15 @@
       "note": "18 pages · BRUGG original, metric",
       "file": "/bioflex/docs/brochure.pdf",
       "download_name": "2_BFX_Brochure Biogas Technology_2025 Dec.pdf"
+    },
+    {
+      "id": "docs/technical-data-sheet.pdf",
+      "section": "",
+      "title": "Technical Data Sheet",
+      "description": "Pipe, end fitting, design values, installation layout, components",
+      "note": "4 pages",
+      "file": "/bioflex/docs/technical-data-sheet.pdf",
+      "download_name": "3_BFX_Technical Data Sheet_2026 Dec.pdf"
     },
     {
       "id": "docs/installation-manual.pdf",
