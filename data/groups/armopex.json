@@ -8,7 +8,7 @@
   "card_bullets": [
     "Temperature: 185 °F",
     "Pressure: 174 psi",
-    "Sizes: 1¼\" to 5\""
+    "Sizes: 1¼\" to 4\""
   ],
   "legacy": true,
   "tagline": "ARMOPEX – Flexible Pipe for Medium-Pressure District Heating",
@@ -97,6 +97,24 @@
       "note": "21 pages",
       "file": "/armopex/docs/catalog.pdf",
       "download_name": "3_APX_Catalog_2026 May.pdf"
+    },
+    {
+      "id": "docs/guide-specification.pdf",
+      "section": "",
+      "title": "Guide Specification",
+      "description": "Section 33 61 13 in CSI three-part format, editable for your project manual",
+      "note": "7 pages",
+      "file": "/armopex/docs/guide-specification.pdf",
+      "download_name": "4_APX_Guide Specification_2026 Dec.pdf"
+    },
+    {
+      "id": "docs/guide-specification-word",
+      "section": "",
+      "title": "Guide Specification (Word)",
+      "description": "Editable version to copy into your project specification.",
+      "note": "",
+      "file": "/armopex/docs/guide-specification.docx",
+      "download_name": "4_APX_Guide Specification_2026 Dec.docx"
     },
     {
       "id": "docs/fittings-and-accessories-data.pdf",
