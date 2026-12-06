@@ -533,6 +533,10 @@ import glob as _g
 for _f in _g.glob(SITE+'/**/*.html',recursive=True):
     if '/admin/' in _f or _f.endswith('/404.html'): continue
     _h=open(_f,encoding='utf-8').read()
-    if 'assets/zoom.js' not in _h and '</body>' in _h:
-        open(_f,'w',encoding='utf-8').write(_h.replace('</body>','<script src="/assets/zoom.js" defer></script>\n</body>',1))
+    _o=_h
+    if 'assets/zoom.js' not in _h and '</body>' in _h: _h=_h.replace('</body>','<script src="/assets/zoom.js" defer></script>\n</body>',1)
+    # pictures below the first section load only when the visitor scrolls near them (saves mobile data on long product pages)
+    _i=[m.start() for m in re.finditer(r'<section\b',_h)]
+    if len(_i)>1: _h=_h[:_i[1]]+re.sub(r'<img (?![^>]*\bloading=)(?![^>]*logo)','<img loading="lazy" decoding="async" ',_h[_i[1]:])
+    if _h!=_o: open(_f,'w',encoding='utf-8').write(_h)
 print('built;',len(set(MISSING)),'files referenced in data/ are not in site/ and are hidden')
