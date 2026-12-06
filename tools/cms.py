@@ -118,7 +118,7 @@ def build_extra():
             h=open(f'{SRC}/{slug.split("-")[0]}.html',encoding='utf-8').read()
             h=re.sub(r'<section id="exercises".*?</section>\s*','',h,count=1,flags=re.S)
             h=h.replace('<a href="#exercises">Exercises</a>','').replace('<a class="btn" href="#exercises">Go to the exercises</a>','<a class="btn" href="#documents">Downloads</a>')
-            h=h.replace(', a knowledge check after each module, and three route-planning exercises with solutions.',' and a knowledge check after each module.')
+            h=h.replace(', one final test with your result on screen, and three route-planning exercises with solutions.',' and one final test with your result on screen.')
             h=re.sub(r'<div><b>3</b><span>exercises with plan and solution</span></div>','',h)
             h=re.sub(r'(<section id="documents".*?<h2>).*?(</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+'Read more.'+m.group(2)+doc_lists(D)+m.group(3),h,count=1,flags=re.S)
             for x in M: h=h.replace(f'"media/{x["id"]}.mp4"','"'+e(x['file'])+'"').replace(f'"media/poster-{x["id"]}.jpg"','"'+e(x.get('poster'))+'"')
