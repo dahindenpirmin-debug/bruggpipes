@@ -240,7 +240,7 @@ def finder_html():
             cells+=f'<span class="sc{" cov" if cov else ""}{" first" if first else ""}{" last" if last else ""}" data-s="{kk}"></span>'
         rows+=(f'<a class="srow" href="{k}/" data-svc="{e("|".join(sv))}"><span class="sn"><b>{e(G["name"])}</b><i>{e(f.get("kind",""))}</i><span class="fs" data-no="On request"></span></span>{cells}'
                f'<span class="sv"><b>{t} °F</b><i>'+(f'peak {pk} °F<br>' if pk else '')+f'{e(f.get("p",""))}</i></span></a>')
-    tcards=''.join(f'<a class="tc" href="{k}/" data-t="{G["finder"]["t"]}" data-peak="{G["finder"].get("peak") or ""}" data-svc="{e("|".join(G["finder"].get("service") or []))}"><span class="tst"></span><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="{e(G["name"])} pipe" loading="lazy"><b>{e(G["name"])}</b><i>{e(G["finder"].get("kind",""))}</i><em>up to {G["finder"]["t"]} °F<small>{e(G["finder"].get("p",""))}</small></em></a>' for k,G in heat)
+    tcards=''.join(f'<a class="tc" href="{k}/" data-t="{G["finder"]["t"]}" data-peak="{G["finder"].get("peak") or ""}" data-svc="{e("|".join(G["finder"].get("service") or []))}"><span class="tst"></span><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="{e(G["name"])} pipe" loading="lazy"><b>{e(G["name"])}</b><i>{e(G["finder"].get("kind",""))}</i><em>{G["finder"]["t"]} °F continuous<small>{e(G["finder"].get("peak_text") or (("Peak "+str(G["finder"]["peak"])+" °F, short term") if G["finder"].get("peak") else ""))}</small><small>{e(G["finder"].get("p",""))}</small></em></a>' for k,G in heat)
     ticks=''.join(f'<span>{v}{" °F" if v in (100,400) else ""}</span>' for v in (100,150,200,250,300,350,400))
     hb=('<div class="fbox"><p class="fstep"><span>Heating and cooling</span></p><h3>What is your supply temperature?</h3><div class="tsl" id="tsl">'
         '<div class="tmodes" role="group" aria-label="Service"><button type="button" class="tm on" data-mode="hot" aria-pressed="true">Hot water</button><button type="button" class="tm" data-mode="chw" aria-pressed="false">Chilled water</button><button type="button" class="tm" data-mode="cond" aria-pressed="false">Steam condensate</button></div>'
@@ -253,14 +253,16 @@ def finder_html():
     for k,G in fuel:
         for m in G['finder']['media']:
             if m not in media: media.append(m)
+    APPS=[('Retail gas station','Tank to dispenser'),('Marina','Floating docks, tides'),('Generator','Emergency power, day tanks'),('DEF','Diesel exhaust fluid'),('Industry','Plants and tank farms'),('LPG','Liquefied petroleum gas')]
     fb=''
     if fuel:
-        order=[m for m in FUELCOL if m in media]+[m for m in media if m not in FUELCOL]
-        btn=''.join(f'<button type="button" class="fz" data-m="{e(m)}" style="--c:{FUELCOL.get(m,"#293D91")}" aria-pressed="false"><i>{DROP}</i><span>{e(m)}</span></button>' for m in order)
-        res=''.join(f'<a class="fr" href="{k}/" data-media="{e("|".join(G["finder"]["media"]))}"><span class="fc">{CHK}</span><span class="fs" data-yes="Suitable" data-no="On request"></span><b>{e(G["name"])}</b><i>{e(G["finder"].get("kind",""))}</i><em>{e(G["finder"].get("where",""))}</em><u>Open product page</u></a>' for k,G in fuel)
-        fb=f'<div class="fbox"><p class="fstep"><span>Fuel</span></p><h3>Which fuel do you pipe?</h3><div class="fzs" id="fuelpick" role="group" aria-label="Fuel">{btn}</div><div class="frs">{res}</div><p class="fmsg" id="fuelmsg" aria-live="polite">Pick a fuel to see which system fits.</p><p class="ffine">Colors follow common US pump practice where one exists (diesel green, E85 yellow, DEF blue). Media as named in BRUGG documents: confirm your medium with us.</p></div>'
+        ab=''.join(f'<button type="button" class="ap" data-a="{e(n)}" aria-pressed="false"><b>{e(n)}</b><span>{e(t)}</span></button>' for n,t in APPS)
+        fc=''.join(f'<a class="tc" href="{k}/" data-apps="{e("|".join(G["finder"].get("apps") or []))}"><span class="tst"></span><img src="{e(G.get("card_image") or "/media/logo.png")}" alt="{e(G["name"])} pipe" loading="lazy"><b>{e(G["name"])}</b><i>{e(G["finder"].get("kind",""))}</i><em>{e((G["finder"].get("where","")).split(", ")[0])}<small>{e(", ".join((G["finder"].get("where","")).split(", ")[1:]))}</small></em></a>' for k,G in fuel)
+        fb=(f'<div class="fbox"><p class="fstep"><span>Fuel and industry</span></p><h3>Where does your fuel line run?</h3><div class="aps" id="apppick" role="group" aria-label="Application">{ab}</div>'
+            f'<p class="fmsg" id="appmsg" aria-live="polite">Pick your application to see which system fits.</p><div class="tres two">{fc}</div>'
+            '<p class="ffine">Gasoline, diesel, ethanol blends, biodiesel, DEF, marine and jet fuel. Confirm your medium and installation with us.</p></div>')
     bio=GROUPS.get('bioflex'); bioh='<a class="fbio" href="bioflex/"><b>Heating a biogas digester?</b><span>BIOFLEX: one stainless steel pipe along the tank wall, no welds inside.</span><em>Open BIOFLEX</em></a>' if bio and bio.get('status')=='live' else ''
-    css=('<style>.finder{display:grid;grid-template-columns:1fr;gap:26px;margin-top:30px;align-items:stretch}'
+    css=('<style>.finder{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:stretch}'
      '.fbox{background:#fff;padding:30px 30px 24px;box-shadow:0 1px 0 var(--line),0 24px 48px -36px rgba(27,42,107,.55);border-top:4px solid var(--blue);display:flex;flex-direction:column}'
      '.fstep{margin:0 0 6px;font:700 11.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}.fbox h3{font:700 23px/1.2 var(--body);margin:0 0 20px;letter-spacing:-.005em}'
      '.hzs{display:flex;flex-wrap:wrap;gap:8px}.hz{display:grid;grid-template-columns:auto 1fr;column-gap:9px;align-items:center;text-align:left;padding:9px 14px 9px 11px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;border-radius:999px;transition:border-color .15s,background .15s,box-shadow .15s}'
@@ -303,12 +305,53 @@ def finder_html():
      '.tres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.tc{display:flex;flex-direction:column;border:2px solid var(--line);padding:10px 14px 12px;text-decoration:none;color:var(--ink);transition:opacity .2s,border-color .2s}.tc:hover{border-color:var(--blue)}'
      '.tst{font:700 10.5px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--grey);min-height:14px}.tc img{height:96px;width:100%;object-fit:contain;margin:4px 0 6px}.tc b{font:700 16.5px/1.25 var(--body);color:var(--blue)}.tc i{font-style:normal;font-size:12.5px;color:var(--grey);line-height:1.3}.tc em{font-style:normal;font:700 14px var(--body);margin-top:6px}.tc em small{display:block;font-weight:500;font-size:12px;color:var(--grey)}'
      '.tc.yes{border-color:#1E8A4C}.tc.yes .tst{color:#1E6B3E}.tc.peak{border-color:#E8A33A}.tc.peak .tst{color:#8A5A00}.tc.no{opacity:.45}'
+     '.tres{grid-template-columns:repeat(2,minmax(0,1fr))!important}.aps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ap{display:flex;flex-direction:column;gap:2px;text-align:left;padding:9px 12px 10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font:inherit;min-height:54px;transition:border-color .15s,background .15s}.ap b{font:700 13.5px/1.2 var(--body);color:var(--ink)}.ap span{font-size:11.5px;color:var(--grey);line-height:1.25}.ap:hover{border-color:var(--blue)}.ap.on{background:var(--blue);border-color:var(--blue)}.ap.on b,.ap.on span{color:#fff}.ap:focus-visible{outline:2px solid var(--ink);outline-offset:2px}.tslider{margin-top:10px!important}'
      '@media (max-width:900px){.tres{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.tm{padding:8px 10px;font-size:12.5px}.tc img{height:70px}}'
      '@media (max-width:1080px){.finder{grid-template-columns:1fr}}'
      '@media (max-width:600px){.fbox{padding:22px 16px 18px}.fbox h3{font-size:20px}.fchart{--nc:0px;--vc:0px}.frow{grid-template-columns:1fr auto;row-gap:6px}.fn{grid-column:1}.fv{grid-column:2;grid-row:1}.ft{grid-column:1/3}.frow .fc{position:static;margin:0 0 4px}.fgl{display:none}.fzs{gap:6px}.fz{font-size:11px;padding:12px 2px 10px}.fz i{width:34px;height:34px}.frs{grid-template-columns:1fr}.fbio{grid-template-columns:1fr}.fbio em{grid-row:auto;grid-column:1;justify-self:start;margin-top:8px}}</style>')
     css+=('<style>/* compact */.hero2{padding-top:20px!important;padding-bottom:22px!important;gap:36px!important}.hero2 h1{font-size:clamp(26px,2.8vw,36px)!important;margin-bottom:10px}.hero2 .sub{font-size:16px;margin-bottom:0}.hero2 .cta{margin-top:18px}.hero2 img{height:250px!important}#finder h2,#products h2{font-size:26px;margin-bottom:0}.finder{gap:16px!important;margin-top:20px!important}.fbox{padding:20px 24px 16px!important}.fbox h3{font-size:19px!important;margin-bottom:12px!important}.fstep{font-size:10.5px!important;margin-bottom:3px!important}.svc .hz{min-height:54px!important;padding:7px 4px 8px!important;border-top-width:5px!important}.svc .hz b{font-size:12.5px!important}.svl{padding-bottom:7px!important}.sc{min-height:44px!important}.sc.cov:after{height:10px!important;margin-top:-5px!important}.srow.yes .sc.cov.on:after{height:14px!important;margin-top:-7px!important}.sn{padding:7px 10px 7px 0!important}.sn b{font-size:14.5px!important}.sv{padding:6px 0 6px 8px!important}.sv b{font-size:16px!important}.sv i{font-size:11px!important}.fmsg{margin-top:12px!important;padding:8px 12px!important;min-height:0!important;font-size:13.5px!important}.ffine{padding-top:10px!important;font-size:11.5px!important}.fz{padding:9px 4px 8px!important;gap:6px!important;font-size:12px!important}.fz i{width:30px!important;height:30px!important}.fz i svg{width:15px!important;height:15px!important}.frs{margin-top:12px!important}.fr{padding:12px 14px 11px!important}.fr b{font-size:15.5px!important}.fr em{margin-top:6px!important}.fr u{padding-top:8px!important}.fbio{margin-top:16px!important;padding:12px 18px!important}#products{padding-top:34px;padding-bottom:44px}.grid{gap:18px!important;margin-top:24px!important}.card .pic{height:140px!important}.card .txt{padding:14px 18px 0!important}.card h3{font-size:19px!important;margin:8px 0 4px!important}.card .line{font-size:13.5px!important;height:39px!important}.card ul{margin-top:10px!important;font-size:13.5px!important}.card li{padding:5px 0!important}.card .foot{padding:12px 18px 14px!important}.go{padding:10px 14px!important}.card .more{margin-top:9px!important}@media (max-width:860px){.hero2 img{height:190px!important}}@media (max-width:600px){.fbox{padding:16px 14px 14px!important}.sc{min-height:30px!important}.srow{padding-top:38px!important}}</style>')
     return f'<section id="finder" class="tinted" style="padding:26px 0 36px"><div class="wrap"><p class="eyebrow">Find your system</p><h2>Start with what flows through the pipe.</h2>{css}<div class="finder">{hb}{fb}</div>{bioh}</div></section><script src="/assets/finder.js" defer></script>\n'
 
+
+# ---------- pressure and temperature: chart and table per product, values from the data sheets ----------
+PT={
+ 'calpex':{'h':'How pressure and temperature go together.','lead':'The warmer the water, the lower the permitted pressure. Rated points from the CALPEX Technical Data Sheet.','x':(60,220),'y':(0,180),
+   'series':[('ASTM SDR 9, ¾" to 2"','#293D91',[(73.4,160),(180,100),(200,80)],[(210,150,'48 h')]),('Metric SDR 11, 25 to 140 mm','#D9622F',[(73,125),(180,80),(200,65)],[(212,87,'100 h')])],
+   'note':'Dots are the rated points; the line between them is for orientation only. Open dots: maximum short-term exposure. Maximum operating temperature 203 °F (95 °C).'},
+ 'armopex':{'h':'Permissible pressure by temperature and service life.','lead':'The reinforced carrier pipe allows more than the system rating at every temperature. The system is rated at 174 psi (12 bar), 185 °F (85 °C) continuous.','x':(130,220),'y':(0,320),
+   'series':[('10 years','#8C93A3',[(140,305),(158,261),(176,232),(185,212),(194,247),(203,232),(212,203)],[]),('30 years','#293D91',[(140,276),(158,232),(176,203),(185,184),(194,222),(203,203),(212,189)],[]),('50 years','#D9622F',[(140,264),(158,222),(176,189),(185,171),(194,203),(203,189),(212,174)],[])],
+   'cap':(174,'System rating 174 psi (12 bar)'),
+   'note':'Values from the ARMOPEX Product Information, table "Permissible operating pressure over service life". Safety factor 1.5 up to 185 °F and 1.3 from 194 °F, which is why the curves step up there. Temperatures above 185 °F are peak conditions (TS 17889, profile TR4).'},
+ 'casaflex':{'h':'Full pressure over the whole temperature range.','lead':'The stainless steel carrier pipe is not derated with temperature. The pressure class is set by the connection fittings.','x':(60,380),'y':(0,420),
+   'series':[('PN 25, UNO ¾" to 3"','#293D91',[(68,362),(302,362)],[(356,362,'peak')]),('PN 16, UNO to 4" and DUO','#D9622F',[(68,232),(302,232)],[(356,232,'peak')])],
+   'note':'Continuous operating temperature 302 °F (150 °C), peaks to 356 °F (180 °C). Values from the CASAFLEX Technical Data Sheet.'}}
+def pt_section(h,slug):
+    P=PT.get(slug)
+    if not P or '<section id="range"' not in h: return h
+    W,H,L,R,T,B=760,360,56,20,16,44; (x0,x1),(y0,y1)=P['x'],P['y']
+    X=lambda v:L+(v-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(v-y0)/(y1-y0)*(H-T-B)
+    g=''
+    ystep=50 if y1<=200 else 100
+    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>'
+    xstep=20 if x1-x0<=180 else 40
+    v=(x0//xstep+1)*xstep
+    while v<=x1:
+        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+18}" text-anchor="middle">{v}</text>'; v+=xstep
+    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T+2}" font-weight="700">psi</text>'
+    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+16:.1f}" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+    leg='';rows=''
+    for name,col,pts,short in P['series']:
+        g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
+        for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {b} psi at {a:g} °F</title></circle>'
+        for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {b} psi at {a:g} °F, {e(t)}</title></circle>'
+        leg+=f'<span><i style="background:{col}"></i>{e(name)}</span>'
+        c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
+        rows+=''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>{"Continuous" if not (slug=="armopex" and a>185) else "Peak conditions"}</td></tr>' for a,b in pts)+''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>Short term, {e(t)}</td></tr>' for a,b,t in short)
+    sec=(f'<section id="limits" class="tinted"><div class="wrap"><p class="eyebrow">Pressure and temperature</p><h2>{e(P["h"])}</h2><p class="lead">{e(P["lead"])}</p>'
+         f'<div class="ptc"><div class="ptleg">{leg}</div><svg viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in psi over temperature in degrees Fahrenheit. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg></div>'
+         f'<details class="ptd"><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
+         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}</style></section>\n')
+    return h.replace('<section id="range"',sec+'<section id="range"',1)
 # ---------- root overview ----------
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
@@ -514,6 +557,7 @@ for p,t in TITLE.items():
     h=restyle(h,'../','products',t,f'{N} by BRUGG Pipes: data, videos and documents for North America.')
     h=cost_tips(h,p)
     h=explorer(h,p)
+    h=pt_section(h,p)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):

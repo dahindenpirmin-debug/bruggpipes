@@ -82,6 +82,12 @@
       "Jet fuel"
     ],
     "kind": "Stainless steel primary pipe in a plastic secondary pipe",
-    "where": "Underground, UL 971A, 145 psig"
+    "where": "Underground, UL 971A, 145 psig",
+    "apps": [
+      "Retail gas station",
+      "Marina",
+      "DEF",
+      "Industry"
+    ]
   }
 }
