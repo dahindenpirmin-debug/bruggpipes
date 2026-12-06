@@ -190,6 +190,34 @@ def cost_tips(h,slug):
         out=out.replace(pr,new,1)
     out=re.sub(r'(<div class="cost[^"]*">.*?</div></div></div>)',r'\1<p class="tiphint">Move the pointer over a bar, or tap it, to see the calculation behind it.</p>',out,count=1,flags=re.S)
     return h.replace(sec,out,1)
+
+# ---------- product explorer: picture with numbered parts on the left, description on the right ----------
+# per product: (title, one line, x %, y % on the picture, rows of the System table that belong to the part)
+EXPLORER={
+ 'premant':[('Service pipe','Welded steel pipe. It carries the hot water.',61,74,['Service pipe']),('Insulation','Polyurethane foam, bonded to steel pipe and jacket.',42,69,['Insulation']),('Jacket pipe','PE-HD. It protects the insulation in the ground.',20,50,['Jacket pipe']),('Leak detection','Wires in the foam report moisture along the whole route.',55,60,['Leak detection'])],
+ 'casaflex':[('Carrier pipe','Corrugated stainless steel. It carries the medium and takes up its own expansion.',54,39,['Carrier pipe','Steam condensate','Thermal expansion']),('Leak detection','Monitoring wires in the foam report moisture.',60,48,['Leak detection']),('Insulation','PIR foam with barrier film.',66,35,['Insulation']),('Reinforcement','Metal mesh under the jacket.',83,47,['Reinforcement']),('Outer jacket','Corrugated polyethylene. It protects the pipe in the ground.',76,60,['Outer jacket'])],
+ 'calpex':[('Carrier pipe','PEX-a with oxygen barrier. It carries the water.',26,22,['Carrier pipe','Pipe series','Maximum operating temperature']),('Insulation','Polyurethane foam, bonded to pipe and jacket.',20,31,['Insulation']),('Outer jacket','Corrugated polyethylene. It protects the insulation in the ground.',21,56,['Outer jacket']),('UNO or DUO','One carrier pipe per jacket, or supply and return in one jacket.',87,24,[]),('Flexible, from the coil','The pipe follows the route and takes up its own expansion.',14,80,['Thermal expansion','Connections'])],
+ 'armopex':[('Carrier pipe','PE-Xa. It carries the water.',17,42,['Carrier pipe']),('Oxygen barrier','Aluminum foil around the carrier pipe.',24,55,['Oxygen barrier']),('Reinforcement','Aramid mesh. It takes the pressure.',31,42,['Reinforcement','Operating pressure']),('Insulation','Polyurethane foam.',43,33,['Insulation']),('Outer jacket','Corrugated polyethylene. It protects the pipe in the ground.',58,62,['Outer jacket'])],
+ 'bioflex':[('Heating pipe','Corrugated stainless steel, in one length along the tank wall.',88,39,['Pipe','Size','Material','Wall thickness']),('Pipe supports','Brackets hold the loops at the wall.',22,37,['Pipe supports']),('End fitting','Screwed on with hand tools. No welding on the pipe.',72,60,['Connection']),('Self-compensating','The corrugation takes up thermal expansion.',47,49,['Thermal expansion'])],
+ 'secon-x':[('Primary pipe','Corrugated stainless steel. It carries the fuel.',79,31,['Primary pipe','Corrosion protection']),('Secondary pipe','Plastic pipe around the primary pipe. It contains a leak.',45,62,['Secondary pipe','Secondary containment, closed service','Secondary containment, open service']),('Interstitial space','Channels between the two pipes, for leak monitoring over the full length.',91,13,['Leak monitoring, vacuum','Leak monitoring, pressure','Monitoring'])],
+ 'flexwell-hl':[('Primary pipe','Corrugated stainless steel. It carries the medium.',58,32,['Primary pipe','Operating pressure, primary pipe']),('Secondary pipe','A second stainless steel pipe around the first. The space between them is monitored.',42,48,['Secondary pipe','Interstitial space','Permanent monitoring, secondary pipe']),('Jacket','Polyethylene. It protects the steel against corrosion.',25,63,['Corrosion protection'])]}
+def explorer(h,slug):
+    P=EXPLORER.get(slug); m=re.search(r'<section id="system".*?</section>',h,re.S)
+    if not P or not m: return h
+    sec=m.group(0); im=re.search(r'<div class="figure[^"]*"><img [^>]*></div>',sec); tb=re.search(r'<table class="kv">(.*?)</table>',sec,re.S)
+    if not im or not tb or '<div class="two">' not in sec: return h
+    rows=re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td></tr>',tb.group(1),re.S); val={html.unescape(re.sub(r'<[^>]+>','',a)).strip():(a,b) for a,b in rows}; used=set()
+    spots='';lis=''
+    for n,(t,line,x,y,keys) in enumerate(P,1):
+        dl=''.join(f'<dt>{val[k][0]}</dt><dd>{val[k][1]}</dd>' for k in keys if k in val); used.update(k for k in keys if k in val)
+        spots+=f'<button type="button" class="xp-hs" data-i="{n}" style="left:{x}%;top:{y}%" aria-label="{n}: {e(t)}">{n}</button>'
+        lis+=f'<li data-i="{n}"><button type="button"><span class="n">{n}</span><span><b>{e(t)}</b><span class="short">{e(line)}</span>'+(f'<span class="more"><span><dl>{dl}</dl></span></span>' if dl else '')+'</span></button></li>'
+    rest=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in rows if html.unescape(re.sub(r'<[^>]+>','',a)).strip() not in used)
+    out=sec.replace(im.group(0),'<div class="xp-stage">'+re.search(r'<img [^>]*>',im.group(0)).group(0)+spots+'</div>',1)
+    out=out.replace(tb.group(0),f'<ul class="xp-parts">{lis}</ul>'+(f'<h3 class="xp-h">Operating data</h3><table class="kv">{rest}</table>' if rest else ''),1)
+    out=re.sub(r'\s*<ol class="legend">.*?</ol>','',out,count=1,flags=re.S)
+    out=out.replace('<div class="two">','<p class="xp-hint">Move the pointer over a number or a line, or tap it, to see what each part is.</p><div class="two xp">',1)
+    return h.replace(sec,out,1).replace('</body>','<script src="/assets/explorer.js" defer></script>\n</body>',1)
 # ---------- root overview ----------
 cards=[]
 for slug,G in sorted(GROUPS.items(),key=lambda kv:(kv[1].get('order') or 99,kv[0])):
@@ -390,6 +418,7 @@ for p,t in TITLE.items():
     h=h.replace('<a class="btn" href="#documents">Downloads</a></div>','<a class="btn" href="#documents">Downloads</a><a class="btn" href="../configurator/">Configurator</a></div>',1)
     h=restyle(h,'../','products',t,f'{N} by BRUGG Pipes: data, videos and documents for North America.')
     h=cost_tips(h,p)
+    h=explorer(h,p)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):
