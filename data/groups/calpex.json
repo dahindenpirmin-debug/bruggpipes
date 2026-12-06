@@ -325,6 +325,8 @@
     "service": [
       "ltw",
       "chw"
-    ]
+    ],
+    "peak": 210,
+    "peak_text": "Peak 210 °F (48 h, SDR 9) or 212 °F (100 h, SDR 11)"
   }
 }
