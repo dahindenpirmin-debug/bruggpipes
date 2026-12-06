@@ -100,3 +100,18 @@ td i{color:#4A5160}
 /* very narrow phones (320 px): nothing may be wider than the screen */
 @media (max-width:360px){figure,img,video,input,select,textarea,label{max-width:100%;box-sizing:border-box}figure{margin-left:0;margin-right:0}main a.btn,main a.dl{max-width:100%;white-space:normal;box-sizing:border-box}}
 @media (max-width:360px){.steps,.reg,.toc{grid-template-columns:minmax(0,1fr)!important}.steps>*,.reg>*,.toc>*{min-width:0}}
+
+/* compact header that stays while scrolling (class set by /assets/header.js) */
+.hd.stuck{position:fixed;top:0;left:0;right:0;z-index:60;background:#fff;box-shadow:0 2px 14px rgba(22,24,29,.14);animation:hdin .18s ease-out}
+@keyframes hdin{from{transform:translateY(-100%)}to{transform:none}}
+.hd.stuck .hrow{padding-top:0;padding-bottom:0;align-items:center;min-height:52px;gap:16px;flex-wrap:nowrap}
+.hd.stuck .brand{padding:0;flex:none}.hd.stuck .brand img{width:78px}.hd.stuck .brand span,.hd.stuck .util{display:none}
+.hd.stuck .hnav{gap:0;min-width:0}.hd.stuck .tabs3{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0}.hd.stuck .tabs3::-webkit-scrollbar{display:none}
+.hd.stuck .tabs3 a{padding:0 16px;height:52px;display:flex;align-items:center;font-size:13.5px;white-space:nowrap;flex:none}
+.hdstuck .subnav,.hdstuck .viewsw-wrap{top:56px}.hdstuck .xp-stage{top:188px}
+.hdstuck [id]{scroll-margin-top:120px}
+@media (max-width:700px){.hd.stuck .brand img{width:64px}.hd.stuck .tabs3 a{padding:0 11px;font-size:12px;height:46px}.hd.stuck .hrow{min-height:46px;gap:10px}.hdstuck .subnav,.hdstuck .viewsw-wrap{top:50px}}
+@media (prefers-reduced-motion:reduce){.hd.stuck{animation:none}}
+@media print{.hd.stuck{position:static;box-shadow:none}}
+.hd.stuck .hrow{flex-direction:row!important;justify-content:space-between}.hd.stuck .hnav{flex:1 1 auto;flex-direction:row!important;justify-content:flex-end;align-items:center}
+@media (max-width:700px){.hd.stuck .hnav{justify-content:flex-start;overflow:hidden}.hd.stuck .tabs3{width:100%;display:flex}}

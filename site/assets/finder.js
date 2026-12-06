@@ -29,6 +29,7 @@
         var cls = v <= 250 ? 'low-temperature water (LTW)' : v <= 350 ? 'medium-temperature water (MTW)' : 'high-temperature water (HTW)';
         out.textContent = v + ' \u00B0F (' + Math.round((v - 32) / 1.8) + ' \u00B0C)';
         cards.forEach(function (c) {
+          if (c.classList.contains('tciso')) { c.hidden = v <= 302; if (c.hidden) return; }
           var t = +c.dataset.t, p = +c.dataset.peak || 0, st = v <= t ? 'yes' : (p && v <= p ? 'peak' : 'no');
           c.classList.remove('yes', 'peak', 'no'); c.classList.add(st); if (st === 'yes') n++; if (st === 'peak') pk++;
           c.querySelector('.tst').textContent = st === 'yes' ? 'Suitable' : st === 'peak' ? 'Short-term peak only' : 'Below your temperature';
@@ -37,6 +38,7 @@
         var iso = document.getElementById('fiso'); if (iso) iso.classList.toggle('hot', v > 302);
       } else {
         cards.forEach(function (c) {
+          if (c.classList.contains('tciso')) { c.hidden = true; return; }
           var ok = c.dataset.svc.split('|').indexOf(mode) > -1; c.classList.remove('yes', 'peak', 'no'); c.classList.add(ok ? 'yes' : 'no'); if (ok) n++;
           c.querySelector('.tst').textContent = ok ? 'Suitable' : (mode === 'chw' ? 'On request' : 'Not for this service');
         });
