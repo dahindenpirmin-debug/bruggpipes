@@ -651,6 +651,7 @@ for _f in _g.glob(SITE+'/**/*.html',recursive=True):
     _i=[m.start() for m in re.finditer(r'<section\b',_h)]
     if len(_i)>1: _h=_h[:_i[1]]+re.sub(r'(?<!<div class="xp-stage">)<img (?![^>]*\bloading=)(?![^>]*logo)','<img loading="lazy" decoding="async" ',_h[_i[1]:])
     if _h!=_o: open(_f,'w',encoding='utf-8').write(_h)
+import docadmin; _dn,_db=docadmin.build(); print('document management:',_dn,'documents,',_db,'need attention')
 print('built;',len(set(MISSING)),'files referenced in data/ are not in site/ and are hidden')
 
 # ---------- every page with the site header gets the compact sticky header script ----------
