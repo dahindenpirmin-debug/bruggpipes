@@ -71,45 +71,98 @@ var NS='http://www.w3.org/2000/svg';
 function sv(t,a,txt){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
 function draw(p,r){
   var g=$('fig'),k=r.pick;while(g.firstChild)g.removeChild(g.firstChild);
-  var BL='#293D91',DK='#1B2A6B',ST='#8C93A3',LN='#C9CED8',INK='#16181D',GR='#4A5160',COL=[BL,'#6F7FC4',DK,'#9AA6DA'];
-  var cx=330,rx=215,ry=40,top=78,bot=372,xl=cx-rx,xr=cx+rx;
+  var BL='#293D91',DK='#1B2A6B',RD='#C8402F',INK='#16181D',GR='#4A5160',COL=[BL,'#5E70C0',DK,'#8D9BD6'];
+  var CON='#C9CDD5',CONd='#A9AEB9',INW='#E7E9EE',SUB='#B79F78';
+  var cx=370,rx=205,ry=44,top=128,bot=420,xl=cx-rx,xr=cx+rx,lvl=top+42,Gy=bot+26;
   function add(t,a,txt){var e=sv(t,a,txt);g.appendChild(e);return e}
-  function txt(x,y,s,a){a=a||{};a.x=x;a.y=y;if(!a['font-size'])a['font-size']=13;if(!a.fill)a.fill=GR;return add('text',a,s)}
-  // tank
-  add('path',{d:'M'+xl+' '+top+' L'+xl+' '+bot+' A'+rx+' '+ry+' 0 0 0 '+xr+' '+bot+' L'+xr+' '+top,fill:'#EEF1F8',stroke:ST,'stroke-width':2});
-  add('ellipse',{cx:cx,cy:bot,rx:rx,ry:ry,fill:'none',stroke:LN,'stroke-width':1.5,'stroke-dasharray':'5 5'});
-  var lvl=top+26; add('ellipse',{cx:cx,cy:lvl,rx:rx,ry:ry,fill:'#DCE2F3',stroke:LN,'stroke-width':1.5});
-  add('ellipse',{cx:cx,cy:top,rx:rx,ry:ry,fill:'none',stroke:ST,'stroke-width':2});
-  txt(cx,lvl+5,'liquid level',{'text-anchor':'middle','font-size':12});
+  function txt(x,y,s,a){a=a||{};a.x=x;a.y=y;if(!a['font-size'])a['font-size']=14;if(!a.fill)a.fill=GR;return add('text',a,s)}
+  function badge(x,y,n){add('circle',{cx:x,cy:y,r:12,fill:BL,stroke:'#fff','stroke-width':2});txt(x,y+5,String(n),{'text-anchor':'middle',fill:'#fff','font-weight':700,'font-size':13})}
+  function pt(y,t){return [cx+rx*Math.cos(t),y+ry*Math.sin(t)]}
+  // ground and heat source building
+  add('rect',{x:0,y:Gy,width:900,height:560-Gy,fill:'#EFE9DF'});add('line',{x1:0,y1:Gy,x2:900,y2:Gy,stroke:'#B9AC96','stroke-width':1.5});
+  add('ellipse',{cx:cx,cy:bot+4,rx:rx+18,ry:ry+8,fill:'#E2DACB'});
+  var hx=742,hw=140,hy=Gy-128;
+  add('path',{d:'M'+hx+' '+(hy+22)+' L'+(hx+hw/2)+' '+(hy-6)+' L'+(hx+hw)+' '+(hy+22)+' Z',fill:'#8C93A3'});
+  add('rect',{x:hx+8,y:hy+22,width:hw-16,height:Gy-hy-22,fill:'#F4F5F8',stroke:'#8C93A3','stroke-width':1.5});
+  add('rect',{x:hx+hw/2-26,y:hy+46,width:52,height:44,rx:4,fill:'#fff',stroke:GR,'stroke-width':1.5});
+  add('path',{d:'M'+(hx+hw/2)+' '+(hy+56)+' c-8 10 -10 16 -6 22 c2 4 10 4 12 0 c4 -6 2 -12 -6 -22 z',fill:RD});
+  txt(hx+hw/2,hy+38,'Heat source',{'text-anchor':'middle',fill:INK,'font-weight':700,'font-size':13});
+  txt(hx+hw/2,Gy-10,'boiler or CHP',{'text-anchor':'middle','font-size':12});
   // diameter
-  add('line',{x1:xl,y1:26,x2:xr,y2:26,stroke:GR,'stroke-width':1});add('line',{x1:xl,y1:20,x2:xl,y2:32,stroke:GR});add('line',{x1:xr,y1:20,x2:xr,y2:32,stroke:GR});
-  txt(cx,20,'Digester Ø '+f0(p.D*FT)+' ft ('+f1(p.D)+' m)',{'text-anchor':'middle',fill:INK,'font-weight':600});
+  add('line',{x1:xl,y1:30,x2:xr,y2:30,stroke:GR,'stroke-width':1});add('line',{x1:xl,y1:24,x2:xl,y2:36,stroke:GR});add('line',{x1:xr,y1:24,x2:xr,y2:36,stroke:GR});
+  txt(cx,22,'Your digester: Ø '+f0(p.D*FT)+' ft ('+f1(p.D)+' m)',{'text-anchor':'middle',fill:INK,'font-weight':700,'font-size':15});
+  // inside of the back wall and floor (front wall cut away)
+  add('path',{d:'M'+xl+' '+top+' A'+rx+' '+ry+' 0 0 1 '+xr+' '+top+' L'+xr+' '+bot+' A'+rx+' '+ry+' 0 0 0 '+xl+' '+bot+' Z',fill:INW,stroke:'none'});
+  add('ellipse',{cx:cx,cy:bot,rx:rx,ry:ry,fill:'#D9DCE3'});
+  // gas roof
+  add('path',{d:'M'+(xl-6)+' '+top+' C'+(xl+20)+' '+(top-92)+' '+(xr-20)+' '+(top-92)+' '+(xr+6)+' '+top+' Z',fill:'#F3F4F7',stroke:'#9AA0AD','stroke-width':1.5});
+  add('path',{d:'M'+(xl+40)+' '+(top-30)+' C'+(cx-60)+' '+(top-58)+' '+(cx+60)+' '+(top-58)+' '+(xr-40)+' '+(top-30),fill:'none',stroke:'#D3D6DD','stroke-width':1.2});
+  txt(cx,top-40,'gas storage roof',{'text-anchor':'middle','font-size':12});
   // rows
-  var rows=k.rows, y0=bot-34, avail=y0-(lvl+48), pitch=rows>1?Math.min(30,avail/(rows-1)):0, sw=rows>10?4:6;
-  function ell(y,c,front){return add('path',{d:'M'+xl+' '+y+' A'+rx+' '+ry+' 0 0 '+(front?0:1)+' '+xr+' '+y,fill:'none',stroke:c,'stroke-width':front?sw:Math.max(2,sw-3),'stroke-linecap':'round',opacity:front?1:.45})}
-  var i,c,n,y,yA,yB,col;
-  for(c=0;c<k.circuits;c++){ col=COL[c%COL.length];
-    for(n=0;n<k.loops;n++){ y=y0-(c*k.loops+n)*pitch; ell(y,col,false) } }
-  for(c=0;c<k.circuits;c++){ col=COL[c%COL.length]; yA=y0-(c*k.loops)*pitch; yB=y0-(c*k.loops+k.loops-1)*pitch;
-    for(n=0;n<k.loops;n++){ y=y0-(c*k.loops+n)*pitch; ell(y,col,true);
-      if(n<k.loops-1) add('path',{d:'M'+xr+' '+y+' q14 '+(-pitch/2)+' 0 '+(-pitch),fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round'}) }
-    // connections through the wall: supply at the first loop, return at the last loop of the circuit
-    var one=k.loops===1, ys=yA+(one?5:0), yr=yB-(one?5:0), lab=rows<=8||c===0||c===k.circuits-1;
-    add('line',{x1:xr,y1:ys,x2:xr+46,y2:ys,stroke:'#C8402F','stroke-width':3});add('path',{d:'M'+(xr+26)+' '+(ys-5)+' l-9 5 l9 5 z',fill:'#C8402F'});
-    add('line',{x1:xr,y1:yr,x2:xr+46,y2:yr,stroke:BL,'stroke-width':3});add('path',{d:'M'+(xr+30)+' '+(yr-5)+' l9 5 l-9 5 z',fill:BL});
-    if(lab){ txt(xr+52,(ys+yr)/2+4,'Circuit '+(c+1),{fill:INK,'font-weight':700,'font-size':13});
-      if(k.circuits<=3||c===0) txt(xr+52,(ys+yr)/2+20,k.loops+(k.loops>1?' loops, ':' loop, ')+f0(k.Lft)+' ft',{'font-size':12}) }
-    // brace on the left
-    add('path',{d:'M'+(xl-12)+' '+(yB-6)+' h-8 v'+(yA-yB+12)+' h8',fill:'none',stroke:col,'stroke-width':2});
-  }
-  // callouts
-  var yl=y0; add('line',{x1:cx-40,y1:yl+ry-1,x2:cx-70,y2:bot+ry+22,stroke:GR,'stroke-width':1});
-  txt(cx-74,bot+ry+38,'1 loop = pipe once around the wall = '+f0(r.loop*FT)+' ft ('+f1(r.loop)+' m)',{'text-anchor':'middle',fill:INK,'font-weight':600});
-  txt(xl-26,(y0+(y0-(rows-1)*pitch))/2-4,k.circuits+(k.circuits>1?' circuits':' circuit'),{'text-anchor':'end',fill:INK,'font-weight':700});
-  txt(xl-26,(y0+(y0-(rows-1)*pitch))/2+12,'= '+rows+(rows>1?' rows of pipe':' row of pipe'),{'text-anchor':'end','font-size':12});
-  txt(xr+52,top+6,'supply',{fill:'#C8402F','font-weight':700,'font-size':12});txt(xr+52,top+22,'return',{fill:BL,'font-weight':700,'font-size':12});
-  add('line',{x1:xr+100,y1:top+2,x2:xr+124,y2:top+2,stroke:'#C8402F','stroke-width':3});add('line',{x1:xr+100,y1:top+18,x2:xr+124,y2:top+18,stroke:BL,'stroke-width':3});
-  g.setAttribute('aria-label','Digester with '+k.circuits+' heating circuits of '+k.loops+' loops each');
+  var rows=k.rows, y0=bot-30, avail=y0-(lvl+34), pitch=rows>1?Math.min(30,avail/(rows-1)):0, sw=rows>10?4:6;
+  function rowY(i){return y0-i*pitch}
+  function arc(y,c,front,w,op){return add('path',{d:'M'+xl+' '+y+' A'+rx+' '+ry+' 0 0 '+(front?0:1)+' '+xr+' '+y,fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round',opacity:op})}
+  var c,n,y,col,i,m;
+  // pipe on the back wall
+  for(c=0;c<k.circuits;c++){col=COL[c%COL.length];for(n=0;n<k.loops;n++)arc(rowY(c*k.loops+n),col,false,sw,1)}
+  // hangers on the back wall: one holds two rows
+  var hx0=null,hy0=null;
+  for(m=0;m<7;m++){var t=Math.PI+Math.PI*(m+0.5)/7;
+    for(i=0;i<rows;i+=2){var a=pt(rowY(i),t),b=pt(rowY(Math.min(i+1,rows-1)),t);
+      add('rect',{x:a[0]-3,y:b[1]-7,width:6,height:a[1]-b[1]+14,rx:2,fill:'#4A5160'});
+      if(m===1&&i===((rows-1)>>1)-(((rows-1)>>1)%2)){hx0=a[0];hy0=(a[1]+b[1])/2}}}
+  // substrate
+  add('path',{d:'M'+xl+' '+lvl+' L'+xl+' '+bot+' A'+rx+' '+ry+' 0 0 0 '+xr+' '+bot+' L'+xr+' '+lvl+' A'+rx+' '+ry+' 0 0 0 '+xl+' '+lvl+' Z',fill:SUB,opacity:.16});
+  add('ellipse',{cx:cx,cy:lvl,rx:rx,ry:ry,fill:SUB,opacity:.26,stroke:'#9C855E','stroke-width':1.2});
+  txt(xl+18,lvl+5,'substrate level',{'font-size':12,fill:'#6E5A3A'});
+  // pipe in front
+  for(c=0;c<k.circuits;c++){col=COL[c%COL.length];
+    for(n=0;n<k.loops;n++){y=rowY(c*k.loops+n);arc(y,col,true,sw,1);
+      if(n<k.loops-1)add('path',{d:'M'+xl+' '+y+' q-12 '+(-pitch/2)+' 0 '+(-pitch),fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round'})}}
+  // cut concrete wall: rim, side cut faces, floor slab
+  add('path',{d:'M'+xl+' '+top+' A'+rx+' '+ry+' 0 0 1 '+xr+' '+top,fill:'none',stroke:CON,'stroke-width':12});
+  add('rect',{x:xl-12,y:top-2,width:12,height:bot-top+2,fill:CON,stroke:CONd,'stroke-width':1});
+  add('rect',{x:xr,y:top-2,width:12,height:bot-top+2,fill:CON,stroke:CONd,'stroke-width':1});
+  add('path',{d:'M'+(xl-12)+' '+bot+' A'+(rx+12)+' '+(ry+6)+' 0 0 0 '+(xr+12)+' '+bot+' L'+(xr+12)+' '+(bot+12)+' A'+(rx+12)+' '+(ry+6)+' 0 0 1 '+(xl-12)+' '+(bot+12)+' Z',fill:CON,stroke:CONd,'stroke-width':1});
+  // connections: wall pass-through, supply and return headers, CALPEX in the ground
+  var HS=xr+40,HR=xr+64,ymin=1e9,ymax=-1e9,sealY=null;
+  for(c=0;c<k.circuits;c++){col=COL[c%COL.length];
+    var yA=rowY(c*k.loops),yB=rowY(c*k.loops+k.loops-1),one=k.loops===1,ys=yA+(one?5:0),yr=yB-(one?5:0),yRet=one?yA-5:yB;
+    if(!one){ // the circuit leaves at the right after its last loop, enters at the first
+      ys=yA;yr=yB}
+    add('line',{x1:xr,y1:ys,x2:HS,y2:ys,stroke:RD,'stroke-width':4});
+    add('line',{x1:xr,y1:yr,x2:HR,y2:yr,stroke:'#fff','stroke-width':8});add('line',{x1:xr,y1:yr,x2:HR,y2:yr,stroke:BL,'stroke-width':4});
+    add('rect',{x:xr+2,y:ys-6,width:8,height:12,fill:'#2B2F38'});add('rect',{x:xr+2,y:yr-6,width:8,height:12,fill:'#2B2F38'});
+    if(sealY===null)sealY=yr;
+    ymin=Math.min(ymin,ys,yr);ymax=Math.max(ymax,ys,yr);
+    var lab=rows<=8||c===0||c===k.circuits-1, ym=(yA+yB)/2;
+    add('path',{d:'M'+(xl-18)+' '+(yB-6)+' h-7 v'+(yA-yB+12)+' h7',fill:'none',stroke:col,'stroke-width':2});
+    if(lab&&pitch*k.loops<34&&rows>1)txt(xl-32,ym+5,'Circuit '+(c+1)+' · '+f0(k.Lft)+' ft',{'text-anchor':'end',fill:INK,'font-weight':700,'font-size':13});
+    else if(lab){txt(xl-32,ym,'Circuit '+(c+1),{'text-anchor':'end',fill:INK,'font-weight':700});
+      txt(xl-32,ym+16,k.loops+(k.loops>1?' loops · ':' loop · ')+f0(k.Lft)+' ft',{'text-anchor':'end','font-size':12})}}
+  add('line',{x1:HS,y1:ymin-4,x2:HS,y2:Gy+30,stroke:RD,'stroke-width':5,'stroke-linecap':'round'});
+  add('line',{x1:HR,y1:ymin-4,x2:HR,y2:Gy+30,stroke:'#fff','stroke-width':9});
+  add('line',{x1:HR,y1:ymin-4,x2:HR,y2:Gy+30,stroke:BL,'stroke-width':5,'stroke-linecap':'round'});
+  // CALPEX
+  var cy2=Gy+40;
+  add('path',{d:'M'+(HS-10)+' '+(Gy+22)+' Q'+(HS-10)+' '+cy2+' '+(HS+20)+' '+cy2+' L'+(hx+34)+' '+cy2+' L'+(hx+34)+' '+(Gy-2),fill:'none',stroke:'#3A4150','stroke-width':22,'stroke-linejoin':'round'});
+  add('path',{d:'M'+HS+' '+(Gy+26)+' Q'+HS+' '+(cy2-5)+' '+(HS+20)+' '+(cy2-5)+' L'+(hx+29)+' '+(cy2-5)+' L'+(hx+29)+' '+(Gy-2),fill:'none',stroke:RD,'stroke-width':3.5});
+  add('path',{d:'M'+HR+' '+(Gy+30)+' Q'+HR+' '+(cy2+5)+' '+(HR+12)+' '+(cy2+5)+' L'+(hx+39)+' '+(cy2+5)+' L'+(hx+39)+' '+(Gy-2),fill:'none',stroke:'#8FA0E0','stroke-width':3.5});
+  txt((HR+hx)/2+20,cy2+34,'CALPEX pre-insulated pipe'+(p.route>0?' · '+f0(p.route*FT)+' ft route':''),{'text-anchor':'middle',fill:INK,'font-weight':600,'font-size':13});
+  // legend supply / return
+  txt(HS-6,ymin-30,'hot in',{'text-anchor':'end',fill:RD,'font-weight':700,'font-size':12});
+  txt(HR+8,ymin-30,'back out',{fill:BL,'font-weight':700,'font-size':12});
+  // loop callout
+  var lp=pt(rowY(0),Math.PI*0.62);
+  add('line',{x1:lp[0],y1:lp[1]+3,x2:lp[0]-30,y2:Gy+52,stroke:GR,'stroke-width':1});
+  txt(lp[0]-34,Gy+68,'1 loop = once around the wall = '+f0(r.loop*FT)+' ft ('+f1(r.loop)+' m)',{'text-anchor':'middle',fill:INK,'font-weight':600,'font-size':13});
+  // numbered callouts (explained below the figure)
+  var b1=pt(rowY(0),Math.PI*0.35);badge(b1[0],b1[1]+20,1);
+  if(hx0!==null)badge(hx0-18,hy0,2);
+  badge(xr+6,sealY-22,3);
+  badge(HR+22,(ymin+Gy)/2,4);
+  badge(hx-30,cy2,5);
+  g.setAttribute('aria-label','Cutaway of your digester: '+k.circuits+(k.circuits>1?' heating circuits':' heating circuit')+' of '+k.loops+(k.loops>1?' loops':' loop')+' each, '+rows+(rows>1?' rows':' row')+' of BIOFLEX on hangers on the inside wall, connected through the wall and by CALPEX to the heat source');
 }
 function read(){
   var unit=$('qunit').value, q=parseFloat($('q').value), kw=unit==='kw'?q:unit==='mbh'?q*1000/3412.142:q/3412.142;
@@ -137,7 +190,7 @@ function run(){
   $('h-circ').textContent=k.circuits+' × '+k.loops;
   $('h-circ-sub').textContent=(k.circuits>1?'heating circuits':'heating circuit')+' × '+(k.loops>1?'loops':'loop')+' around the wall';
   $('h-br').textContent=f0(r.brackets.ordered);
-  $('h-br-sub').textContent='pipe supports, '+r.brackets.packs+' packs of 10';
+  $('h-br-sub').textContent='BIOFLEX hangers, '+r.brackets.packs+' packs of 10';
   draw(p,r);
   var pin=$('pin');pin.textContent='';
   [['Digester',f0(p.D*FT)+' ft inside diameter ('+f1(p.D)+' m), '+f0(p.H*FT)+' ft liquid depth ('+f1(p.H)+' m)'],['Process temperature',f0(p.TF)+' °F ('+f0(p.T)+' °C)'],['Heat into the digester',f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), design margin '+Math.round(p.margin*100)+'%'],
@@ -165,15 +218,15 @@ function run(){
   var notes=$('notes');notes.textContent='';
   function note(t){notes.appendChild(el('li',null,t))}
   if(r.long) note(k.loops>1?'A coil of '+f0(k.Lft)+' ft is above the usual limit of 492 ft (150 m) for a single coil. Choose fewer loops per circuit, or ask BRUGG to check the coil size.':'One loop of this digester is longer than 492 ft (150 m), the usual limit for a single coil. BRUGG will check the coil size for shipping.');
-  if(!k.fits) note('This layout needs '+k.rows+' rows; with 10 in spacing only '+r.rowsMax+' rows fit below the liquid level. Raise the supply temperature or ask BRUGG for the six-loop bracket.');
+  if(!k.fits) note('This layout needs '+k.rows+' rows; with 10 in spacing only '+r.rowsMax+' rows fit below the liquid level. Raise the supply temperature or ask BRUGG for a hanger for more rows.');
   if(!r.rrkOk) note(r.rrk<r.rrkRange[0]?'The pipe length per digester volume is below the usual range. This is common for large, well insulated tanks; BRUGG will confirm the heat demand.':'The pipe length per digester volume is above the usual range. Check the heat demand, or raise the supply temperature.');
   if(p.fluid==='glycol') note('Calculated with a 35% glycol mix (specific heat 3,542 J/kg·K).');
   note('Coil lengths are rounded up to the next 10 ft and include 6.6 ft (2 m) per circuit for the two pipe ends.');
   var pk=$('pkg');pk.textContent='';row(pk,['Qty','Item','Article no.','Note'],true);
   [[f0(k.totalFt)+' ft','BIOFLEX pipe CNW 60/66, 2 in (DN 50), AISI 316L','1014439',k.circuits+(k.circuits>1?' coils of ':' coil of ')+f0(k.Lft)+' ft'],
    [r.fittings.ends,'2" BIOFLEX NPT end fitting (GRAPA-S, 2 in NPT)','1014614','2 per circuit'],
-   [r.brackets.packs+' packs','BIOFLEX Hangers, pack of 10 ('+r.brackets.ordered+' hangers)','1014631',r.brackets.rows+(r.brackets.rows>1?' rows × ':' row × ')+r.brackets.perRow+' supports, one every 3.3 ft (1.0 m)'],
-   [k.circuits+(k.circuits>1?' sets':' set'),'Wall seal / ring gasket type WD 85-94 (set of 2)','1014623','1 set per circuit, for supply and return'],
+   [r.brackets.packs+' packs','BIOFLEX hangers: support RBF 60 type A 200/250, pack of 10 ('+r.brackets.ordered+' pcs)','1014631',r.brackets.rows+(r.brackets.rows>1?' rows × ':' row × ')+r.brackets.perRow+' supports, one every 3.3 ft (1.0 m)'],
+   [k.circuits+(k.circuits>1?' sets':' set'),'Gasket insert type A WD 85-94 for core hole 5.9 in (150 mm), set of 2','1014623','1 set per circuit, for supply and return'],
    [1,'DN 50 assembly tool B-NPT','1014283','One per site'],
    ['By client','2 in NPT hard pipe through the wall and 90° union','','2 of each per circuit']
   ].forEach(function(x){row(pk,x)});
@@ -192,7 +245,7 @@ function run(){
   }
   var al=$('alt');al.textContent='';row(al,['Loops per circuit','Circuits','Coil length','Total pipe','Heat delivered','Return','Remark'],true);
   r.opts.forEach(function(o){var tr=row(al,[o.loops,o.circuits,f0(o.Lft)+' ft',f0(o.totalFt)+' ft',f0(o.circuits*o.qc*3412.142)+' BTU/h',f0(toF(o.tout))+' °F',(o===k?'Selected':'')+(!o.coilOk?' Coil over 492 ft':'')+(!o.fits?' Too many rows':'')]); if(o===k) tr.className='sel'});
-  last='BIOFLEX sizing request'+(p.name?' - '+p.name:'')+'\n\nDigester: '+f0(p.D*FT)+' ft diameter, '+f0(p.H*FT)+' ft liquid depth, process '+f0(p.TF)+' F\nHeat required: '+f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), margin '+Math.round(p.margin*100)+'%\nSupply temperature: '+f0(p.tinF)+' F, '+(p.fluid==='glycol'?'35% glycol':'water')+', velocity '+f1(p.v*FT)+' ft/s\n\nResult: '+f0(k.totalFt)+' ft BIOFLEX, '+k.circuits+' circuit(s) x '+k.loops+' loop(s), coil length '+f0(k.Lft)+' ft\nBrackets: '+r.brackets.ordered+' ('+r.brackets.packs+' packs of 10), end connectors: '+r.fittings.ends+'\nFlow: '+f0(gpm)+' gpm total, return '+f0(toF(k.tout))+' F\nRoute to heat source: '+f0(p.route*FT)+' ft\n\nPlease check the sizing and send a quote.\n';
+  last='BIOFLEX sizing request'+(p.name?' - '+p.name:'')+'\n\nDigester: '+f0(p.D*FT)+' ft diameter, '+f0(p.H*FT)+' ft liquid depth, process '+f0(p.TF)+' F\nHeat required: '+f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), margin '+Math.round(p.margin*100)+'%\nSupply temperature: '+f0(p.tinF)+' F, '+(p.fluid==='glycol'?'35% glycol':'water')+', velocity '+f1(p.v*FT)+' ft/s\n\nResult: '+f0(k.totalFt)+' ft BIOFLEX, '+k.circuits+' circuit(s) x '+k.loops+' loop(s), coil length '+f0(k.Lft)+' ft\nBIOFLEX hangers: '+r.brackets.ordered+' ('+r.brackets.packs+' packs of 10), end connectors: '+r.fittings.ends+'\nFlow: '+f0(gpm)+' gpm total, return '+f0(toF(k.tout))+' F\nRoute to heat source: '+f0(p.route*FT)+' ft\n\nPlease check the sizing and send a quote.\n';
   $('mail').href='mailto:sales.bpna@brugg.com?subject='+encodeURIComponent('BIOFLEX sizing request'+(p.name?' - '+p.name:''))+'&body='+encodeURIComponent(last);
 }
 $('proc').addEventListener('change',function(){$('tprocw').hidden=$('proc').value!=='custom'});

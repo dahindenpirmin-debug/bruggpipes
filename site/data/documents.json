@@ -166,8 +166,8 @@
    "note": "4 pages",
    "file": "/bioflex/docs/product-information.pdf",
    "name": "2_BFX_Product Information_2026 Dec.pdf",
-   "size": 1013949,
-   "sha256": "5204301388d4a3ebb2a41db40e9f9c90d166fecf9e41f6ee72fdcb098799eb77"
+   "size": 1013625,
+   "sha256": "2998c685590b6f5b914e813595edeebc78e22763d99d02c401b10b2616443573"
   },
   {
    "group": "bioflex",
@@ -188,8 +188,8 @@
    "note": "4 pages",
    "file": "/bioflex/docs/technical-data-sheet.pdf",
    "name": "3_BFX_Technical Data Sheet_2026 Dec.pdf",
-   "size": 214514,
-   "sha256": "db14beac1ed4d11f53144cfec42ffb55e67249b7982595c9338b07cacb75bb8a"
+   "size": 214931,
+   "sha256": "bc69fa55a4fb88bf18d85f3866777489915b7720c2bc8c0ceccbfba8967f26b2"
   },
   {
    "group": "bioflex",
