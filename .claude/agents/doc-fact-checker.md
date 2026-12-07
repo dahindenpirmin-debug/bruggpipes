@@ -21,6 +21,12 @@ Per product, in this order of importance:
 6. Every metric value must also be given in imperial units, and every conversion must be numerically right. Recompute them: °F = °C × 1.8 + 32; psi = bar × 14.5038; in = mm / 25.4; ft = m × 3.28084; lb/ft = kg/m × 0.67197; lb/ft³ = kg/m³ × 0.062428; Btu·in/(h·ft²·°F) = W/(m·K) × 6.9335; gal/ft = l/m × 0.080520; lbf = kN × 224.809. Minimum values (bending radius, minimum distances) round up, maximum values (pressure, temperature, coil length) round down. A difference of one unit in the last digit after correct rounding is not an error.
 7. House rules: footer without a street address, only BRUGG Pipes · bruggpipes.com · sales.bpna@brugg.com · +1 815 927 7355; no "draft" wording; download name `[Stage]_[Code]_[Document]_[Year Month].pdf`.
 
+## Owner decisions (do not report these as errors)
+
+- Warranty: standard warranty per the BRUGG Pipes General Terms and Conditions. Exception: FLEXWELL-HL keeps its own warranty terms (30 / 15 / 5 years per the BRUGG Pipesystems, LLC additional terms) as stated in its Guide Specification, confirmed by the owner on 7 December 2026.
+- ARMOPEX stays at 185 °F (85 °C) continuous and 174 psi (12 bar).
+- ISOBRUGG steel casing pipe is offered through BRUGG Pipes; requests go to sales.bpna@brugg.com.
+
 ## Where the truth is
 
 Primary sources, in this order:
