@@ -13,6 +13,19 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin-allow-popups"
 
+# The BRUGG Product Submittal Tool (a local HTML file) reads the public document list, the range tables and the documents.
+# Read-only, public files: any origin may read them. Nothing else on the site is opened up.
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/:group/docs/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
