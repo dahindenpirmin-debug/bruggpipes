@@ -12,8 +12,8 @@
    "note": "1 page",
    "file": "/armopex/docs/usp.pdf",
    "name": "1_APX_USP_2026 Nov.pdf",
-   "size": 800674,
-   "sha256": "f565508412bb83f2bc4dab18e42120d8d8003f274dfde627f7443a31efb738b3"
+   "size": 800478,
+   "sha256": "24ecaa73fae3ba4eba21a1e75ee889e4f4356e8df995905babb2f3cf4a26a6d4"
   },
   {
    "group": "armopex",
@@ -23,8 +23,8 @@
    "note": "2 pages",
    "file": "/armopex/docs/usp-cost-calculation.pdf",
    "name": "1.1_APX_USP Cost Calculation_2026 Nov.pdf",
-   "size": 174231,
-   "sha256": "f34454792276cf88142a107a82e29646c0c33a01ea5f78709f49a638630661ab"
+   "size": 174120,
+   "sha256": "e9b9c7df05811706f5bcc83f899d4c452ccef39f71d91cc38b88e8af561285e4"
   },
   {
    "group": "armopex",
@@ -34,8 +34,8 @@
    "note": "4 pages",
    "file": "/armopex/docs/product-information.pdf",
    "name": "2_APX_Product Information_2026 Nov.pdf",
-   "size": 2761307,
-   "sha256": "cb92c542d19eb5b676e2b937534172efcce1b1294d61bf19256926b6e1c1183d"
+   "size": 2762576,
+   "sha256": "cfbb2a8ce25b7e812cb0d964f3af42a86df799522d4a66356cd03dd6964c6a9b"
   },
   {
    "group": "armopex",
@@ -45,8 +45,8 @@
    "note": "3 pages",
    "file": "/armopex/docs/technical-data-sheet.pdf",
    "name": "3_APX_Technical Data Sheet_2026 Nov.pdf",
-   "size": 2297290,
-   "sha256": "d496ce50e73fd92d6ef61bbabcfbfb6257c2cfff580da7ae572939627b11d85b"
+   "size": 2298117,
+   "sha256": "eb1f175f5056a0eb1aa4e9160c4877a27218e1ceb5ed743694837b797dc22ad4"
   },
   {
    "group": "armopex",
@@ -67,8 +67,8 @@
    "note": "7 pages",
    "file": "/armopex/docs/guide-specification.pdf",
    "name": "4_APX_Guide Specification_2026 Dec.pdf",
-   "size": 114702,
-   "sha256": "c681b4fcaa5b0d58d9ced1a7ad9f4c1b1eca149d5c920685caad2ff13046439c"
+   "size": 114812,
+   "sha256": "076bbfcba826c5ef507838ba38432e9981e2bb2d401ea82b9e9d3e3f074f4ad9"
   },
   {
    "group": "armopex",
@@ -79,7 +79,7 @@
    "file": "/armopex/docs/guide-specification.docx",
    "name": "4_APX_Guide Specification_2026 Dec.docx",
    "size": 17412,
-   "sha256": "1d83721f6eafb037d4e1f69127d9a73b322ee9b9e10b312cc45abe1d97e00a4b"
+   "sha256": "02dec7e32f362ac4aed0829f09b534b3e80abe0fa510d4197ef5e0cb48b9d4f4"
   },
   {
    "group": "armopex",
@@ -89,8 +89,8 @@
    "note": "3 pages",
    "file": "/armopex/docs/fittings-and-accessories-data.pdf",
    "name": "6_APX_Fittings and Accessories Data_2026 Nov.pdf",
-   "size": 1795428,
-   "sha256": "6c08ffa0e2b16cd6250841234d3dcab4557cfc1d82877baa55598bd5de445bf5"
+   "size": 1795292,
+   "sha256": "1104d834ad6bbfabfcecb95953cdb81398b648a315aebd6473ea499565bc1994"
   },
   {
    "group": "armopex",
@@ -100,8 +100,8 @@
    "note": "1 page",
    "file": "/armopex/docs/submittal-cover-sheet.pdf",
    "name": "6_APX_Submittal Cover Sheet_2026 Nov.pdf",
-   "size": 144720,
-   "sha256": "d8e54d97dbc15c8d813184a7537c413c6d25a598b24ec02b64f5d217492beed4"
+   "size": 144715,
+   "sha256": "da4b521a2ab4af974151a267de59aa1be3c8e80d069ce445f17b73a0851b538b"
   },
   {
    "group": "armopex",
@@ -111,8 +111,8 @@
    "note": "26 pages",
    "file": "/armopex/docs/submittal-package-template.pdf",
    "name": "6_APX_Submittal Package Template_2026 Nov.pdf",
-   "size": 7759587,
-   "sha256": "ee10c2337af051f6f9e50afd61a456784b74b4ac6eaf64a094f2d864f565aaed"
+   "size": 7761916,
+   "sha256": "2bcdeec900c0c291f29b13444f60b5e15a52af7029ea1ee0cabd45d3090b2f78"
   },
   {
    "group": "armopex",
@@ -122,8 +122,8 @@
    "note": "1 page",
    "file": "/armopex/docs/unloading-and-storage.pdf",
    "name": "7_APX_Unloading and Storage_2026 Nov.pdf",
-   "size": 204958,
-   "sha256": "5152fc6356f7a14345848f7b3beb59e0e3c8328c528073029959e91592d125b9"
+   "size": 205043,
+   "sha256": "2b47b13a465ddb4d216ed448bda15fed1fa4cb37b023e8d50ca3f9e220102440"
   },
   {
    "group": "armopex",
@@ -133,8 +133,8 @@
    "note": "14 pages",
    "file": "/armopex/docs/installation-manual.pdf",
    "name": "8_APX_Installation Manual_2026 Nov.pdf",
-   "size": 4298616,
-   "sha256": "e8259154dbd2fb6bf3ed07df673bd822ceb7d0b89ab408b5dca608b9917b96b0"
+   "size": 4299946,
+   "sha256": "6b49c5bce8b883b8ddfc7f56f617d718a1c1c6e3f4c5305a2448351776c3992e"
   },
   {
    "group": "armopex",
