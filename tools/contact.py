@@ -14,8 +14,7 @@ PRODUCTS=[('premant','PREMANT','Rigid steel pipe, district heating mains','dhs',
           ('casaflex','CASAFLEX','Flexible stainless steel, up to 302 °F','dhs','/media/casaflex.jpg'),
           ('calpex','CALPEX','Flexible PEX-a, heating and cooling','dhs','/media/calpex.png'),
           ('armopex','ARMOPEX','Flexible reinforced PE-Xa, higher pressure','dhs','/media/armopex.jpg'),
-          ('bioflex','BIOFLEX','Biogas digester heating','dhs','/media/bioflex.png'),
-          ('isobrugg','ISOBRUGG','Steel casing pipe, high-temperature water and steam','dhs',''),
+          ('bioflex','BIOFLEX','Biogas digester heating','bio','/media/bioflex.png'),
           ('secon-x','SECON-X','Double-wall fuel pipe, underground','ins','/media/secon-x.png'),
           ('flexwell-hl','FLEXWELL-HL','Double-wall fuel pipe, above and below ground','ins','/media/flexwell-hl.png')]
 ISO='<svg viewBox="0 0 76 88" aria-hidden="true"><circle cx="38" cy="44" r="33" fill="#3A3F4B"/><circle cx="38" cy="44" r="28" fill="#E9DFC8"/><circle cx="38" cy="44" r="16" fill="#8C93A3"/><circle cx="38" cy="44" r="12" fill="#fff"/></svg>'
@@ -56,7 +55,7 @@ def build(page):
 <main>
 <section id="finder" class="cfind"><div class="wrap">
 <div class="cstep" id="s1"><p class="snum"><span>1</span>Which product are you interested in?</p>
-<div class="ptiles"><p class="pglab g1">District heating and cooling</p><p class="pglab g2">Fuel and industry</p>{tiles}</div></div>
+<div class="ptiles"><p class="pglab g1">District heating and cooling</p><p class="pglab g2">Industry, fuel and biogas</p>{tiles}</div></div>
 <div class="cstep off" id="s2"><p class="snum"><span>2</span>Where is your project?</p>
 <div class="cgrid"><div class="cmapbox"><label class="sr" for="csel">State or province</label><select id="csel" disabled><option value="">Select your state or province</option>{opts}</select>{svg}
 <ul class="clegend" id="clegend" hidden><li><i class="d"></i>Local distributor</li><li><i class="r"></i>Manufacturer's representative</li><li><i class="n"></i>BRUGG Pipes directly</li></ul></div>

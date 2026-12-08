@@ -36,7 +36,10 @@
     var P = C.products[prod];
     if (!state) { res.innerHTML = '<div class="cwait"><p class="wt">' + esc(P.name) + ' selected.</p><p>Now click your state or province on the map, or choose it from the list.</p></div>'; return; }
     var R = C.regions[state], h = '<div class="rhead"><p class="rfor"><b>' + esc(P.name) + '</b> in <b>' + esc(R.name) + '</b></p><button type="button" class="rchg">Change</button></div>' + quote(P, R);
-    if (P.bu === 'dhs') {
+    if (P.bu === 'bio') {
+      h += '<p class="rnote">BRUGG Pipes sells ' + esc(P.name) + ' directly. Our industry sales team supports you from digester heating layout to delivery.</p>';
+      h += C.team.ins.map(person).join('');
+    } else if (P.bu === 'dhs') {
       h += '<p class="rnote">BRUGG Pipes sells ' + esc(P.name) + ' directly. Our sales managers support you from sizing to delivery.</p>';
       h += C.team.dhs.map(person).join('');
     } else {
@@ -51,7 +54,7 @@
   function pickProduct(p) {
     prod = p; var bu = C.products[p].bu;
     [].forEach.call(document.querySelectorAll('.pt'), function (b) { var on = b.getAttribute('data-p') === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    s2.classList.remove('off'); sel.disabled = false; map.setAttribute('data-bu', bu); leg.hidden = bu !== 'ins';
+    s2.classList.remove('off'); sel.disabled = false; map.setAttribute('data-bu', bu === 'bio' ? 'dhs' : bu); leg.hidden = bu !== 'ins';
     render();
     if (!state) s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
