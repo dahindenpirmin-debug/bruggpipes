@@ -6,7 +6,7 @@ NAMES={'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'Califor
  'AB':'Alberta','BC':'British Columbia','MB':'Manitoba','NB':'New Brunswick','NL':'Newfoundland and Labrador','NS':'Nova Scotia','NT':'Northwest Territories','NU':'Nunavut','ON':'Ontario','PE':'Prince Edward Island','QC':'Quebec','SK':'Saskatchewan','YT':'Yukon'}
 CA={'AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT'}
 def c(x):
-    x=re.sub(r'\s+',' ',str(x or '')).strip(); return x
+    x=re.sub(r'\s+',' ',str(x or '')).strip(); return x.replace('Flordia','Florida')
 def url(x):
     x=c(x)
     if not x: return ''
@@ -27,5 +27,17 @@ for r in ws.iter_rows(values_only=True):
         cov=[x.strip().upper() for x in re.split(r'[,;/ ]+',d['remarks']) if x.strip()]
         out['reps'].append({'bu':d['bu'],'company':d['company'],'person':d['person'],'city':d['city'],'state':st,'phone':d['phone'],'email':d['email'],'web':d['web'],'covers':[x for x in cov if x in NAMES]})
     elif t=='hq': out['hq'].append({'bu':d['bu'],'company':d['company'],'person':d['person'],'city':d['city'],'state':st,'phone':d['phone'],'email':d['email']})
+# merge duplicate entries: same state and same phone number, or same company, city and state
+def key(x): return (x['state'], re.sub(r'\D','',x['phone'])[:10] or re.sub(r'[^a-z0-9]','',x['company'].lower())+x['city'].lower())
+merged={}; dup=0
+for x in out['distributors']:
+    k=key(x)
+    if k not in merged: merged[k]=dict(x); continue
+    dup+=1; m=merged[k]
+    for f in ('email','web'):
+        if not m[f] and x[f]: m[f]=x[f]
+    if len(x['company'])>len(m['company']) and x['company'].lower().startswith(m['company'].lower().split()[0]): m['company']=x['company']
+    if x['city'] and x['city'].lower() not in m['city'].lower(): m['city']=m['city']+' and '+x['city']
+out['distributors']=list(merged.values()); print(dup,'duplicates merged')
 json.dump(out,open(ROOT+'/data/contacts.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print(len(out['distributors']),'distributors,',len(out['reps']),'reps,',len(out['hq']),'HQ contacts')

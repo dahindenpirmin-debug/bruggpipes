@@ -6,7 +6,8 @@
   function card(x, tag) {
     var h = '<div class="cc-card">' + (tag ? '<span class="ctag">' + esc(tag) + '</span>' : '') + '<b>' + esc(x.company) + '</b>';
     if (x.person) h += '<span class="who">' + esc(x.person) + '</span><br>';
-    if (x.city) h += '<span class="where">' + esc(x.city) + ', ' + esc(x.state) + '</span>';
+    if (x.title) h += '<span class="where">' + esc(x.title) + '</span><br>';
+    if (x.city && !x.title) h += '<span class="where">' + esc(x.city) + ', ' + esc(x.state) + '</span>';
     h += '<div class="ln">';
     if (x.phone) h += '<a href="tel:' + tel(x.phone) + '">' + esc(x.phone) + '</a>';
     if (x.email) h += '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>';
@@ -34,7 +35,7 @@
     if (ds.length) h += ds.map(function (d) { return card(d, 'Distributor'); }).join('');
     else h += '<p class="cc-none">No local distributor listed. Your representative or BRUGG Pipes will connect you.</p>';
     if (rs.length) h += rs.map(function (r) { return card(r, "Manufacturer's representative"); }).join('');
-    h += hq.ins.map(function (x) { return card(x, 'BRUGG Pipes, fuel systems'); }).join('');
+    h += hq.ins.map(function (x) { return card(x, 'BRUGG Pipes, industry'); }).join('');
     h += '<h3>District heating and cooling</h3><p class="cc-none">PREMANT, CASAFLEX, CALPEX, ARMOPEX and BIOFLEX are sold directly by BRUGG Pipes.</p>';
     h += hq.dhs.map(function (x) { return card(x, 'BRUGG Pipes, district energy'); }).join('');
     panel.innerHTML = h; panel.scrollTop = 0;

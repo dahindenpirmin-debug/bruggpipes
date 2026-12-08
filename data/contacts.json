@@ -496,7 +496,7 @@
   {
    "bu": "INS",
    "company": "Kennedy Company",
-   "city": "Orlando",
+   "city": "Orlando and Sanford",
    "state": "FL",
    "phone": "(877) 835-8885",
    "email": "",
@@ -535,15 +535,6 @@
    "city": "Little Falls",
    "state": "NJ",
    "phone": "(888) 786-7077",
-   "email": "",
-   "web": "https://www.kennedyco.com"
-  },
-  {
-   "bu": "INS",
-   "company": "Kennedy Company",
-   "city": "Sanford",
-   "state": "FL",
-   "phone": "(877) 835-8885",
    "email": "",
    "web": "https://www.kennedyco.com"
   },
@@ -639,15 +630,6 @@
   },
   {
    "bu": "INS",
-   "company": "Portland Pump Company",
-   "city": "Scarborough",
-   "state": "ME",
-   "phone": "(207) 883-4317",
-   "email": "",
-   "web": "https://portlandpump.com/"
-  },
-  {
-   "bu": "INS",
    "company": "Rovanco Piping Systems",
    "city": "Joliet",
    "state": "IL",
@@ -666,7 +648,7 @@
   },
   {
    "bu": "INS",
-   "company": "Source-Central Flordia",
+   "company": "Source-Central Florida",
    "city": "Orlando",
    "state": "FL",
    "phone": "(800) 398-6782",
@@ -765,7 +747,7 @@
   },
   {
    "bu": "INS",
-   "company": "Source-South Flordia",
+   "company": "Source-South Florida",
    "city": "Dania Beach",
    "state": "FL",
    "phone": "(800) 548-0655",
@@ -873,11 +855,11 @@
   },
   {
    "bu": "INS",
-   "company": "OWL Services",
+   "company": "OWL Services Northeast",
    "city": "East Rutherford",
    "state": "NJ",
    "phone": "(201) 340-4662",
-   "email": "",
+   "email": "Northeast@owlservices.com",
    "web": "https://owlservices.com"
   },
   {
@@ -900,29 +882,11 @@
   },
   {
    "bu": "INS",
-   "company": "OWL Services Northeast",
-   "city": "East Rutherford",
-   "state": "NJ",
-   "phone": "201-340-4662",
-   "email": "Northeast@owlservices.com",
-   "web": ""
-  },
-  {
-   "bu": "INS",
    "company": "OWL Services Mid-Atlantic",
    "city": "Butler",
    "state": "PA",
    "phone": "800-526-3629",
    "email": "MidAtlantic@owlservices.com",
-   "web": ""
-  },
-  {
-   "bu": "INS",
-   "company": "OWL Services",
-   "city": "Bloomfield",
-   "state": "CT",
-   "phone": "(860) 874-8234",
-   "email": "",
    "web": ""
   }
  ],
