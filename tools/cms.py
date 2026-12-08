@@ -130,7 +130,7 @@ def build_extra():
             h=h.replace('<a class="brand" href="#top">','<a class="brand" href="../../">')
             h=h.replace('<a href="https://www.bruggpipes.com/us/products/" target="_blank" rel="noopener">All products</a>','<a href="../../">All products</a><a href="../">Academy</a>')
             h=re.sub(r'<p class="crumb">.*?</p>',f'<p class="crumb"><a href="../../" style="color:inherit">Products</a> / <a href="../" style="color:inherit">Academy</a> / <b>{e(A["title"])}</b></p>',h,count=1,flags=re.S)
-            h=h.replace('<a href="#contact">Contact</a>','<a href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener">Contact</a>')
+            h=h.replace('<a href="#contact">Contact</a>','<a href="/contact/">Contact</a>')
             h=h.replace('<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>','<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>'+SOC)
             h=re.sub(r'<title>.*?</title>',f'<title>{e(A["title"])}: BRUGG Pipes Academy</title><link rel="icon" href="/media/logo.png">',h,count=1)
             h=h.replace('<meta charset="utf-8">','<meta charset="utf-8">'+CSPMETA,1)

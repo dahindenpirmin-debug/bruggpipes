@@ -72,7 +72,7 @@ open(f'{SITE}/assets/site.css','w',encoding='utf-8').write(ff+css+extra)
 
 CONTACT='https://www.bruggpipes.com/us/contact/'
 def chrome_head(root,active):
-    main=[('Products',root,'products',0),('Configurator',root+'configurator/','configurator',0),('Academy',root+'academy/','academy',0),('CAD / BIM library',CAD,None,1),('Contact',CONTACT,None,1)]
+    main=[('Products',root,'products',0),('Configurator',root+'configurator/','configurator',0),('Academy',root+'academy/','academy',0),('CAD / BIM library',CAD,None,1),('Contact',root+'contact/','contact',0)]
     t=''.join(f'<a href="{h}"'+(' class="ext" target="_blank" rel="noopener"' if x else (' class="on" aria-current="page"' if k==active else ''))+f'>{l}</a>' for l,h,k,x in main)
     return f'<div class="hnav"><nav class="util" aria-label="Contact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener">bruggpipes.com</a></nav><nav class="tabs3" aria-label="Main">{t}</nav></div></div></div>'
 def subnav(tabs):
@@ -88,7 +88,7 @@ def footer(root,note):
 <p class="fcontact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/"{x}>bruggpipes.com</a></p></div>
 <nav aria-label="Products"><h4>Products</h4><ul>{prods}</ul></nav>
 <nav aria-label="Tools and training"><h4>Tools and training</h4><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173"{x}>CAD / BIM library</a></li></ul></nav>
-<nav aria-label="Company"><h4>Company</h4><ul><li><a href="{CONTACT}"{x}>Contact</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
+<nav aria-label="Company"><h4>Company</h4><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
 </div></div><div class="fbar"><div class="fwrap"><p class="fnote">{note}</p>{SOCIAL}</div></div></footer>'''
 def headtags(title,desc):
     return f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="BRUGG Pipes North America"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://bruggpipes-us.netlify.app/media/og.jpg"><link rel="stylesheet" href="/assets/chrome.css">'
@@ -131,7 +131,7 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     h=re.sub(r'<link rel="icon"[^>]*>','',h)
     return h.replace('</head>',headtags(title,desc)+'</head>',1)
 def page(title,root,tabs,body,footline,desc):
-    active='configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else 'products')
+    active='configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else ('contact' if title.startswith('Contact') else 'products'))
     body=body.replace('</header>','</header>\n'+subnav(tabs),1)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">{CSPMETA}<meta name="viewport" content="width=device-width,initial-scale=1">
@@ -141,7 +141,7 @@ def page(title,root,tabs,body,footline,desc):
 {chrome_head(root,active)}
 {body}
 <section id="contact" class="contact"><div class="wrap"><p class="eyebrow" style="color:#fff">Contact</p><h2>Send us your route. We size it and price it.</h2><p class="lead">BRUGG Pipes supports your project with pressure-loss and heat-loss sizing, routing and installer training.</p>
-<div class="ways"><a href="mailto:sales.bpna@brugg.com"><small>Email</small><b>sales.bpna@brugg.com</b></a><a href="tel:+18159277355"><small>Phone</small><b>+1 815 927 7355</b></a><a href="{CONTACT}" target="_blank" rel="noopener"><small>Contact page</small><b>bruggpipes.com/us/contact</b></a></div></div></section>
+<div class="ways"><a href="mailto:sales.bpna@brugg.com"><small>Email</small><b>sales.bpna@brugg.com</b></a><a href="tel:+18159277355"><small>Phone</small><b>+1 815 927 7355</b></a><a href="{root}contact/"><small>Find your local contact</small><b>Distributors and representatives</b></a></div></div></section>
 </main>
 {footer(root,footline)}
 <script src="{root}assets/site.js" defer></script>
@@ -617,7 +617,7 @@ for p,t in TITLE.items():
     open(f'{SITE}/{p}/product.js','w',encoding='utf-8').write('"use strict";\n'+'\n'.join(js))
     h=h.replace('src="media/logo.png"','src="/media/logo.png"')
     h=h.replace('</body>','<script src="product.js" defer></script>\n</body>')
-    h=h.replace('<a href="#contact">Contact</a>','<a href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener">Contact</a>').replace('<a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener"><small>Web</small><b>bruggpipes.com</b></a>','<a href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener"><small>Contact page</small><b>bruggpipes.com/us/contact</b></a>')
+    h=h.replace('<a href="#contact">Contact</a>','<a href="/contact/">Contact</a>').replace('<a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener"><small>Web</small><b>bruggpipes.com</b></a>','<a href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener"><small>Contact page</small><b>bruggpipes.com/us/contact</b></a>')
     h=h.replace('<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>','<a href="https://www.bruggpipes.com/us/t-c/">Terms and conditions</a></p>'+SOC)
     h=h.replace('<a class="btn" href="#documents">Downloads</a></div>','<a class="btn" href="#documents">Downloads</a><a class="btn" href="../configurator/">Configurator</a></div>',1)
     h=restyle(h,'../','products',t,f'{N} by BRUGG Pipes: data, videos and documents for North America.')
@@ -669,6 +669,7 @@ def _doclist():
               open(SITE+'/data/documents.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
     return len(docs)
 print('document list for the submittal tool:',_doclist(),'documents')
+import contact; contact.build(page); print('contact page: ok')
 print('built;',len(set(MISSING)),'files referenced in data/ are not in site/ and are hidden')
 
 # ---------- every page with the site header gets the compact sticky header script ----------
