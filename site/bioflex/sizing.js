@@ -168,7 +168,7 @@ function read(){
   var unit=$('qunit').value, q=parseFloat($('q').value), kw=unit==='kw'?q:unit==='mbh'?q*1000/3412.142:q/3412.142;
   var proc=$('proc').value, T=proc==='meso'?100:proc==='thermo'?125:parseFloat($('tproc').value);
   return {D:parseFloat($('dia').value)/FT,H:parseFloat($('depth').value)/FT,T:toC(T),TF:T,tin:toC(parseFloat($('tin').value)),tinF:parseFloat($('tin').value),
-    q:kw,v:parseFloat($('vel').value),fluid:$('fluid').value,margin:parseFloat($('margin').value),loops:parseInt($('loops').value,10),route:parseFloat($('route').value)/FT,name:$('pname').value.trim()};
+    q:kw,v:parseFloat($('vel').value),fluid:$('fluid').value,margin:parseFloat($('margin').value),loops:parseInt($('loops').value,10),route:parseFloat($('route').value)/FT,wall:$('wall').value,name:$('pname').value.trim()};
 }
 function check(p){
   var e=[];
@@ -194,7 +194,7 @@ function run(){
   draw(p,r);
   var pin=$('pin');pin.textContent='';
   [['Digester',f0(p.D*FT)+' ft inside diameter ('+f1(p.D)+' m), '+f0(p.H*FT)+' ft liquid depth ('+f1(p.H)+' m)'],['Process temperature',f0(p.TF)+' °F ('+f0(p.T)+' °C)'],['Heat into the digester',f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), design margin '+Math.round(p.margin*100)+'%'],
-   ['Heating water',f0(p.tinF)+' °F supply ('+f0(p.tin)+' °C), '+(p.fluid==='glycol'?'water with 35% glycol':'water')+', '+f1(p.v*FT)+' ft/s ('+p.v+' m/s)'],['Route to the heat source',f0(p.route*FT)+' ft ('+f0(p.route)+' m)']].forEach(function(x){row(pin,x)});
+   ['Heating water',f0(p.tinF)+' °F supply ('+f0(p.tin)+' °C), '+(p.fluid==='glycol'?'water with 35% glycol':'water')+', '+f1(p.v*FT)+' ft/s ('+p.v+' m/s)'],['Route to the heat source',f0(p.route*FT)+' ft ('+f0(p.route)+' m)'],['Wall connection',p.wall==='client'?'By the client: end fitting inside, client pipe through the wall':'BRUGG complete: pipe bends through the wall']].forEach(function(x){row(pin,x)});
   $('pmeta').textContent=(p.name?p.name+' · ':'')+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   var need=$('need');need.textContent='';
   var exact=k.total*FT, rows3=[['Thermally needed for your heat',r.reqL?r.reqL*FT:null,'Pipe that transfers '+f0(p.q*3412.142)+' BTU/h at your temperatures, without margin','steel'],
@@ -223,13 +223,20 @@ function run(){
   if(p.fluid==='glycol') note('Calculated with a 35% glycol mix (specific heat 3,542 J/kg·K).');
   note('Coil lengths are rounded up to the next 10 ft and include 6.6 ft (2 m) per circuit for the two pipe ends.');
   var pk=$('pkg');pk.textContent='';row(pk,['Qty','Item','Article no.','Note'],true);
-  [[f0(k.totalFt)+' ft','BIOFLEX pipe CNW 60/66, 2 in (DN 50), AISI 316L','1014439',k.circuits+(k.circuits>1?' coils of ':' coil of ')+f0(k.Lft)+' ft'],
-   [r.fittings.ends,'2" BIOFLEX NPT end fitting (GRAPA-S, 2 in NPT)','1014614','2 per circuit'],
-   [r.brackets.packs+' packs','BIOFLEX hangers: support RBF 60 type A 200/250, pack of 10 ('+r.brackets.ordered+' pcs)','1014631',r.brackets.rows+(r.brackets.rows>1?' rows × ':' row × ')+r.brackets.perRow+' supports, one every 3.3 ft (1.0 m)'],
-   [k.circuits+(k.circuits>1?' sets':' set'),'Gasket insert type A WD 85-94 for core hole 5.9 in (150 mm), set of 2','1014623','1 set per circuit, for supply and return'],
-   [1,'DN 50 assembly tool B-NPT','1014283','One per site'],
-   ['By client','2 in NPT hard pipe through the wall and 90° union','','2 of each per circuit']
-  ].forEach(function(x){row(pk,x)});
+  var C=k.circuits, B=p.wall!=='client', rowsP=[[f0(k.totalFt)+' ft','BIOFLEX pipe BFX CNW 60/66, 2 in (DN 50), AISI 316L','1014439',C+(C>1?' coils of ':' coil of ')+f0(k.Lft)+' ft']];
+  if(B){rowsP.push([2*C,'BFX end fitting GRAPA-S NPT 2" with pipe sleeve','3001102','2 per circuit; the sleeve sits in the wall']);}
+  else{rowsP.push([2*C,'2" BIOFLEX NPT end fitting (GRAPA-S, 2 in NPT)','1014614','2 per circuit, inside the tank']);}
+  rowsP.push([r.brackets.packs+' packs','BIOFLEX hangers: support RBF 60 type A 200/250, pack of 10 ('+r.brackets.ordered+' pcs)','1014631',r.brackets.rows+(r.brackets.rows>1?' rows × ':' row × ')+r.brackets.perRow+' supports, one every 3.3 ft (1.0 m)']);
+  if(B){rowsP.push([2*C,'Support RBF 60 type B 200/250 (bending support)','1014626','2 per circuit, at the wall, mounted 2.8 in (70 mm) higher']);
+    rowsP.push([2*C+(2*C>1?' sets':' set'),'Gasket insert type A WD 85-94, set of 2, for core hole 5.9 in (150 mm)','1014623','1 set per wall pass-through, 2 per circuit']);}
+  rowsP.push([1,'DN 50 assembly tool B-NPT','1014283','One per site']);
+  if(B){rowsP.push(['By client','Core holes 5.9 in (150 mm) and 2 in NPT piping outside the tank','',2*C+' core holes']);}
+  else{rowsP.push(['By client','2 in NPT 90° elbow (union) and rigid pipe through the wall','','2 per circuit']);
+    rowsP.push(['By client','Core holes and wall seal','','Option from BRUGG: gasket insert type A WD 55-64 for 2 in pipe, core hole 4.9 in (125 mm), 1014620']);}
+  rowsP  .forEach(function(x){var tr=row(pk,x); if(x[0]==='By client') tr.className='bycl'});
+  $('pkgt').textContent='BIOFLEX hangers hold two rows each and are counted at one every 3.3 ft (1.0 m) of tank circumference, rounded up to full packs of 10. All fittings have 2 in NPT threads. '+(B?'Wall connection BRUGG complete: the pipe bends through the wall in one piece; bending supports type B are mounted 2.8 in (70 mm) higher, and each pass-through is sealed with one gasket insert set.':'Wall connection by the client: the BIOFLEX pipe ends inside the tank; the elbow, the rigid pipe through the wall and the wall seal are supplied by the client.');
+  $('key3').textContent=B?'The pipe bends out through a 5.9 in (150 mm) core hole in one piece. The pipe sleeve is sealed with BRUGG gasket inserts; the end fitting with 2 in NPT thread sits outside, where you can reach it.':'The pipe ends inside the tank with a 2 in NPT end fitting. Your rigid elbow and pipe take the water through the wall; core hole and wall seal are by the client.';
+  Array.prototype.forEach.call(document.querySelectorAll('.wo'),function(c){var on=c.getAttribute('data-v')===p.wall;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');c.querySelector('.wobtn').textContent=on?'Selected':'Choose this'});
   var cx=$('cpx'),ct=$('cpxt');cx.textContent='';ct.textContent='';
   if(!(p.route>0)){ct.textContent='Enter the route length between heat source and digester to get the pre-insulated pipe for the connection.'}
   else{
@@ -245,13 +252,14 @@ function run(){
   }
   var al=$('alt');al.textContent='';row(al,['Loops per circuit','Circuits','Coil length','Total pipe','Heat delivered','Return','Remark'],true);
   r.opts.forEach(function(o){var tr=row(al,[o.loops,o.circuits,f0(o.Lft)+' ft',f0(o.totalFt)+' ft',f0(o.circuits*o.qc*3412.142)+' BTU/h',f0(toF(o.tout))+' °F',(o===k?'Selected':'')+(!o.coilOk?' Coil over 492 ft':'')+(!o.fits?' Too many rows':'')]); if(o===k) tr.className='sel'});
-  last='BIOFLEX sizing request'+(p.name?' - '+p.name:'')+'\n\nDigester: '+f0(p.D*FT)+' ft diameter, '+f0(p.H*FT)+' ft liquid depth, process '+f0(p.TF)+' F\nHeat required: '+f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), margin '+Math.round(p.margin*100)+'%\nSupply temperature: '+f0(p.tinF)+' F, '+(p.fluid==='glycol'?'35% glycol':'water')+', velocity '+f1(p.v*FT)+' ft/s\n\nResult: '+f0(k.totalFt)+' ft BIOFLEX, '+k.circuits+' circuit(s) x '+k.loops+' loop(s), coil length '+f0(k.Lft)+' ft\nBIOFLEX hangers: '+r.brackets.ordered+' ('+r.brackets.packs+' packs of 10), end connectors: '+r.fittings.ends+'\nFlow: '+f0(gpm)+' gpm total, return '+f0(toF(k.tout))+' F\nRoute to heat source: '+f0(p.route*FT)+' ft\n\nPlease check the sizing and send a quote.\n';
+  last='BIOFLEX sizing request'+(p.name?' - '+p.name:'')+'\n\nDigester: '+f0(p.D*FT)+' ft diameter, '+f0(p.H*FT)+' ft liquid depth, process '+f0(p.TF)+' F\nHeat required: '+f0(p.q*3412.142)+' BTU/h ('+f0(p.q)+' kW), margin '+Math.round(p.margin*100)+'%\nSupply temperature: '+f0(p.tinF)+' F, '+(p.fluid==='glycol'?'35% glycol':'water')+', velocity '+f1(p.v*FT)+' ft/s\n\nResult: '+f0(k.totalFt)+' ft BIOFLEX, '+k.circuits+' circuit(s) x '+k.loops+' loop(s), coil length '+f0(k.Lft)+' ft\nBIOFLEX hangers: '+r.brackets.ordered+' ('+r.brackets.packs+' packs of 10), end connectors: '+r.fittings.ends+'\nWall connection: '+(p.wall==='client'?'by the client (end fitting inside, client pipe through the wall)':'BRUGG complete (pipe bends through the wall, sleeve and gasket inserts)')+'\nFlow: '+f0(gpm)+' gpm total, return '+f0(toF(k.tout))+' F\nRoute to heat source: '+f0(p.route*FT)+' ft\n\nPlease check the sizing and send a quote.\n';
   $('mail').href='mailto:sales.bpna@brugg.com?subject='+encodeURIComponent('BIOFLEX sizing request'+(p.name?' - '+p.name:''))+'&body='+encodeURIComponent(last);
 }
 $('proc').addEventListener('change',function(){$('tprocw').hidden=$('proc').value!=='custom'});
 $('form').addEventListener('submit',function(e){e.preventDefault();run();$('out').scrollIntoView({behavior:'smooth',block:'start'})});
 Array.prototype.forEach.call(document.querySelectorAll('#form input,#form select'),function(i){i.addEventListener('change',function(){if(!$('out').hidden) run()})});
 $('print').addEventListener('click',function(){window.print()});
+Array.prototype.forEach.call(document.querySelectorAll('.wo'),function(c){function pick(){$('wall').value=c.getAttribute('data-v');run()}c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
 run();
 })();
 
