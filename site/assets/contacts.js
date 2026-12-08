@@ -5,19 +5,22 @@
   var prod = null, state = null;
   function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function tel(p) { var d = String(p || '').replace(/x.*$/i, '').replace(/[^0-9]/g, ''); if (d.length === 10) d = '1' + d; return d ? '+' + d : ''; }
-  function ini(n) { return String(n || '').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
-  function person(x, big) {
-    return '<div class="pc' + (big ? ' big' : '') + '"><span class="av" aria-hidden="true">' + esc(ini(x.person)) + '</span><div><b>' + esc(x.person) + '</b><small>' + esc(x.title) + '</small>' +
-      '<span class="pl"><a href="tel:' + tel(x.phone) + '">' + esc(x.phone) + '</a><a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a></span></div></div>';
+  var BLD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5M8 10h2M14 10h2M8 13h2M14 13h2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function acts(phone, email, web, li) {
+    var h = '<span class="cacts">';
+    if (phone) h += '<a class="cb" href="tel:' + tel(phone) + '">' + esc(phone) + '</a>';
+    if (email) h += '<a class="cb" href="mailto:' + esc(email) + '">Email</a>';
+    if (web) h += '<a class="cb" href="' + esc(web) + '" target="_blank" rel="noopener noreferrer">Website</a>';
+    if (li) h += '<a class="cb li" href="' + esc(li) + '" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>';
+    return h + '</span>';
+  }
+  function person(x) {
+    return '<article class="ccard"><img class="cav" src="' + esc(x.img) + '" alt="" width="72" height="84"><div class="cbody"><span class="ctag">BRUGG Pipes</span><b class="cname">' + esc(x.person) + '</b><span class="crole">' + esc(x.title) + '</span>' +
+      (x.loc ? '<span class="cloc">' + esc(x.loc) + '</span>' : '') + acts(x.phone, x.email, '', x.li) + '</div></article>';
   }
   function company(x, tag) {
-    var h = '<div class="cc"><span class="ctag">' + esc(tag) + '</span><b>' + esc(x.company) + '</b>';
-    if (x.person) h += '<span class="who">' + esc(x.person) + '</span>';
-    h += '<span class="where">' + esc(x.city) + ', ' + esc(x.state) + '</span><span class="pl">';
-    if (x.phone) h += '<a href="tel:' + tel(x.phone) + '">' + esc(x.phone) + '</a>';
-    if (x.email) h += '<a href="mailto:' + esc(x.email) + '">' + esc(x.email) + '</a>';
-    if (x.web) h += '<a href="' + esc(x.web) + '" target="_blank" rel="noopener noreferrer">Website</a>';
-    return h + '</span></div>';
+    return '<article class="ccard"><span class="cav ico">' + BLD + '</span><div class="cbody"><span class="ctag">' + esc(tag) + '</span><b class="cname">' + esc(x.company) + '</b>' +
+      (x.person ? '<span class="crole">' + esc(x.person) + '</span>' : '') + '<span class="cloc">' + esc(x.city) + ', ' + esc(x.state) + '</span>' + acts(x.phone, x.email, x.web, '') + '</div></article>';
   }
   function reps(id) {
     var by = {};
@@ -30,19 +33,20 @@
   }
   function render() {
     if (!prod) return;
-    if (!state) { res.innerHTML = '<div class="cwait"><p>Now click your state or province on the map, or choose it from the list.</p></div>'; return; }
-    var P = C.products[prod], R = C.regions[state], h = '<p class="rfor">Your contact for <b>' + esc(P.name) + '</b> in <b>' + esc(R.name) + '</b></p>';
+    var P = C.products[prod];
+    if (!state) { res.innerHTML = '<div class="cwait"><p class="wt">' + esc(P.name) + ' selected.</p><p>Now click your state or province on the map, or choose it from the list.</p></div>'; return; }
+    var R = C.regions[state], h = '<div class="rhead"><p class="rfor"><b>' + esc(P.name) + '</b> in <b>' + esc(R.name) + '</b></p><button type="button" class="rchg">Change</button></div>' + quote(P, R);
     if (P.bu === 'dhs') {
-      h += '<p class="rnote">' + esc(P.name) + ' is sold directly by BRUGG Pipes. Our national sales managers handle your project from sizing to delivery.</p>';
-      h += C.team.dhs.map(function (x) { return person(x, true); }).join('');
+      h += '<p class="rnote">BRUGG Pipes sells ' + esc(P.name) + ' directly. Our sales managers support you from sizing to delivery.</p>';
+      h += C.team.dhs.map(person).join('');
     } else {
       var ds = C.distributors.filter(function (d) { return d.state === state; }), rs = reps(state);
-      if (ds.length) h += '<p class="rsub">Local distributor' + (ds.length > 1 ? 's (' + ds.length + ')' : '') + '</p>' + ds.map(function (d) { return company(d, 'Distributor'); }).join('');
-      else h += '<p class="rnote">No local distributor in ' + esc(R.name) + ' yet. ' + (rs.length ? 'Your representative' : 'BRUGG Pipes') + ' connects you with the nearest one.</p>';
-      if (rs.length) h += '<p class="rsub">Manufacturer\'s representative</p>' + rs.map(function (r) { return company(r, 'Representative'); }).join('');
-      h += '<p class="rsub">BRUGG Pipes</p>' + C.team.ins.map(function (x) { return person(x, false); }).join('');
+      h += '<p class="rnote">' + (ds.length ? 'Buy ' + esc(P.name) + ' from a local distributor. Your representative and BRUGG Pipes help with sizing and approvals.' : 'There is no local distributor in ' + esc(R.name) + ' yet. ' + (rs.length ? 'Your representative' : 'BRUGG Pipes') + ' connects you with the nearest one.') + '</p>';
+      h += ds.map(function (d) { return company(d, 'Local distributor'); }).join('');
+      h += rs.map(function (r) { return company(r, 'Manufacturer\'s representative'); }).join('');
+      h += C.team.ins.map(person).join('');
     }
-    res.innerHTML = h + quote(P, R); res.scrollTop = 0;
+    res.innerHTML = h; res.scrollTop = 0;
   }
   function pickProduct(p) {
     prod = p; var bu = C.products[p].bu;
@@ -66,6 +70,7 @@
     n.addEventListener('click', function () { pickState(n.getAttribute('data-id'), true); });
     n.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickState(n.getAttribute('data-id'), true); } });
   });
+  res.addEventListener('click', function (ev) { if (ev.target.classList.contains('rchg')) document.getElementById('s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   sel.addEventListener('change', function () { if (sel.value) pickState(sel.value, true); });
   function fromHash() {
     var m = /^#([a-z-]+)-([a-z]{2})$/.exec(location.hash || '');
