@@ -61,8 +61,8 @@ def build(page):
 <section id="finder" class="cfind"><div class="wrap">
 <div class="cstep" id="s1"><p class="snum"><span>1</span>Which product are you interested in?</p>
 <div class="ptiles"><p class="pglab g1">District heating and cooling</p><p class="pglab g2">Industry, fuel and biogas</p>{tiles}</div></div>
-<div class="cstep off" id="s2"><p class="snum"><span>2</span>Where is your project?</p>
-<div class="cgrid"><div class="cmapbox"><label class="sr" for="csel">State or province</label><select id="csel" disabled><option value="">Select your state or province</option>{opts}</select>{svg}
+<div class="cstep" id="s2"><p class="snum"><span>2</span>Where is your project?</p>
+<div class="cgrid"><div class="cmapbox"><label class="sr" for="csel">State or province</label><select id="csel"><option value="">Select your state or province</option>{opts}</select><p class="chint">Choose your state or province from the list, or tap the map.</p>{svg}
 <ul class="clegend" id="clegend" hidden><li><i class="d"></i>Local distributor</li><li><i class="r"></i>Manufacturer's representative</li><li><i class="n"></i>BRUGG Pipes directly</li></ul></div>
 <aside class="cres" id="cres" aria-live="polite"><div class="cwait"><p class="wt">Your contact appears here.</p><p>Pick your product above, then your state on the map or in the list.</p></div></aside></div></div>
 </div></section>

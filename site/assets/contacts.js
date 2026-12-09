@@ -54,16 +54,16 @@
   function pickProduct(p) {
     prod = p; var bu = C.products[p].bu;
     [].forEach.call(document.querySelectorAll('.pt'), function (b) { var on = b.getAttribute('data-p') === p; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    s2.classList.remove('off'); sel.disabled = false; map.setAttribute('data-bu', bu === 'bio' ? 'dhs' : bu); leg.hidden = bu !== 'ins';
+    map.setAttribute('data-bu', bu === 'bio' ? 'dhs' : bu); leg.hidden = bu !== 'ins';
     render();
-    if (!state) s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!state) s2.scrollIntoView({ behavior: 'smooth', block: 'start' }); else if (window.matchMedia('(max-width:1000px)').matches) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   function pickState(id, scroll) {
     if (!C.regions[id]) return;
-    if (!prod) { res.innerHTML = '<div class="cwait warn"><p>Please pick your product first (step 1).</p></div>'; document.getElementById('s1').scrollIntoView({ behavior: 'smooth' }); return; }
     state = id; sel.value = id;
     [].forEach.call(document.querySelectorAll('.namap .on'), function (n) { n.classList.remove('on'); });
     [].forEach.call(document.querySelectorAll('.namap [data-id="' + id + '"]'), function (n) { n.classList.add('on'); });
+    if (!prod) { res.innerHTML = '<div class="cwait"><p class="wt">' + esc(C.regions[id].name) + ' selected.</p><p>Now pick your product in step 1. Your contact appears here.</p></div>'; if (scroll) document.getElementById('s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     render();
     if (scroll && window.matchMedia('(max-width:1000px)').matches) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     try { history.replaceState(null, '', '#' + prod + '-' + id.toLowerCase()); } catch (e) {}
