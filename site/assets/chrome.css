@@ -9,7 +9,8 @@
 .subnav .wrap{display:flex;gap:28px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.subnav .wrap::-webkit-scrollbar{display:none}
 .subnav a{padding:14px 0 11px;font:600 14.5px Inter,Arial,sans-serif;color:#16181D;text-decoration:none;border-bottom:3px solid transparent}.subnav a:hover{color:#293D91;border-bottom-color:#293D91}
 .subnav span{padding:14px 0 11px;font:700 12.5px Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#4A5160}
-section[id]{scroll-margin-top:56px}
+/* jump targets clear the compact header and the "On this page" bar, also when the jump starts at the top of the page before the header is compact */
+[id]{scroll-margin-top:120px}
 .site-footer{font:400 14.5px/1.55 Inter,Arial,sans-serif;color:#4A5160;border-top:3px solid #293D91;background:#fff}
 .site-footer .fwrap{max-width:1400px;margin:0 auto;padding:0 32px}
 .site-footer .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:48px;padding:56px 0 48px}
