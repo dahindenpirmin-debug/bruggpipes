@@ -200,5 +200,96 @@
     "16 to 40 bar",
     "DN 20 to DN 1000"
   ],
-  "card_leak": "Monitoring wires"
+  "card_leak": "Monitoring wires",
+  "certificates": {
+    "intro": "European certificates for PREMANT pipe, fittings, valves and joint casings. The files open on bruggpipes.com in a new tab.",
+    "source": "https://www.bruggpipes.com/en/long-distance-pipeline-premant/uno/",
+    "checked": "2026-12-09",
+    "items": [
+      {
+        "title": "EN 253 certificate",
+        "description": "Pre-insulated pipe",
+        "note": "PDF · 435 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/_EN_253_Rohr_2024-05eng.PDF"
+      },
+      {
+        "title": "EN 448 certificate",
+        "description": "Fittings",
+        "note": "PDF · 406 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/_EN_448_Formteil_2024-05_engl.PDF"
+      },
+      {
+        "title": "EN 488 certificate",
+        "description": "Ball valves",
+        "note": "PDF · 386 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/_EN_488_Kugelhahn_2024-05_engl.PDF"
+      },
+      {
+        "title": "System test certificate EN 489, LINCON",
+        "description": "Joint casing LINCON",
+        "note": "PDF · 346 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EN489_179A_Orig.LINCON-EN.PDF"
+      },
+      {
+        "title": "System test certificate EN 489, UNLINCON",
+        "description": "Joint casing UNLINCON",
+        "note": "PDF · 365 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EN489_180A_Orig.UNLINCON-EN.PDF"
+      },
+      {
+        "title": "Type test certificate EN 489, UNLINCON",
+        "description": "Joint casing UNLINCON",
+        "note": "PDF · 430 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EN489_200_Orig.PDF"
+      },
+      {
+        "title": "System test certificate EN 489, INDUCON",
+        "description": "Joint casing INDUCON",
+        "note": "PDF · 350 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EN489_181A_Orig.INDUCON-EN.PDF"
+      },
+      {
+        "title": "System test certificate EN 489, RANGECON",
+        "description": "Joint casing RANGECON",
+        "note": "PDF · 359 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EN489_182A_Orig.RANGECON-EN.PDF"
+      },
+      {
+        "title": "EHP001 certificate",
+        "description": "Euroheat & Power",
+        "note": "PDF · 226 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/bilder/produkte/01-nah-und-fernwaerme/05-premant/Zert_EHP001_Premant_German-Pipe_04-02_20240912.pdf"
+      },
+      {
+        "title": "EN ISO 3834-2 certificate",
+        "description": "Quality requirements for fusion welding",
+        "note": "PDF · 761 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/iso-zertifikate/Zert_ENISO3834-2_BRUGG-EN.pdf"
+      },
+      {
+        "title": "AD 2000-Merkblatt HP 0 certificate",
+        "description": "Manufacture of pressure equipment",
+        "note": "PDF · 611 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/iso-zertifikate/AD2000-EN.pdf"
+      },
+      {
+        "title": "CSTB Certificat QB",
+        "description": "France, with Avis Technique",
+        "note": "PDF · 647 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/CSTB-Certificat_QB_n_99-010-1826-V3_Avis_Techniqe.pdf"
+      },
+      {
+        "title": "EPD certificate",
+        "description": "Environmental Product Declaration",
+        "note": "PDF · 783 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/EPD_document_EPD-IES-0016964_001_en.pdf"
+      },
+      {
+        "title": "Approval of FIPE press connection system",
+        "description": "Press connection system FIPE",
+        "note": "PDF · 192 KB",
+        "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/20250613_BRUGG-Pipes_Freigabe_Pressverbindungssystem_FIPE.pdf"
+      }
+    ]
+  }
 }

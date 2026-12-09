@@ -24,6 +24,14 @@ def doc_lists(D,h3style=' style="margin-top:30px"'):
             out+=f'<li><div><b>{e(x.get("title") or n)}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["file"])}" target="_blank" rel="noopener" download="{n}" data-file="{e(x["file"])}" data-name="{n}" aria-label="{_label(x["file"])}{_size(x["file"])}: {e(x.get("title") or n)}">{_label(x["file"])}{_size(x["file"])}</a></li>'
         out+='</ul>'
     return out
+def cert_list(G):
+    """links to certificates published on bruggpipes.com (group key "certificates": intro, items with title, description, note, url)"""
+    C=G.get('certificates') or {}; xs=[x for x in (C.get('items') or []) if str(x.get('url') or '').startswith('https://www.bruggpipes.com/')]
+    if not xs: return ''
+    out='<h3 class="sub" id="certificates" style="margin-top:56px">Certificates and test reports</h3>'+(f'<p class="fine" style="margin:8px 0 0">{e(C.get("intro"))}</p>' if C.get('intro') else '')+'<ul class="docs" style="margin-top:18px">'
+    for x in xs:
+        out+=f'<li><div><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF on bruggpipes.com: {e(x.get("title"))}">Open PDF</a></li>'
+    return out+'</ul>'
 def apply_group(h,G,p):
     V=items(G,'videos'); D=items(G,'documents'); inst=[x for x in V if x['id']!='product']
     have={x['id'] for x in D}
@@ -34,7 +42,7 @@ def apply_group(h,G,p):
     if not inst:
         h=re.sub(r'<div class="inst"><div class="videobox">.*?</div>\s*<div><div class="tabs"[^>]*>.*?</div>(?=<div class="mlinks">)','<div><div>',h,count=1,flags=re.S)
         h=re.sub(r'(<section id="installation".*?<p class="lead">)(.*?)(</p>)',lambda m:m.group(1)+' '.join(x for x in re.split(r'(?<=[.!?])\s+',m.group(2)) if 'video' not in x.lower() and x.strip()!='Pick yours.')+m.group(3),h,count=1,flags=re.S)
-    if D: h=re.sub(r'(<h2>Everything you need, one file each\.</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+doc_lists(D)+m.group(2),h,count=1,flags=re.S)
+    if D: h=re.sub(r'(<h2>Everything you need, one file each\.</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+doc_lists(D)+cert_list(G)+m.group(2),h,count=1,flags=re.S)
     if inst:
         tabs=''.join(f'<button type="button" class="tab{" on" if i==0 else ""}" id="tab-{e(x["id"])}" data-v="{e(x["id"])}" data-src="{e(x["file"])}" data-poster="{e(x.get("poster"))}" aria-pressed="{"true" if i==0 else "false"}"><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span><em>{e(x.get("duration"))}</em></button>' for i,x in enumerate(inst))
         h=re.sub(r'(<div class="tabs" role="group" aria-label="[^"]*">).*?(</div>\s*<div class="mlinks">)',lambda m:m.group(1)+tabs+m.group(2),h,count=1,flags=re.S)
