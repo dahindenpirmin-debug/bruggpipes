@@ -19,7 +19,7 @@
 .site-footer .group{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;color:#293D91;margin:12px 0 16px}
 .site-footer a{color:#16181D;text-decoration:none}.site-footer a:hover{color:#293D91;text-decoration:underline}
 .site-footer .fcontact{display:flex;flex-direction:column;gap:4px;margin-top:18px;font-weight:600}
-.site-footer h4{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#293D91;margin:6px 0 16px;padding-bottom:10px;border-bottom:1px solid #C9CED8}
+.site-footer h4,.site-footer .fh{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#293D91;margin:6px 0 16px;padding-bottom:10px;border-bottom:1px solid #C9CED8}
 .site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{padding:5px 0}
 .site-footer .fbar{background:#EEF1F8}.site-footer .fbar .fwrap{display:flex;gap:16px 40px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
 .site-footer .fnote{font-size:12.5px;margin:0;max-width:90ch;flex:1 1 420px}
@@ -162,3 +162,11 @@ input[type=text],input[type=number],input[type=email],select{min-height:44px}
 .qline{display:block;margin-top:8px;font:500 14px/1.5 Inter,Arial,sans-serif;color:#4A5160}.qline a{color:#293D91;font-weight:600;white-space:nowrap}
 .hero .qline,.hero .qline a{color:#fff}
 @media (pointer:coarse),(max-width:900px){.qline a,.cta2 a{display:inline-block;padding:12px 0}.qline{margin-top:0}}
+
+/* heading levels in document order: same look as before */
+h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
+
+/* installation: long manual lists fold after the first four; on phones and tablets the three steps come before the videos */
+.mmore{flex:1 0 100%}.mmore summary{cursor:pointer;display:inline-block;font:700 14px Inter,Arial,sans-serif;color:#293D91;text-decoration:underline;padding:12px 0;list-style:none}.mmore summary::-webkit-details-marker{display:none}.mmore[open] summary{display:none}.mmore .mlinks{margin-top:0}
+.tab em{white-space:nowrap}
+@media (max-width:900px){#installation>.wrap{display:flex;flex-direction:column}#installation .steps{order:1;margin-top:26px}#installation .inst{order:2;margin-top:34px}#installation .train{order:3}}

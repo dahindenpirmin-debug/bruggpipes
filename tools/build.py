@@ -86,9 +86,9 @@ def footer(root,note):
     return f'''<footer class="site-footer"><div class="fwrap"><div class="fgrid">
 <div class="fbrand"><a href="{root}"><img src="/media/logo.png" alt="BRUGG Pipes" width="150"></a><p class="group">A BRUGG GROUP COMPANY</p><p>Flexible and pre-insulated pipe systems for North America.</p>
 <p class="fcontact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/"{x}>bruggpipes.com</a></p></div>
-<nav aria-label="Products"><h4>Products</h4><ul>{prods}</ul></nav>
-<nav aria-label="Tools and training"><h4>Tools and training</h4><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173"{x}>CAD / BIM library</a></li></ul></nav>
-<nav aria-label="Company"><h4>Company</h4><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
+<nav aria-label="Products"><h2 class="fh">Products</h2><ul>{prods}</ul></nav>
+<nav aria-label="Tools and training"><h2 class="fh">Tools and training</h2><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173"{x}>CAD / BIM library</a></li></ul></nav>
+<nav aria-label="Company"><h2 class="fh">Company</h2><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
 </div></div><div class="fbar"><div class="fwrap"><p class="fnote">{note}</p>{SOCIAL}</div></div></footer>'''
 def headtags(title,desc):
     return f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="BRUGG Pipes North America"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://bruggpipes-us.netlify.app/media/og.jpg"><link rel="stylesheet" href="/assets/chrome.css">'
@@ -217,7 +217,7 @@ def explorer(h,slug):
         lis+=f'<li data-i="{n}"><button type="button"><span class="n">{n}</span><span><b>{e(t)}</b><span class="short">{e(line)}</span>'+(f'<span class="more"><span><dl>{dl}</dl></span></span>' if dl else '')+'</span></button></li>'
     rest=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in rows if html.unescape(re.sub(r'<[^>]+>','',a)).strip() not in used)
     out=sec.replace(im.group(0),'<div class="xp-stage">'+re.search(r'<img [^>]*>',im.group(0)).group(0)+spots+'</div>',1)
-    out=out.replace(tb.group(0),f'<ul class="xp-parts">{lis}</ul>'+(f'<h3 class="xp-h">Operating data</h3><table class="kv">{rest}</table>' if rest else ''),1)
+    out=out.replace(tb.group(0),f'<ul class="xp-parts">{lis}</ul>'+(f'<h2 class="xp-h">Operating data</h2><table class="kv">{rest}</table>' if rest else ''),1)
     out=re.sub(r'\s*<ol class="legend">.*?</ol>','',out,count=1,flags=re.S)
     wide=' wide' if slug in XP_WIDE else ''   # landscape pictures get a wider picture column
     out=out.replace('<div class="two">','<p class="xp-hint">Move the pointer over a number or a line, or tap it, to see what each part is.</p><div class="two xp'+wide+'">',1)
@@ -334,29 +334,41 @@ PT={
 def pt_section(h,slug):
     P=PT.get(slug)
     if not P or '<section id="range"' not in h: return h
-    W,H,L,R,T,B=760,390,56,20,30,60; (x0,x1),(y0,y1)=P['x'],P['y']
-    X=lambda v:L+(v-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(v-y0)/(y1-y0)*(H-T-B)
-    g=''
-    ystep=50 if y1<=200 else 100
-    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v):.1f}" text-anchor="end" dominant-baseline="central">{v}</text>'
-    xstep=20 if x1-x0<=180 else 40
-    v=(x0//xstep+1)*xstep
-    while v<=x1:
-        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+8}" text-anchor="middle" dominant-baseline="hanging">{v}</text>'; v+=xstep
-    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T-9}" font-weight="700">psi</text>'
-    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+6:.1f}" dominant-baseline="hanging" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+    W,H,L,R,T,B=760,390,56,20,30,60
+    c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
+    def chart(metric):
+        fx=(lambda v:(v-32)/1.8) if metric else (lambda v:v); fy=(lambda v:v/14.5038) if metric else (lambda v:v)
+        x0,x1=fx(P['x'][0]),fx(P['x'][1]); y0,y1=fy(P['y'][0]),fy(P['y'][1])
+        X=lambda v:L+(fx(v)-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(fy(v)-y0)/(y1-y0)*(H-T-B)
+        XX=lambda t:L+(t-x0)/(x1-x0)*(W-L-R); YY=lambda t:H-B-(t-y0)/(y1-y0)*(H-T-B)
+        g=''
+        if metric: ystep=2 if y1<=13 else 5; xstep=10 if x1-x0<=100 else 20
+        else: ystep=50 if y1<=200 else 100; xstep=20 if x1-x0<=180 else 40
+        v=0
+        while v<=y1+1e-9:
+            g+=f'<line x1="{L}" x2="{W-R}" y1="{YY(v):.1f}" y2="{YY(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{YY(v):.1f}" text-anchor="end" dominant-baseline="central">{v}</text>'; v+=ystep
+        v=(int(x0)//xstep+1)*xstep
+        while v<=x1+1e-9:
+            g+=f'<line x1="{XX(v):.1f}" x2="{XX(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{XX(v):.1f}" y="{H-B+8}" text-anchor="middle" dominant-baseline="hanging">{v}</text>'; v+=xstep
+        ux,uy=('°C','bar') if metric else ('°F','psi')
+        val=(lambda a,b:f'{b/14.5038:.1f} bar at {(a-32)/1.8:.0f} °C') if metric else (lambda a,b:f'{b} psi at {a:g} °F')
+        g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, {ux}</text><text x="{L-44}" y="{T-9}" font-weight="700">{uy}</text>'
+        if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+6:.1f}" dominant-baseline="hanging" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+        for name,col,pts,short in P['series']:
+            g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
+            for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {val(a,b)}</title></circle>'
+            for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {val(a,b)}, {e(t)}</title></circle>'
+        lbl='bar over temperature in degrees Celsius' if metric else 'psi over temperature in degrees Fahrenheit'
+        return f'<svg class="ptsvg" data-u="{"m" if metric else "i"}"{" hidden" if metric else ""} viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in {lbl}. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg>'
     leg='';rows=''
     for name,col,pts,short in P['series']:
-        g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
-        for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {b} psi at {a:g} °F</title></circle>'
-        for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {b} psi at {a:g} °F, {e(t)}</title></circle>'
         leg+=f'<span><i style="background:{col}"></i>{e(name)}</span>'
-        c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
         rows+=''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>{"Continuous" if not (slug=="armopex" and a>185) else "Peak conditions"}</td></tr>' for a,b in pts)+''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>Short term, {e(t)}</td></tr>' for a,b,t in short)
+    sw='<div class="ptsw" role="group" aria-label="Chart units" hidden><button type="button" class="tm on" data-u="i" aria-pressed="true">°F · psi</button><button type="button" class="tm" data-u="m" aria-pressed="false">°C · bar</button></div>'
     sec=(f'<section id="limits" class="tinted"><div class="wrap"><p class="eyebrow">Pressure and temperature</p><h2>{e(P["h"])}</h2><p class="lead">{e(P["lead"])}</p>'
-         f'<div class="ptc"><div class="ptleg">{leg}</div><svg viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in psi over temperature in degrees Fahrenheit. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg></div>'
-         f'<details class="ptd"><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
-         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}</style></section>\n')
+         f'<div class="ptc"><div class="pthead"><div class="ptleg">{leg}</div>{sw}</div>{chart(False)}{chart(True)}</div>'
+         f'<details class="ptd" open><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
+         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}.pthead{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:8px}.ptsw{display:inline-flex}.ptsw[hidden],.ptsvg[hidden]{display:none}.ptsw .tm{font:700 13.5px Inter,Arial,sans-serif;padding:8px 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;cursor:pointer}.ptsw .tm+.tm{border-left:0}.ptsw .tm.on{background:#293D91;color:#fff}.ptsw .tm:focus-visible{outline:3px solid #293D91;outline-offset:2px}</style><script src="/assets/chart.js" defer></script></section>\n')
     return h.replace('<section id="range"',sec+'<section id="range"',1)
 
 # ---------- hero actions, delivery / service life / support block (values from BRUGG documents and bruggpipes.com) ----------
@@ -373,6 +385,19 @@ SUPPORT={
  'secon-x':{'ship':['1,000 ft (305 m) and more in one piece, no joints in the ground','Lengths and transport are planned with your order'],'life':[]},
  'flexwell-hl':{'ship':['Factory lengths up to 3,000 ft (914 m) in one piece','Lengths and transport are planned with your order'],'life':[]},
  'bioflex':{'ship':['Delivered in coils, one continuous pipe per heating circuit','Brackets and connection parts as a package from the sizing tool'],'life':['Carrier pipe in AISI 316L stainless steel (1.4404), no welds inside the digester']}}
+def install_tweaks(h,slug):
+    """installation section: file size beside the video length, long manual lists fold after four, cost chart titles one heading level up"""
+    def size(m):
+        f=SITE+m.group(1)
+        return m.group(0) if not os.path.isfile(f) else m.group(0)[:-5]+f' · {os.path.getsize(f)/1048576:.1f} MB</em>'
+    h=re.sub(r'data-src="([^"]+\.mp4)"[^>]*>(?:(?!</button>).)*?<em>[^<]*</em>',size,h,flags=re.S)
+    def fold(m):
+        a=re.findall(r'<a .*?</a>',m.group(2),re.S)
+        if len(a)<=4: return m.group(0)
+        return m.group(1)+''.join(a[:4])+f'<details class="mmore"><summary>Show all {len(a)} manuals</summary><div class="mlinks">'+''.join(a[4:])+'</div></details></div>'
+    h=re.sub(r'(<div class="mlinks">)((?:\s*<a .*?</a>)+)\s*</div>',fold,h,flags=re.S)
+    h=re.sub(r'(<div class="pair[^"]*">\s*)<h4>(.*?)</h4>',r'\1<h3>\2</h3>',h,flags=re.S)
+    return h
 def quote_href(name):
     from urllib.parse import quote
     body=f"Project name:\nLocation (city, state or province):\nSystem: {name}\nService or medium:\nSupply / return temperature:\nOperating pressure:\nPipe sizes and lengths:\nRequired on site by:\n\nCompany:\nName:\nPhone:\n"
@@ -636,6 +661,7 @@ for p,t in TITLE.items():
     h=pt_section(h,p)
     h=support(h,p)
     h=slim_hero(h,p)
+    h=install_tweaks(h,p)
     if p=='inducon': h=h.replace('<div class="cta"><a class="btn solid" href="#video">Watch the video</a>','<div class="cta"><a class="btn solid" href="'+quote_href('INDUCON')+'">Request a quote</a><a class="btn" href="#video">Watch the video</a>',1).replace('Training and certification</a></div>','Training and certification</a>'+QLINE+'</div>',1)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
