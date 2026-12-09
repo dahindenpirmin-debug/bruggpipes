@@ -170,3 +170,17 @@ h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
 .mmore{flex:1 0 100%}.mmore summary{cursor:pointer;display:inline-block;font:700 14px Inter,Arial,sans-serif;color:#293D91;text-decoration:underline;padding:12px 0;list-style:none}.mmore summary::-webkit-details-marker{display:none}.mmore[open] summary{display:none}.mmore .mlinks{margin-top:0}
 .tab em{white-space:nowrap}
 @media (max-width:900px){#installation>.wrap{display:flex;flex-direction:column}#installation .steps{order:1;margin-top:26px}#installation .inst{order:2;margin-top:34px}#installation .train{order:3}}
+
+/* phones: Menu button in the full header; the tabs open below it as a list that also holds the CAD / BIM library link */
+.mbtn{display:none}
+@media (max-width:700px){
+.hd.hasmenu .hrow{position:relative}
+.hd.hasmenu .mbtn{display:inline-flex;align-items:center;gap:10px;position:absolute;top:16px;right:24px;min-height:44px;padding:0 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;font:700 14.5px "Roboto Condensed",Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hd.hasmenu.open .mbtn{background:#293D91;color:#fff}.mbtn:focus-visible{outline:3px solid #293D91;outline-offset:2px}
+.mbars{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.hd.hasmenu:not(.open):not(.stuck) .tabs3{display:none}
+.hd.hasmenu:not(.stuck) .hnav{gap:0}.hd.hasmenu:not(.stuck) .util{padding-bottom:4px}
+.hd.hasmenu.open:not(.stuck) .tabs3{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:4px 0 14px}
+.hd.hasmenu.open:not(.stuck) .tabs3 a{flex:none;text-align:left;padding:15px 16px;font-size:15px}
+.hd.stuck .mbtn{display:none}
+}
