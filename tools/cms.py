@@ -1,3 +1,4 @@
+import re
 # executed by build.py: everything that comes from data/groups and data/academy (edited in the admin area)
 JS_OLD="v.poster='media/poster-'+t.dataset.v+'.jpg';v.src='media/'+t.dataset.v+'.mp4';"
 JS_NEW="v.poster=t.dataset.poster;v.src=t.dataset.src;"
@@ -9,6 +10,35 @@ def _size(f):
     try: b=os.path.getsize(SITE+str(f))
     except OSError: return ''
     return f' · {b/1048576:.1f} MB' if b>=972800 else f' · {max(1,round(b/1024))} KB'
+DGRP_CSS='<style>.dgrp{border-top:2px solid var(--ink)}.dgrp:last-of-type{border-bottom:2px solid var(--ink)}.dgrps{margin-top:40px}.dgrp>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 24px;gap:16px;align-items:center;min-height:64px;padding:6px 0}.dgrp>summary::-webkit-details-marker{display:none}.dgrp>summary b{font:700 20px var(--display)}.dgrp>summary span{font-size:14px;color:var(--grey);white-space:nowrap}.dgrp>summary i{width:12px;height:12px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);justify-self:center;margin-top:-6px;transition:transform .15s}.dgrp[open]>summary i{transform:rotate(-135deg);margin-top:6px}.dgrp>summary:hover b{color:var(--blue)}.dgrp>summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.dgrp .docs{margin:0;border-top:1px solid var(--line)}.dgrp .docs li:last-child{border-bottom:0}.dgrp .dnote{margin:0;padding:12px 0 0;font-size:14.5px;color:var(--grey)}@media print{.dgrp>summary i{display:none}}</style>'
+DGROUPS=[('Overview','ov'),('Technical data','td'),('Specification and submittal','sp'),('Installation','in'),('Installation: accessories and tools','ia'),('Certificates','ce')]
+def _dgroup(x):
+    n=str(x.get('download_name') or ''); m=re.match(r'(\d+)',n)
+    if not m: return 'ce' if re.search(r'certif|EPD',n+' '+str(x.get('title') or ''),re.I) else 'td'
+    k=int(m.group(1))
+    if k<=2: return 'ov'
+    if k==3: return 'td'
+    if k<=6: return 'sp'
+    return 'ia' if 'ccessor' in str(x.get('section') or '') else 'in'
+def _doc_li(x):
+    n=e(x.get('download_name') or os.path.basename(x['file']))
+    return f'<li><div><b>{e(x.get("title") or n)}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["file"])}" target="_blank" rel="noopener" download="{n}" data-file="{e(x["file"])}" data-name="{n}" aria-label="{_label(x["file"])}{_size(x["file"])}: {e(x.get("title") or n)}">{_label(x["file"])}{_size(x["file"])}</a></li>'
+def _dgrp(title,count,inner,opened=False,gid=''):
+    return f'<details class="dgrp"{" open" if opened else ""}{(" id="+chr(34)+gid+chr(34)) if gid else ""}><summary><b>{e(title)}</b><span>{count} {"document" if count==1 else "documents"}</span><i aria-hidden="true"></i></summary>{inner}</details>'
+def doc_groups(D,G):
+    """product pages: documents sorted by sales step into collapsible groups; the first group is open"""
+    out=''; first=True
+    for title,key in DGROUPS:
+        xs=[x for x in D if _dgroup(x)==key]
+        if key=='ce':
+            C=G.get('certificates') or {}; cs=[x for x in (C.get('items') or []) if str(x.get('url') or '').startswith('https://www.bruggpipes.com/')]
+            inner=''.join(_doc_li(x) for x in xs)+''.join(f'<li><div><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF on bruggpipes.com: {e(x.get("title"))}">Open PDF</a></li>' for x in cs)
+            if not inner: continue
+            note=f'<p class="dnote">{e(C.get("intro"))}</p>' if cs and C.get('intro') else ''
+            out+=_dgrp('Certificates and test reports' if cs else 'Certificates',len(xs)+len(cs),note+f'<ul class="docs"{" style=margin-top:12px" if note else ""}>{inner}</ul>',first,'certificates'); first=False; continue
+        if not xs: continue
+        out+=_dgrp(title,len(xs),'<ul class="docs">'+''.join(_doc_li(x) for x in xs)+'</ul>',first); first=False
+    return DGRP_CSS+'<div class="dgrps">'+out+'</div>'
 def doc_lists(D,h3style=' style="margin-top:30px"'):
     secs=[]
     for x in D:
@@ -18,11 +48,7 @@ def doc_lists(D,h3style=' style="margin-top:30px"'):
     out=''
     for s,xs in secs:
         if s: out+=f'<h3 class="sub"{h3style}>{e(s)}</h3>'
-        out+='<ul class="docs"'+(' style="margin-top:14px"' if s else '')+'>'
-        for x in xs:
-            n=e(x.get('download_name') or os.path.basename(x['file']))
-            out+=f'<li><div><b>{e(x.get("title") or n)}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["file"])}" target="_blank" rel="noopener" download="{n}" data-file="{e(x["file"])}" data-name="{n}" aria-label="{_label(x["file"])}{_size(x["file"])}: {e(x.get("title") or n)}">{_label(x["file"])}{_size(x["file"])}</a></li>'
-        out+='</ul>'
+        out+='<ul class="docs"'+(' style="margin-top:14px"' if s else '')+'>'+''.join(_doc_li(x) for x in xs)+'</ul>'
     return out
 def cert_list(G):
     """links to certificates published on bruggpipes.com (group key "certificates": intro, items with title, description, note, url)"""
@@ -42,7 +68,7 @@ def apply_group(h,G,p):
     if not inst:
         h=re.sub(r'<div class="inst"><div class="videobox">.*?</div>\s*<div><div class="tabs"[^>]*>.*?</div>(?=<div class="mlinks">)','<div><div>',h,count=1,flags=re.S)
         h=re.sub(r'(<section id="installation".*?<p class="lead">)(.*?)(</p>)',lambda m:m.group(1)+' '.join(x for x in re.split(r'(?<=[.!?])\s+',m.group(2)) if 'video' not in x.lower() and x.strip()!='Pick yours.')+m.group(3),h,count=1,flags=re.S)
-    if D: h=re.sub(r'(<h2>Everything you need, one file each\.</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+doc_lists(D)+cert_list(G)+m.group(2),h,count=1,flags=re.S)
+    if D: h=re.sub(r'(<h2>Everything you need, one file each\.</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+doc_groups(D,G)+m.group(2),h,count=1,flags=re.S)
     if inst:
         tabs=''.join(f'<button type="button" class="tab{" on" if i==0 else ""}" id="tab-{e(x["id"])}" data-v="{e(x["id"])}" data-src="{e(x["file"])}" data-poster="{e(x.get("poster"))}" aria-pressed="{"true" if i==0 else "false"}"><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span><em>{e(x.get("duration"))}</em></button>' for i,x in enumerate(inst))
         h=re.sub(r'(<div class="tabs" role="group" aria-label="[^"]*">).*?(</div>\s*<div class="mlinks">)',lambda m:m.group(1)+tabs+m.group(2),h,count=1,flags=re.S)
@@ -76,7 +102,7 @@ def build_extra():
         body=_hero(f'<a href="../">Products</a> / <b>{e(G["name"])}</b>','Cooling and cold water' if G.get('category')=='cooling' else 'Local and district heating',G.get('tagline') or G['name'],G.get('description'),G.get('hero_image'),G['name'],
             ('<a class="btn solid" href="#videos">Videos</a>' if V else '')+('<a class="btn" href="#documents">Downloads</a>' if D else ''))+_band(G)+'</header>\n<main>'
         if V: body+=f'<section id="videos"><div class="wrap"><p class="eyebrow">Videos</p><h2>Product and installation videos.</h2>{_figs(V)}</div></section>'
-        if D: body+=f'<section id="documents"><div class="wrap"><p class="eyebrow">Documents</p><h2>Everything you need, one file each.</h2>{doc_lists(D)}</div></section>'
+        if D: body+=f'<section id="documents"><div class="wrap"><p class="eyebrow">Documents</p><h2>Everything you need, one file each.</h2>{doc_groups(D,G)}</div></section>'
         os.makedirs(f'{SITE}/{slug}',exist_ok=True)
         open(f'{SITE}/{slug}/index.html','w',encoding='utf-8').write(page(f'{G["name"]} by BRUGG Pipes','../',[('All products','../'),('Videos','#videos'),('Downloads','#documents'),('Configurator','../configurator/'),('Academy','../academy/'),('Contact','https://www.bruggpipes.com/us/contact/')],body,STD_FOOT,f'{G["name"]} by BRUGG Pipes: videos and documents.'))
     # academy overview

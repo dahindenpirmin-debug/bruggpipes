@@ -123,6 +123,8 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     """give a hand-built page the common header, section navigation and footer"""
     old=re.search(r'<nav class="tabs3".*?</nav>',h,re.S).group(0)
     tabs=[(html.unescape(l),u) for u,l in re.findall(r'<a href="(#[^"]+)">(.*?)</a>',old) if u!='#contact']
+    if 'id="video"' in h and not any(u=='#video' for _,u in tabs):
+        k=next((i for i,t in enumerate(tabs) if t[1]=='#documents'),len(tabs)); tabs.insert(k,('Video','#video'))
     h=re.sub(r'<div class="hnav">.*?</nav></div></div></div>',lambda m:chrome_head(root,active),h,count=1,flags=re.S)
     if '</header>' not in h: h=h.replace('<main>','</header>\n<main>',1)
     h=h.replace('</header>','</header>\n'+subnav(tabs),1)
@@ -437,14 +439,11 @@ def slim_hero(h,slug):
     q=[x for x in btns if 'Request a quote' in x]; rest=[x.replace('btn solid','btn') for x in btns if 'Request a quote' not in x]
     lab=lambda x:re.sub(r'<[^>]+>','',x).strip()
     dlb=[x for x in rest if lab(x)=='Downloads']; spec=[x for x in rest if lab(x)=='Get the spec']; other=[x for x in rest if x not in dlb and x not in spec]
-    if slug in ('secon-x','flexwell-hl'): third=[f'<a class="btn" href="/contact/#{slug}">Find your distributor</a>']; more=other+spec
-    elif spec: third=spec; more=other
-    else: third=other[:1]; more=other[1:]
-    btns=[x.replace('class="btn"','class="btn solid"') for x in q]+third+dlb
-    more=''.join(x.replace('class="btn"','') for x in more)
-    extra=(QLINE if q else '')+(f'<span class="cta2">{more}</span>' if more else '')
+    if slug in ('secon-x','flexwell-hl'): btns=[f'<a class="btn solid" href="/contact/#{slug}">Find your distributor</a>']
+    else: btns=[x.replace('class="btn"','class="btn solid"') for x in q[:1]]
+    extra=QLINE if q else ''
     new=(f'<div class="hero-s"><div>{ey.group(0) if ey else ""}<h1>{e(name)}</h1><p class="sub">{e(html.unescape(desc))}</p></div><div class="cta">{"".join(btns)}{extra}</div></div></div>'
-         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:10px 16px;font-size:14.5px}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}.hero-s .cta .qline,.hero-s .cta .cta2{flex:1 0 100%;text-align:right}.cta2{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;font:600 14px var(--body)}.cta2 a{color:var(--blue)}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}.hero-s .cta .qline,.hero-s .cta .cta2{text-align:left;justify-content:flex-start}}</style>')
+         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:12px 16px;font-size:15px;width:230px;text-align:center;box-sizing:border-box}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}.hero-s .cta .qline,.hero-s .cta .cta2{flex:1 0 100%;text-align:right}.cta2{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;font:600 14px var(--body)}.cta2 a{color:var(--blue)}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}.hero-s .cta .qline,.hero-s .cta .cta2{text-align:left;justify-content:flex-start}}</style>')
     band=h[b:hd] if 0<b<hd else ''
     h=h[:i]+new+h[hd:]
     m=re.search(r'<section id="system".*?</section>',h,re.S)

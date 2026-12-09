@@ -236,7 +236,7 @@ function run(){
   rowsP  .forEach(function(x){var tr=row(pk,x); if(x[0]==='By client') tr.className='bycl'});
   $('pkgt').textContent='BIOFLEX hangers hold two rows each and are counted at one every 3.3 ft (1.0 m) of tank circumference, rounded up to full packs of 10. All fittings have 2 in NPT threads. '+(B?'Wall connection BRUGG complete: the pipe bends through the wall in one piece; bending supports type B are mounted 2.8 in (70 mm) higher, and each pass-through is sealed with one gasket insert set.':'Wall connection by the client: the BIOFLEX pipe ends inside the tank; the elbow, the rigid pipe through the wall and the wall seal are supplied by the client.');
   $('key3').textContent=B?'The pipe bends out through a 5.9 in (150 mm) core hole in one piece. The pipe sleeve is sealed with BRUGG gasket inserts; the end fitting with 2 in NPT thread sits outside, where you can reach it.':'The pipe ends inside the tank with a 2 in NPT end fitting. Your rigid elbow and pipe take the water through the wall; core hole and wall seal are by the client.';
-  Array.prototype.forEach.call(document.querySelectorAll('.wo'),function(c){var on=c.getAttribute('data-v')===p.wall;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false');c.querySelector('.wobtn').textContent=on?'Selected':'Choose this'});
+  Array.prototype.forEach.call(document.querySelectorAll('.wo'),function(c){var on=c.getAttribute('data-v')===p.wall;c.classList.toggle('on',on);if(on&&$('wosum'))$('wosum').textContent=c.querySelector('.wohead b').textContent;c.setAttribute('aria-pressed',on?'true':'false');c.querySelector('.wobtn').textContent=on?'Selected':'Choose this'});
   var cx=$('cpx'),ct=$('cpxt');cx.textContent='';ct.textContent='';
   if(!(p.route>0)){ct.textContent='Enter the route length between heat source and digester to get the pre-insulated pipe for the connection.'}
   else{
@@ -258,7 +258,7 @@ function run(){
 $('proc').addEventListener('change',function(){$('tprocw').hidden=$('proc').value!=='custom'});
 $('form').addEventListener('submit',function(e){e.preventDefault();run();$('out').scrollIntoView({behavior:'smooth',block:'start'})});
 Array.prototype.forEach.call(document.querySelectorAll('#form input,#form select'),function(i){i.addEventListener('change',function(){if(!$('out').hidden) run()})});
-$('print').addEventListener('click',function(){window.print()});
+var accs=[].slice.call(document.querySelectorAll('#out details.acc')),accst=null;function accOpen(){if(accst)return;accst=accs.map(function(d){return d.open});accs.forEach(function(d){d.open=true})}function accBack(){if(!accst)return;accs.forEach(function(d,i){d.open=accst[i]});accst=null}window.addEventListener('beforeprint',accOpen);window.addEventListener('afterprint',accBack);$('print').addEventListener('click',function(){accOpen();window.print()});
 Array.prototype.forEach.call(document.querySelectorAll('.wo'),function(c){function pick(){$('wall').value=c.getAttribute('data-v');run()}c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
 run();
 })();
