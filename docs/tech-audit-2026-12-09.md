@@ -183,9 +183,66 @@ Kontaktseite: keine technischen Abweichungen; Telefonnummern und Zuständigkeite
 - Videos: Beschreibungen und Laufzeiten nur gegen die Seiten abgeglichen, Tonspur nicht geprüft.
 - Projektdokumente «CALPEX corrections December 2026» und «PREMANT corrections December 2026»: in dieser Sitzung nicht lesbar.
 
+## Status nach Umsetzung (9. Dezember 2026, Auftrag «setze alles um»)
+
+Umgesetzt wurde, was ein als Text lesbares Original belegt (Quellen «lokal» oder eigenes TDS / Guide Spec). Was nur auf WebFetch (WF) oder auf zwei widersprüchlichen BRUGG-Quellen beruht, bleibt offen. PDF unter `site/<produkt>/docs` wurden nicht verändert; dafür gibt es keine Quelldateien im Repo.
+
+| Nr. | Status | Was |
+|---|---|---|
+| P1, K1 | umgesetzt (10fb3ba) | Seite, Übersichtskarte, Finder: «232 to 580 psi» mit Fussnote der drei Stufen. Konfigurator: 580 psi bis 12", 362 psi 14" bis 20", 232 psi 24" bis 32". 36" und 40": unser TDS nennt keinen Druck («confirmed per project»), darum «on request» und im Konfigurator nicht vorgeschlagen, mit Hinweis «contact BRUGG Pipes». |
+| P2, P3, P4 | offen (Werk) | Wasserinhalt DN 25 im Katalog, Daten DN 900 / 1000, DUO DN 250. |
+| I2 | umgesetzt (1925aa7) | PREMANT-Seite, INDUCON-Block: «230 V, 50 Hz», Verweis auf den Abschnitt zur Stromversorgung. |
+| C1, C2 | offen (Werk) | Ringlängen, Mantel 202 / 210 mm. |
+| C3 | Produkt-Chat | Kostenvergleich-PDF 115 m → 114 m. |
+| C4 | offen (Werk) | Hinweis unter 5 °C beruht nur auf (WF). |
+| X1, X2, X7, X9, X10 | offen (Werk) | Biegeradien, Gewichte, 200 / 203 °F, 88 / 90 %, Graben DUO: nur (WF) gegen unser TDS. |
+| X3 | offen (Owner) | 1.00"/3.66": 0.65 oder 0.70 m. |
+| X4, X5 | umgesetzt (b33c64c) | 0.9 lb/ft; 5.04 in. |
+| X6 | Produkt-Chat | Fusswerte in `manual-01.pdf` aufrunden. Die Seite selbst rundet bereits auf. |
+| X8 | offen (Werk) | Kälte- und Pressfitting-Regeln beruhen nur auf (WF). Im Prompt als Prüfauftrag erwähnt. |
+| X11 | offen | Datumszeile folgt nach Entscheid X3. |
+| K2, O3 | umgesetzt (4762ad4) | CALPEX dauernd 176 °F (80 °C), maximal 203 °F (95 °C): Finder-Karte, Übersichtskarte, Konfigurator (`tContF` 176, `tPeakF` 203), BIOFLEX-Sizing-Tool (Grenze 80 °C) und BIOFLEX-Seite. Neu nimmt der Konfigurator die Druckstufe bei der Spitzentemperatur, wenn eine eingegeben ist. |
+| O4 | umgesetzt (9b2b969) | CALPEX-Karte: «¾" to 2" ASTM» / «25 to 140 mm metric». |
+| R1 | offen (Werk) | Biegeradien Katalog gegen US-TDS. |
+| R2 | umgesetzt (7e13a9a) | Kachel 1.9 ft (0.55 m). |
+| R3 | umgesetzt (9c6f8cf) | Satz neu: «Permissible pressure of the reinforced carrier pipe, from the ARMOPEX catalog. The system is rated at 174 psi (12 bar), 185 °F (85 °C) continuous. For 50 years at 185 °F the table gives 171 psi (11.8 bar).» |
+| R4, O1 | offen (Owner) | 5"-Anschluss für 125/182 in Nordamerika? |
+| R5, R6, R7 | offen (Werk) | Lebensdauer 30 / 50 Jahre, Ringlänge 427 m, Abisoliermass je Grösse. |
+| B1 bis B5 | offen (Werk) | BIOFLEX unverändert. |
+| S1 | Produkt-Chat | 0.67 → 0.68 gal/ft in Product Information und Guide Spec. |
+| S2, F6 | offen | Ausgabestand der Datenblätter (lokal US 02/22 und US 03/21; bruggpipes.com «2025»). |
+| O2 | umgesetzt (35c1ae9) | SECON-X-Karte: «145 psig (3": 50 psig)» / «10 bar (3": 3.5 bar)», «DN 25 to DN 100»; Finder «145 psig (3 in: 50 psig)». |
+| F1 bis F5 | offen (Werk) | FLEXWELL-HL unverändert. |
+| I1, I3 | offen (Werk) | 60 Hz, «10 % more installation time». |
+| O5, K3 | offen | ISOBRUGG-Werte, ARMOPEX-Ladeliste. |
+
+Konfigurator-Prüfung nach den Änderungen: `tools/check_calc.js` unverändert in Ordnung; `tools/test_cfg.py` (auf Port 8771 ausgeführt) ohne Fehler (ISSUES 0). Zusatzfälle: 180 °F Vorlauf schliesst CALPEX aus («supply temperature above 176 °F (80 °C)»); 170 °F mit Spitze 200 °F und 90 psi schliesst CALPEX wegen der Druckstufe aus; PREMANT UNO bei 300 psi bis 20", bei 400 psi bis 12", ohne Druckangabe bis 32".
+
+Folge, die der Owner kennen sollte: Der Finder steht beim Start auf 180 °F. CALPEX erscheint dort jetzt als «Short-term peak only», nicht mehr als «Suitable».
+
+## Prompts für die Produkt-Chats
+
+**CALPEX**
+
+> Bitte korrigiere in der CALPEX Installation Manual «General Installation» (manual-01, Stand 16.11.2026) die Tabelle «Minimum bend radius»: Die Fusswerte müssen aus dem metrischen Wert aufgerundet sein, wie im TDS vom 6.12.2026 («feet are rounded up»). Neu: 0.50 m = 1.7 ft (statt 1.6), 0.55 m = 1.9 ft (statt 1.8), 0.65 m = 2.2 ft (statt 2.1), 0.80 m = 2.7 ft (statt 2.6), 1.10 m = 3.7 ft (statt 3.6), 1.20 m = 4.0 ft (statt 3.9). Manteldurchmesser 128 mm = 5.04 in (statt 5.03) in Graben- und Radiustabelle. Stand in Kopf- und Quellenzeile auf das TDS vom 6.12.2026 nachführen. Typ 1.00"/3.66": Die Anleitung nennt 0.70 m, TDS und Guide Spec 0.65 m; diesen Wert erst ändern, wenn Pirmin entschieden hat. Prüfe ausserdem am Original der BRUGG-Montageanleitung CPX (Dez. 2026), ob diese Regeln fehlen, und ergänze sie mit °F: Ringe mindestens 24 h im beheizten Raum lagern; unter +10 °C Mantel im Biegebereich handwarm vorwärmen; Pressfittings nur zwischen −10 °C und +45 °C; unter 0 °C Mantel vor dem Schneiden auf 20 bis 30 °C vorwärmen.
+
+**CASAFLEX**
+
+> Bitte korrigiere im Dokument «USP 1.1 Cost Calculation» (CASAFLEX) an allen drei Stellen «375 ft (115 m)» auf «375 ft (114 m)»; 375 ft sind 114.3 m, die Produktseite schreibt 114 m.
+
+**SECON-X**
+
+> Bitte korrigiere in der SECON-X Product Information (Tabelle der Grössen) und in der Guide Specification (Fusszeile der Tabelle) das Volumen des Primärrohrs der Grösse 3": 8.4 l/m sind 0.68 gal/ft (statt 0.67), wie auf der Produktseite begründet.
+
+**BIOFLEX**
+
+> Bitte passe im BIOFLEX Technical Data Sheet (5.12.2026), Abschnitt «Connection to the heat source», die CALPEX-Zeile an das CALPEX-TDS an: «176 °F (80 °C) continuous, maximum 203 °F (95 °C)» statt «Up to 203 °F (95 °C)».
+
+**PREMANT, ARMOPEX, FLEXWELL-HL, INDUCON:** keine Dokumentkorrektur aus diesem Audit; die offenen Punkte warten auf Antworten des Werks.
+
 ## Offene Fragen an den Owner
 
-1. **PREMANT Druckstufen (P1, K1):** Sollen Seite und Konfigurator die drei Stufen 580 / 362 / 232 psi führen? Welche Druckstufe gilt für DN 900 und DN 1000?
+1. **PREMANT (P1, K1):** Drei Druckstufen sind umgesetzt. Offen: Welche Druckstufe gilt für DN 900 und DN 1000?
 2. **CALPEX Biegeradien (X1):** Sind die kleineren Radien in unserem TDS vom 6.12.2026 vom Werk freigegeben? Das veröffentlichte TDS Febr. 2026 nennt deutlich grössere.
 3. **CALPEX 1.00"/3.66" (X3):** 0.65 m oder 0.70 m?
 4. **CALPEX Gewichte (X2), 200 gegen 203 °F (X7), 88 gegen 90 % (X9):** Welche Werte gelten, und soll das veröffentlichte TDS korrigiert werden?
@@ -196,4 +253,4 @@ Kontaktseite: keine technischen Abweichungen; Telefonnummern und Zuständigkeite
 9. **INDUCON 60 Hz (I1):** Bestätigt das Werk den Betrieb an 60 Hz gemäss CE-Erklärung?
 10. **BIOFLEX (B1, B5):** Montageschritt Dichtungseinsatz mit 10 Nm ergänzen? Welche Betriebsgrenzen (Druck, Temperatur, Biegeradius) dürfen wir nennen?
 11. **CASAFLEX Ringlängen (C1) und Mantel 202 / 210 mm (C2):** Bestätigung vom Werk.
-12. **CALPEX im Konfigurator (K2, O3):** Dauertemperatur auf 176 °F setzen?
+12. **CALPEX im Konfigurator (K2, O3):** umgesetzt (176 °F dauernd, 203 °F maximal).
