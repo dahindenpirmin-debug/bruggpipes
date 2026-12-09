@@ -126,3 +126,7 @@ td i{color:#4A5160}
 /* pressure and temperature charts on phones: axis numbers and labels stay readable when the chart is scaled down */
 @media (max-width:700px){.ptc{padding-left:12px;padding-right:12px}.ptc svg{font-size:17px}}
 @media (max-width:480px){.ptc{padding-left:8px;padding-right:8px}.ptc svg{font-size:24px}}
+
+/* cost comparison: the calculation box of the last chart opens to the left, so the page never becomes wider than the window */
+.cost>:last-child .bar .tip.tl{left:auto;right:0}
+@media (max-width:900px){.cost>:nth-child(2n) .bar .tip.tl{left:auto;right:0}}
