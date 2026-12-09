@@ -129,7 +129,9 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     f=re.search(r'<footer.*?</footer>',h,re.S).group(0); note=re.findall(r'<p>(.*?)</p>',f,re.S)[-1]
     h=h.replace(f,footer(root,note))
     h=re.sub(r'<link rel="icon"[^>]*>','',h)
-    return h.replace('</head>',headtags(title,desc)+'</head>',1)
+    # search engines and link previews show this line; same text as the og:description that was already there
+    md='' if '<meta name="description"' in h else f'<meta name="description" content="{e(desc)}">'
+    return h.replace('</head>',md+headtags(title,desc)+'</head>',1)
 def page(title,root,tabs,body,footline,desc):
     active='configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else ('contact' if title.startswith('Contact') else 'products'))
     body=body.replace('</header>','</header>\n'+subnav(tabs),1)
