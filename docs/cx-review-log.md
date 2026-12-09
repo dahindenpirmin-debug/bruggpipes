@@ -22,9 +22,13 @@ Restore point before the run: `185ecd4`. Branch `bot/cx` only; no push, no deplo
 
 Checks after the last change, all five widths: no console or page errors, no HTTP 4xx, `scrollWidth == clientWidth` on 16 pages, 660 internal links and anchors resolve, build prints `0 files referenced in data/ are not in site/`, `test_cfg.py` ISSUES 0 (run against port 8773).
 
-### Proposals for the owner (not changed)
+### Second pass the same day (owner: implement everything)
 
-Ranked list with effort and benefit in `docs/cx-review-2026-12-09.md`, section 3b. Top five: quote button that works without a mail program; "Find your distributor" on SECON-X and FLEXWELL-HL; °C and bar on the charts; typical lead time; references per product.
+Commits `e2eb4f9` (hero buttons, quote contact line, distributor button, INDUCON quote, support link, SECON-X note, Central Time), `1780d07` (chart unit switch and open table, installation section, heading levels), `3466243` (contact list always active), `c85d509` and `581c26e` (phone Menu button, contact styles in the head), `ce0de28` (WebP hero pictures, library-free picture sizes). Not implemented for lack of content: lead times, references. Status table in `docs/cx-review-2026-12-09.md`, section 3b.
+
+### Proposals for the owner (first pass)
+
+Ranked list in the first version of `docs/cx-review-2026-12-09.md` (see git history), now replaced by the status table. Top five: quote button that works without a mail program; "Find your distributor" on SECON-X and FLEXWELL-HL; °C and bar on the charts; typical lead time; references per product.
 
 Fixed since run 1 by other sessions, not listed again: °C and bar on overview cards, quote button in the hero, "How it ships", service life and warranty, training block, leak detection on the cards, "Get the spec" in the hero.
 
