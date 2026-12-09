@@ -1762,9 +1762,38 @@
           "limits": {
             "tContF": 291,
             "tPeakF": 291,
-            "pPsi": 362
+            "pPsi": 580
           },
-          "note": "362 psi is not valid for all temperature and diameter combinations. Higher temperatures on request.",
+          "rowLimits": {
+            "14\"": {
+              "pPsi": 362
+            },
+            "16\"": {
+              "pPsi": 362
+            },
+            "18\"": {
+              "pPsi": 362
+            },
+            "20\"": {
+              "pPsi": 362
+            },
+            "24\"": {
+              "pPsi": 232
+            },
+            "28\"": {
+              "pPsi": 232
+            },
+            "32\"": {
+              "pPsi": 232
+            },
+            "36\"": {
+              "pPsi": null
+            },
+            "40\"": {
+              "pPsi": null
+            }
+          },
+          "note": "Operating pressure at 248 °F (120 °C): 580 psi for ¾\" to 12\", 362 psi for 14\" to 20\", 232 psi for 24\" to 32\" (catalog PRE 6.115). 36\" and 40\" are not proposed here: their pressure rating is on request, contact BRUGG Pipes. Higher temperatures on request.",
           "columns": [
             "Size",
             "DN",
@@ -2421,7 +2450,7 @@
             "tPeakF": 266,
             "pPsi": 362
           },
-          "note": "362 psi is not valid for all temperature and diameter combinations.",
+          "note": "Operating pressure 362 psi (25 bar).",
           "columns": [
             "Size",
             "DN",

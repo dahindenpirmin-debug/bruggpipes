@@ -109,7 +109,7 @@
     if (hot > z.lim.tContF + 0.05) return 'supply temperature above ' + dT(C.fToC(z.lim.tContF));
     if (peak > z.lim.tPeakF + 0.05) return 'peak temperature above ' + dT(C.fToC(z.lim.tPeakF));
     var p = pLimitPsi(ser, z, s);
-    if (p === null) return 'pressure rating above ' + dT(C.fToC(ser.pByT[ser.pByT.length - 1][0])) + ' on request';
+    if (p == null) return ser.pByT ? 'pressure rating above ' + dT(C.fToC(ser.pByT[ser.pByT.length - 1][0])) + ' on request' : 'pressure rating of this size on request, contact BRUGG Pipes';
     if (s.pmax != null && s.pmax / K.psi > p + 0.05) return 'operating pressure above ' + dp(p * K.psi) + ' at this temperature';
     return '';
   }

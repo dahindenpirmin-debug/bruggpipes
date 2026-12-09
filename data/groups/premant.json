@@ -7,7 +7,7 @@
   "card_image": "/media/premant.png",
   "card_bullets": [
     "Temperature: 291 °F",
-    "Pressure: 362 psi",
+    "Pressure: 232 to 580 psi",
     "Sizes: ¾\" to 40\""
   ],
   "legacy": true,
@@ -20,8 +20,8 @@
       "label": "continuous operating temperature (144 °C); DUO 266 °F (130 °C)"
     },
     {
-      "value": "362 psi",
-      "label": "operating pressure (25 bar)*"
+      "value": "232 to 580 psi",
+      "label": "operating pressure by size (16 to 40 bar)*"
     },
     {
       "value": "¾\" to 40\"",
@@ -188,7 +188,7 @@
   ],
   "finder": {
     "t": 291,
-    "p": "362 psi",
+    "p": "232 to 580 psi, by size",
     "kind": "Rigid, steel",
     "service": [
       "ltw",
@@ -197,7 +197,7 @@
   },
   "card_metric": [
     "144 °C",
-    "25 bar",
+    "16 to 40 bar",
     "DN 20 to DN 1000"
   ],
   "card_leak": "Monitoring wires"
