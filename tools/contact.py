@@ -9,7 +9,7 @@ TEAM={'dhs':[{'person':'Thomas Brown','title':'National Sales Manager Pre-Insula
              {'person':'Griffith Sellnow','title':'National Sales Manager Pre-Insulated Pipesystems','loc':'Chicago, IL','phone':'+1 815 927 7358','email':'sales.bpna@brugg.com','img':'/media/team-griffith-sellnow.jpg','li':LI+'griffith-sellnow-043a81b4/'}],
       'ins':[{'person':'Jason Ruiz','title':'Director, Sales North America (Industry)','loc':'Pennsylvania','phone':'+1 815 927 7359','email':'sales.bpna@brugg.com','img':'/media/team-jason-ruiz.jpg','li':LI+'jasoneruiz/'}],
       'service':[{'person':'Brandon Lovering','title':'Service & Operations Manager','loc':'Georgia','phone':'+1 815 927 7360','email':'sales.bpna@brugg.com','img':'/media/team-brandon-lovering.jpg','li':''}]}
-HOURS='Monday to Thursday 6:30 AM to 4:00 PM, Friday closed'
+HOURS='Monday to Thursday 6:30 AM to 4:00 PM Central Time, Friday closed'
 PRODUCTS=[('premant','PREMANT','Rigid steel pipe, district heating mains','dhs','/media/premant.png'),
           ('casaflex','CASAFLEX','Flexible stainless steel, up to 302 °F','dhs','/media/casaflex.jpg'),
           ('calpex','CALPEX','Flexible PEX-a, heating and cooling','dhs','/media/calpex.png'),

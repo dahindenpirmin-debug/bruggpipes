@@ -29,7 +29,7 @@
   }
   function quote(P, R) {
     var s = encodeURIComponent(P.name + ' inquiry, ' + R.name), b = encodeURIComponent('Product: ' + P.name + '\nProject location: ' + R.name + '\nProject name:\nService and temperature:\nPipe sizes and lengths:\nRequired on site by:\n\nCompany:\nName:\nPhone:\n');
-    return '<a class="btn solid cq" href="mailto:sales.bpna@brugg.com?subject=' + s + '&body=' + b + '">Request a quote for ' + esc(P.name) + '</a>';
+    return '<a class="btn solid cq" href="mailto:sales.bpna@brugg.com?subject=' + s + '&body=' + b + '">Request a quote for ' + esc(P.name) + '</a><span class="qline">or <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a> · <a href="tel:+18159277355">+1 815 927 7355</a></span>';
   }
   function render() {
     if (!prod) return;

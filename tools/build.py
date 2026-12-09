@@ -377,6 +377,7 @@ def quote_href(name):
     from urllib.parse import quote
     body=f"Project name:\nLocation (city, state or province):\nSystem: {name}\nService or medium:\nSupply / return temperature:\nOperating pressure:\nPipe sizes and lengths:\nRequired on site by:\n\nCompany:\nName:\nPhone:\n"
     return 'mailto:sales.bpna@brugg.com?subject='+quote(f'Quote request: {name}')+'&amp;body='+quote(body)
+QLINE='<span class="qline">or <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a> · <a href="tel:+18159277355">+1 815 927 7355</a></span>'
 def support(h,slug):
     S=SUPPORT.get(slug); G=GROUPS.get(slug) or {}
     if not S: return h
@@ -392,7 +393,7 @@ def support(h,slug):
     sec=('<section id="support"><div class="wrap"><p class="eyebrow">Delivery, service life and support</p><h2>What you can plan with.</h2><div class="sup">'
       f'<div><h3>How it ships</h3><ul>{li(S["ship"])}<li>Lead time and freight are stated in your quote</li></ul></div>'
       f'<div><h3>Service life and warranty</h3><ul>{li(S["life"])}<li>{e(WARR)}</li></ul></div>'
-      f'<div><h3>Training and support</h3><ul><li>BRUGG Pipes trains your crew on site or live online</li><li>Videos and manuals at any time in the <a href="/academy/?product={slug}#installation">Academy</a></li><li>Sizing, routing and questions: <a href="tel:+18159277355">+1 815 927 7355</a>, <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a></li></ul><p><a class="btn solid" href="{q}">Request a quote</a></p></div>'
+      f'<div><h3>Training and support</h3><ul><li>BRUGG Pipes trains your crew on site or live online. <a href="/contact/#{slug}">Find your contact</a></li><li>Videos and manuals at any time in the <a href="/academy/?product={slug}#installation">Academy</a></li><li>Sizing, routing and questions: <a href="tel:+18159277355">+1 815 927 7355</a>, <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a></li></ul><p><a class="btn solid" href="{q}">Request a quote</a>{QLINE}</p></div>'
       '</div></div><style>.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.sup>div{border-top:4px solid var(--blue);background:var(--tint,#EEF1F8);padding:20px 22px 22px}.sup h3{font:700 18px var(--body);margin:0 0 10px}.sup ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.sup li{margin:0 0 7px}.sup p{margin:16px 0 0}@media (max-width:900px){.sup{grid-template-columns:1fr}}</style></section>\n')
     k=h.find('<section id="documents"')
     return h[:k]+sec+h[k:] if k>-1 else h
@@ -409,9 +410,16 @@ def slim_hero(h,slug):
     desc=re.split(r'\s[–-]\s',t,maxsplit=1)[1] if re.search(r'\s[–-]\s',t) else (G.get('tagline') or t)
     btns=re.findall(r'<a [^>]*>.*?</a>',cta.group(1),re.S)
     q=[x for x in btns if 'Request a quote' in x]; rest=[x.replace('btn solid','btn') for x in btns if 'Request a quote' not in x]
-    btns=[x.replace('class="btn"','class="btn solid"') for x in q]+rest
-    new=(f'<div class="hero-s"><div>{ey.group(0) if ey else ""}<h1>{e(name)}</h1><p class="sub">{e(html.unescape(desc))}</p></div><div class="cta">{"".join(btns)}</div></div></div>'
-         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:10px 16px;font-size:14.5px}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}}</style>')
+    lab=lambda x:re.sub(r'<[^>]+>','',x).strip()
+    dlb=[x for x in rest if lab(x)=='Downloads']; spec=[x for x in rest if lab(x)=='Get the spec']; other=[x for x in rest if x not in dlb and x not in spec]
+    if slug in ('secon-x','flexwell-hl'): third=[f'<a class="btn" href="/contact/#{slug}">Find your distributor</a>']; more=other+spec
+    elif spec: third=spec; more=other
+    else: third=other[:1]; more=other[1:]
+    btns=[x.replace('class="btn"','class="btn solid"') for x in q]+third+dlb
+    more=''.join(x.replace('class="btn"','') for x in more)
+    extra=(QLINE if q else '')+(f'<span class="cta2">{more}</span>' if more else '')
+    new=(f'<div class="hero-s"><div>{ey.group(0) if ey else ""}<h1>{e(name)}</h1><p class="sub">{e(html.unescape(desc))}</p></div><div class="cta">{"".join(btns)}{extra}</div></div></div>'
+         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:10px 16px;font-size:14.5px}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}.hero-s .cta .qline,.hero-s .cta .cta2{flex:1 0 100%;text-align:right}.cta2{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;font:600 14px var(--body)}.cta2 a{color:var(--blue)}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}.hero-s .cta .qline,.hero-s .cta .cta2{text-align:left;justify-content:flex-start}}</style>')
     band=h[b:hd] if 0<b<hd else ''
     h=h[:i]+new+h[hd:]
     m=re.search(r'<section id="system".*?</section>',h,re.S)
@@ -628,6 +636,7 @@ for p,t in TITLE.items():
     h=pt_section(h,p)
     h=support(h,p)
     h=slim_hero(h,p)
+    if p=='inducon': h=h.replace('<div class="cta"><a class="btn solid" href="#video">Watch the video</a>','<div class="cta"><a class="btn solid" href="'+quote_href('INDUCON')+'">Request a quote</a><a class="btn" href="#video">Watch the video</a>',1).replace('Training and certification</a></div>','Training and certification</a>'+QLINE+'</div>',1)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):

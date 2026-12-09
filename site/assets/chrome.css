@@ -157,3 +157,8 @@ input[type=text],input[type=number],input[type=email],select{min-height:44px}
 
 /* phones and tablets: two-column blocks with their own column widths (BIOFLEX complete system, sizing tool teaser) stack like all others instead of squeezing the text */
 @media (max-width:900px){.wrap.split{grid-template-columns:minmax(0,1fr)!important}}
+
+/* address and phone as plain text beside every quote button, for visitors without a mail program */
+.qline{display:block;margin-top:8px;font:500 14px/1.5 Inter,Arial,sans-serif;color:#4A5160}.qline a{color:#293D91;font-weight:600;white-space:nowrap}
+.hero .qline,.hero .qline a{color:#fff}
+@media (pointer:coarse),(max-width:900px){.qline a,.cta2 a{display:inline-block;padding:12px 0}.qline{margin-top:0}}
