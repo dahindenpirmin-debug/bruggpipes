@@ -1,0 +1,25 @@
+# site/calpex/media/install-05.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions PET shell 225
+[00:07] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Wear safety goggles and gloves when working with foam. Keep foam, butyl tape and shroud away from sunlight and heat sources.
+[00:31] Shrink sleeves and shroud must go over the pipe before the carrier pipes are joined.
+[00:37] What is in the kit? PE Heat shrink shroud T-shaped, sealing screws, 3 heat shrink sleeves, butyl sealing tape, sealing plug, 2 component installation foam set.
+[00:50] Push on the shrink sleeves. Push all heat shrink sleeves onto their pipe ends. Keep the sleeves clean. Clean the pipe ends if necessary.
+[01:01] Cut the shroud ends to size. Saw off the shroud ends at the marks that match the jacket diameter. Note the top and bottom side printed on the shroud.
+[01:12] Push the shroud onto the pipe. Push the T-shell with its upper end onto the CALPEX pipe.
+[01:19] Connect the carrier pipes. Join the carrier pipes according to the fitting instructions.
+[01:25] Slide the shroud back. Push the shroud back over the carrier pipe joint.
+[01:31] Apply the butyl tape. Apply a double layer of butyl sealing tape to the sealing gap of the shroud. The tape must protrude about 2 millimeters at the outer edge.
+[01:43] Press the shroud closed. Remove the protective film from the tape completely. Press both sides of the shroud together.
+[01:52] Pierce the screw holes. Puncture the tape at the screw openings, for example with a screwdriver. Use the screwdriver to center the holes.
+[02:02] Screw the shroud closed. Close the shroud with the screws supplied using a cordless screwdriver. Press the protruding tape firmly against the shroud.
+[02:13] Drill the vent hole. With a 24 mm forced Nurbit, drill a vent hole at a marked area at the highest point of the shroud. Seal the gap between shroud and pipe on the upper side with wide adhesive tape.
+[02:28] Clean and roughen. Remove dirt and grease from the shroud surface. Roughen the surface with abrasive cloth up to the mark in the shrink sleeve area.
+[02:40] Shrink the two lower sleeves. Preheat shroud end and pipe surface in the shrinking area. Shrink the sleeve evenly around the circumference with a gentle flame. Start on the shroud. Let it cool, then shrink the pipe side. Caution. Respect the limit marks on the shroud ends.
+[02:59] Prepare the foam. Prepare the enclosed foam kit according to its instructions. Shake the closed bottle as described.
+[03:08] Pour the foam. Pour the contents into the open plug hole using the filler neck.
+[03:15] Remove any foam residue and push the sealing plug halfway into the opening. At about 20 degrees Celsius, the foam starts to react after roughly 60 seconds and is finished after about 4 minutes. At other temperatures, it may react faster or slower.
+[03:34] Drive the plug home. Remove foam residue again. Now drive the sealing plug in completely.
+[03:41] Shrink the last sleeve. Shrink the remaining sleeve over the upper end of the T-shell, the same way as before.
+[03:49] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

@@ -1,0 +1,15 @@
+# site/calpex/media/product.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:01] Perking, flexible pre-insulated pipe from brew pipes, product information.
+[00:08] CALPEX PUR King is a flexible, pre-insulated pipe system for district heating and cooling. A PEXA carrier pipe with oxygen barrier, polyurethane foam, and a corrugated jacket are bonded into one composite. It comes as UNO with one carrier pipe, and as DUO with supply and return in one jacket.
+[00:31] First, trench and labor savings. Take 375 feet of trench with a three-inch supply and return line. Rigid welded pipe needs about 228 labor hours. CALPEX needs about 68. At $120 per hour for a union worker, that is about $8,000 instead of 27,000, roughly 70% less.
+[00:55] and the trench is 26 inches wide instead of 44.
+[01:00] Second, fast installation. The pipe unrolls straight from the coil into the trench by hand with an unwinding device or with a laying tool. Connections are made with press fittings, screw fittings, or electro fusion couplers.
+[01:17] Third, long lengths. A single coil holds up to 4315 feet of pipe in the smallest jacket size. Standard flatbed coils of that size hold 2300 feet, and a 53-foot flatbed carries up to 12 coils.
+[01:36] Fourth, CALPEX is self-compensating. Carrier pipe, foam, and jacket are bonded, so the pipe takes up its own thermal expansion. The route needs no expansion loops, no compensators, and no anchors in the trench.
+[01:52] Fifth, the bend radius. Depending on size, the minimum bend radius is 1.5 to 4.6 feet. The pipe curves over and under existing utilities and changes direction without elbows.
+[02:08] Sixth, CALPEX is made in the USA. The STM range in SDR-9 runs from 3/4 inch to 2 inch and is NSF-61 certified. The metric range in SDR-11 runs from 25 to 140 millimeters. The two largest metric sizes are imported.
+[02:31] The operating limits. The maximum operating temperature is 203 degrees Fahrenheit. SDR-9 pipe is rated for 100 psi at 180 degrees and 80 psi at 200 degrees. SDR-11 pipe is rated for 80 psi at 180 degrees. Jacket sizes run from about 3 to 8 inches.
+[02:58] Why BRUGG? BRUGG is the only supplier with a full portfolio. Rigid systems to EN 253 and flexible systems. Our own engineers support your design and we train your crew on site.
+[03:13] CALPEX perking. Fewer joints, a narrow trench, and a pipe that compensates itself. Always designed with the current technical data sheet. BRUGG Pipes.

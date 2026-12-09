@@ -1,0 +1,11 @@
+# site/academy/inducon/media/m5.mp4
+# Sprechtext der neuen Vertonung (Kokoro af_heart), Stand 2026-12-09. Zeit = Start des Blocks.
+
+[00:00] Module 5, preparing the weld and welding.
+[00:05] The welding programs are made for a casing temperature of 95 to 122 degrees Fahrenheit, 35 to 50 degrees Celsius. Let the casing cool below 122 degrees on its own. No coolants. Then wrap two tight layers of PTFE tape over the band and six to eight layers of crepe tape on top. Weld right away because a cooling casing shrinks away under the tape. From casing size 28 inches, 710 millimeters, no tape is needed.
+[00:37] Check the coil size against the casing size and mount it centered over the band. Plug on top with at least 2.8 inches, 70 millimeters of clearance above the pipe. Small coils from three and a half to seven inches go around the pipe twice with a spacer between the bands. Connect generator, control cable and coil. Never weld both ends of one casing at the same time.
+[01:02] Switch the generator on. Enter your activation code as a licensed installer and the daily report number, for example the project number. The generator detects the coil.
+[01:12] Check that coil size and casing size match and select the insulation series, 1, 2, or 3. Setting 4 is for a non-magnetic service pipe and setting 8 is for PREMANT DUO.
+[01:25] Press Start on the control cable. The orange light shows that welding is in progress. Do not move the coil. Write the weld number from the display on the casing next to the seam. A beep ends the weld. No error message means the weld is okay. A faulty weld shows ER, the weld number, and the red light.
+[01:45] Push the coil aside and press the seam. It should feel soft and waxy. Careful, it is hot. Then repeat everything for the second end of the casing.
+[01:56] That is module 5. Next, finishing, testing and troubleshooting.
