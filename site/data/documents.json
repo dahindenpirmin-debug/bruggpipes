@@ -95,17 +95,6 @@
   {
    "group": "armopex",
    "product": "ARMOPEX",
-   "title": "Submittal Cover Sheet",
-   "description": "Cover sheet for the submittal package",
-   "note": "1 page",
-   "file": "/armopex/docs/submittal-cover-sheet.pdf",
-   "name": "6_APX_Submittal Cover Sheet_2026 Nov.pdf",
-   "size": 144715,
-   "sha256": "da4b521a2ab4af974151a267de59aa1be3c8e80d069ce445f17b73a0851b538b"
-  },
-  {
-   "group": "armopex",
-   "product": "ARMOPEX",
    "title": "Submittal Package Template",
    "description": "Cover sheet, data sheet, fittings data and installation manual in one file",
    "note": "26 pages",
@@ -267,17 +256,6 @@
    "name": "4_CPX_Guide Specification_2026 Nov.docx",
    "size": 22286,
    "sha256": "04aa68beddd97cd5a44923b07ae86549d02226f7266a8c32b8a1d32d3a0644d0"
-  },
-  {
-   "group": "calpex",
-   "product": "CALPEX PUR-KING",
-   "title": "Submittal Cover Sheet",
-   "description": "Fillable cover sheet for the submittal package",
-   "note": "1 page",
-   "file": "/calpex/docs/submittal-cover-sheet.pdf",
-   "name": "6_CPX_Submittal Cover Sheet_2026 Nov.pdf",
-   "size": 155652,
-   "sha256": "d7f088380ef2e1a1adadf4309b95b2ee2f1ed7335cf72dff51a879632030901f"
   },
   {
    "group": "calpex",
@@ -465,17 +443,6 @@
    "name": "4_CFL_Guide Specification_2026 Nov.docx",
    "size": 20226,
    "sha256": "c8536fbf8e1084d0207fc8a4c584e2b83b5abfbb5ed28657b936ecea8be0d396"
-  },
-  {
-   "group": "casaflex",
-   "product": "CASAFLEX",
-   "title": "Submittal Cover Sheet",
-   "description": "Fillable cover sheet for the submittal package",
-   "note": "1 page",
-   "file": "/casaflex/docs/submittal-cover-sheet.pdf",
-   "name": "6_CFL_Submittal Cover Sheet_2026 Nov.pdf",
-   "size": 1281244,
-   "sha256": "fdd59f5bab615463cae15526c8b45119421512b5722d0289fb5890c455803940"
   },
   {
    "group": "casaflex",
@@ -740,17 +707,6 @@
    "name": "4_PRE_Guide Specification_2026 Nov.docx",
    "size": 33397,
    "sha256": "5856416a5106b10785b11cc2e694ec0229caf491ebb1765939515f3d38126684"
-  },
-  {
-   "group": "premant",
-   "product": "PREMANT",
-   "title": "Submittal Cover Sheet",
-   "description": "Cover sheet for the submittal package",
-   "note": "1 page",
-   "file": "/premant/docs/submittal-cover-sheet.pdf",
-   "name": "6_PRE_Submittal Cover Sheet_2026 Nov.pdf",
-   "size": 111116,
-   "sha256": "86e2e39a6599071367cd1385ebd7b375c8c0979c5bab0acfc98309b0ae4e765c"
   },
   {
    "group": "premant",
