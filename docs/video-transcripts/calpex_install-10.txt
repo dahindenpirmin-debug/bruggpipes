@@ -1,0 +1,19 @@
+# site/calpex/media/install-10.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions, hydraulic press tool 125 to 160 millimeters.
+[00:10] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Protect the tool from moisture, extreme heat, oil and solvents.
+[00:33] Never carry or pull the hydraulic unit by its cable or hose. Do not touch leaks on hydraulic hoses while the system is pressurized. Check hose and cable for damage before every use.
+[00:47] Cut the pipe to length at a right angle using the guillotine.
+[00:51] Slide on the sleeve. Push the sliding sleeve onto the pipe. The inner chamfer must face the pipe end. Caution! Check the orientation of the sleeve.
+[01:03] Expand the pipe. Expand the pipe twice, offset by 30 degrees. Keep the sleeve out of the expansion zone, at least two sleeve lengths away.
+[01:14] Control the insertion time. Holding the expansion pressure with the head fully open gives you more time to insert the fitting.
+[01:23] Insert the fitting. Push the fitting into the pipe. After a short time, it is held firmly by the memory effect.
+[01:32] Align the fitting. The gap between fitting collar and pipe end must be even. If needed, align the fitting with a rubber mallet right after insertion. Caution. All sealing ribs must be covered by the pipe.
+[01:47] Apply lubricant. Coat the pipe evenly with lubricant around the full circumference in the joint area.
+[01:55] Position the press tool. Seat the press tool completely over its full face and at a right angle. CAUTION! Do not tilt the tool.
+[02:04] Press the sleeve. Operate the pressure switch on the master cylinder. Push the sleeve up to the fitting collar. If necessary, move the guide pin so the sleeve can travel all the way. CAUTION! Ignoring these steps can damage the joint and the tool and cause injury.
+[02:24] Fit the reductions for 125 mm. The reductions for size 125 clip into the 160 press yokes. Always clip them in completely.
+[02:36] Mind the eccentric reduction. One reduction is eccentric. Insert it with the eccentric side toward the joint, sliding sleeve or fitting collar.
+[02:48] Troubleshooting. If the motor does not run, check the power outlet and the supply cable and make sure you press the Start button of the master cylinder. If the tool does not work or only partially, check the oil level and vent the unit. If the unit does not reach 550 bar, check the oil level and top up. If the fault remains, send the unit to BRUGG customer service or your dealer.
+[03:15] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

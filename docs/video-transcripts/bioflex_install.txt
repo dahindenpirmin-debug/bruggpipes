@@ -1,0 +1,34 @@
+# site/bioflex/media/install.mp4
+# Sprechtext der neuen Vertonung (Kokoro af_heart), Stand 2026-12-09. Zeit = Start des Blocks.
+
+[00:00] BIOFLEX installation instructions, digester heat exchange piping from BRUGG Pipes.
+[00:07] BIOFLEX is the heat exchange pipe for digesters. It is a helically corrugated pipe made of 316L stainless steel, and it comes in continuous lengths. That means no pipe joints inside the digester, no welding, and no threaded connections. And because the pipe is flexible, it is fast and easy to install.
+[00:29] Before the pipe ships, BRUGG engineers size the system for you. You provide two values, the heat input your digestate requires and the supply temperature of the heating medium. BRUGG then calculates the amount of pipe based on the heat transfer of the helical corrugation and the typical flow patterns in a complete mixed digester. Technical drawings for the pipe supports are available as well.
+[00:55] The pipe arrives in coils. How many coils and how long depends on the size of the digester and the heat input. The best way to deploy the pipe is to lay the coil on a dolly and unroll it around the inside perimeter of the digester. Cut the strap step by step so the coil does not unravel. If you do not have a dolly, roll the coil on its circumference around the digester, again cutting the straps one at a time.
+[01:22] The recommended termination is inside the digester. The BIOFLEX pipe ends at an end fitting and hard pipe continues through the digester wall. BRUGG supplies the BIOFLEX pipe and the end fittings. Support brackets with U-bolts, discs and lock nuts are optional. The 2-inch hard pipe, the 90-degree union and the wall seal are provided by the client.
+[01:46] This is the dimensional layout from the installation guide. The lowest row sits at least three feet above the digester floor. The rows are 10 inches apart, and the first support is placed no more than 12 inches from the termination.
+[02:02] BRUGG supports two bracket designs. The first holds two BIOFLEX loops and is the one most often used. You can buy it from BRUGG or have it made locally from BRUGG drawings. For digesters that need several loops, a second bracket design carries up to six loops at once. BRUGG provides the drawings for that one too.
+[02:24] Before you attach the brackets to the wall, note five rules. One, brackets, U-bolts, nuts, and washers must all be stainless steel. Two, the lowest row of brackets is typically at least three feet above the digester floor. Three, the vertical spacing between rows is 10 inches. Four, horizontally, the brackets are no more than 48 inches apart. Five, Every U-bolt is secured with a lock nut or a double nut on each thread so it cannot loosen from vibration.
+[02:57] Step 1, measure and mark the bracket positions. The height of the supports on the digester wall is set by the drill holes and the pipe must lie axially to the core hole. Measure the height of all supports with a laser measuring device. Drill the holes at intervals of about 3.3 feet or 1 meter. Place the first and the last support no more than one foot from the termination point.
+[03:22] Step 2, install all the support brackets for the pipe. All U-bolts and screws are made of stainless steel.
+[03:30] Step 3. Roll off the pipe. The endless, spirally corrugated BIOFLEX pipe is rolled off the drum, aligned along the brackets, and provisionally fixed in place.
+[03:42] Step 4. Attach the pipe. Fasten the BIOFLEX pipe to the supports with the stainless steel U-bolts without using force and without putting undue tension on the pipe. Very important, each U-bolt must be secured with lock nuts or double nuts to prevent loosening due to vibration.
+[04:01] Now the end fittings. The 2-inch BIOFLEX end fitting has six parts. One, the corrugated pipe. Two, the pressure ring. Three, the graphite seal. Four, the core piece. Five, the connector. And six, the pins.
+[04:17] Step 5. Get the tools ready. You need a saw, a hammer, and a half-round file. A brush, a marker, a ruler, and gloves. A size 17 hexagonal nut with a ratchet and a retractable knife.
+[04:32] Step 6. Lay out the assembly flanges with their bolts, nuts and washers. One of the flanges is split. The flanges are used to compress the fitting.
+[04:43] Step 7. Screw the pressure ring onto the corrugated pipe. It will serve as your sawing gauge in the next step.
+[04:51] Step 8. Saw off the corrugated pipe. Use the pressure ring as a sawing gauge and hold it tight. At the groove, the saw must always run in the trough of the corrugation. Start sawing there. Important, the pipe must be sawed at a right angle to the pipe axis along the pressure ring. Rasp the cut if necessary.
+[05:13] Step 9. Deburr the pipe. Screw the pressure ring further up the pipe, then remove the burrs from the pipe end until it is perfectly smooth.
+[05:22] Step 10, remove all loose filings with the brush so the sealing area is clean.
+[05:29] Step 11, insert the graphite sealing ring.
+[05:34] Step 12, insert the core piece, screw it into the pipe until it reaches the stop position.
+[05:41] Step 13, make sure the core piece is aligned. It must fit properly to the corrugated pipe with no gap.
+[05:49] Step 14. Position the pressure ring. Turn it back until it fits properly with the leading edge of the core piece. The two parts are then parallel and the seal is properly seated.
+[06:01] Step 15, insert the connection piece. Line up the split pin in the connection piece with the groove of the pressure ring.
+[06:10] Step 16, set the assembly flanges. Insert the split rear flange in the groove, then fit the front flange and the bolts.
+[06:19] Step 17, compress the fitting with the flanges. Tighten the screws clockwise in an alternating pattern. Compress the flange slowly without applying too much torque to any single screw. Make sure the parts stay aligned and do not twist.
+[06:36] Step 18, secure the fitting with pins. Drive in the grooved pins one after the other into all four pin openings.
+[06:46] Step 19, the fitting assembly is complete. Remove the assembly flanges. The end fitting is now ready to be connected to the hard pipe.
+[06:56] Step 20, perform a static pressure test at 70 psi or 5 bar. Check all end fittings for leaks.
+[07:05] BRUGG supports your project beyond the pipe. Our engineers provide design and engineering support for BIOFLEX in your digester. More than 1,000 digesters have been installed with BRUGG BIOFLEX pipe. And with CALPEX or CASAFLEX pre-insulated pipe, BRUGG delivers the complete system, from the heat source to the digester and on to the heat users.
+[07:28] Always follow the complete installation guide supplied with the product. For questions, contact BRUGG Pipes.

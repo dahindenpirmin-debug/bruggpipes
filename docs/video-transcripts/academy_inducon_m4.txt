@@ -1,0 +1,11 @@
+# site/academy/inducon/media/m4.mp4
+# Sprechtext der neuen Vertonung (Kokoro af_heart), Stand 2026-12-09. Zeit = Start des Blocks.
+
+[00:00] Module 4, preparing the joint. Almost every faulty weld starts here. The welding points must be dry, clean and free of grease.
+[00:10] First, clean the jacket on both sides over the casing length plus 8 inches, 200 millimeters. Pre-clean wet if needed, rub dry, then clean with alcohol. Remove the film from the casing, keep it as cover film for foaming, and clean each inner end. Then mark the casing ends on the jacket, and the jacket ends on the casing with a white pen.
+[00:32] Next, activate the surfaces. Abrade the jacket and the inside of the casing ends with a Scotch-Brite pad or sandpaper, then clean again with alcohol. The white marks must still be visible. Rotating wire brushes and flap discs are not allowed. If you use grinding belts, remove all dust.
+[00:52] Now mark the position of the welding band. The distance from the casing edge is at least 0.8 inches, 20 millimeters, for casings up to 12.4 inches and at least 1.2 inches, 30 millimeters, from 14 inches up.
+[01:08] Fit the band as described in the separate welding band instructions.
+[01:13] Center the casing over the joint with wedges and shrink the first end. Then drill the vent hole 15/16 of an inch so that the air can escape and shrink the second end. Each end must lie fully on the welding band and the jacket.
+[01:30] That is Module 4.
+[01:32] Next, preparing the weld and welding.

@@ -1,0 +1,18 @@
+# site/calpex/media/install-02.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions, connecting socket,
+[00:05] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Coils are under great tension. Keep clear when cutting straps.
+[00:28] Unwind the coil. Cut the fixing straps one after the other working from the outside in. Unwind the coil in the trench or right next to it. Caution! Coils are under great tension.
+[00:41] When it is colder than 0 degrees Celsius, 32 degrees Fahrenheit, if possible, store the coil in a heated building before laying, or warm the outer jacket with a heater. Then lay the pipe immediately.
+[00:57] Straighten the pipe end.
+[00:59] pipe into a straight rail, for example a wooden beam. Heat the outer jacket to about 60 degrees Celsius, 140 degrees Fahrenheit with a soft flame until the surface turns shiny. Let it cool down while clamped using air or water. Then release the pipe from the rail. Caution, soft flame only.
+[01:21] Conditions for foaming work. Reinsulate joints according to AGFW guidelines. Foam only above +5 degrees Celsius, 41 degrees Fahrenheit, below 90% relative humidity, and in rain only with additional protection. The carrier pipe must be between 15 and 45 degrees Celsius. Protect the joint from strong sunlight.
+[01:45] Installers may interrupt the work in unsuitable weather.
+[01:50] Mark the strip length. Mark the length X plus one centimeter from the pipe end. X depends on the carrier pipe size, as shown in the table. Then strip the jacket and the foam, as shown in the general installation video.
+[02:06] Slide on sleeve pipe and shrink tubes. Slide the shrink sleeve pipe and two heat shrink tubes onto the pipe. Leave the plastic film on the shrink tubes. CAUTION! Do this before joining the carrier pipes. It cannot be done afterward.
+[02:22] Join the carrier pipes. Install the press fitting as shown in the press fitting instructions.
+[02:29] Center the shrink sleeve pipe over the joint and shrink it on. Then drill a 24 millimeter hole with a plug drill, 32 at most 40 millimeters from the sleeve end.
+[02:42] Foam the joint. Hold the mixing bottle over the hole not in it. Immediately tap the plug in as far as the vent hole. After about one hour, drive the plug in completely.
+[02:54] Seal with shrink tubes. Center one shrink tube over each sleeve end. Two-thirds on the sleeve pipe, one-third on the CALPEX jacket. Shrink with a soft flame following the instructions enclosed with the tubes. Caution! Soft flame only.
+[03:12] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

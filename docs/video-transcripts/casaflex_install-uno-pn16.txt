@@ -1,0 +1,45 @@
+# site/casaflex/media/install-uno-pn16.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] COSI Flex UNO Connection fitting PN16. This video takes you through the installation step by step.
+[00:09] Before you start, CASAFLEX may only be installed by personnel trained by BRUGG. Read the installation manual and wear your protective equipment. Keep in mind that the coils are under high tension.
+[00:24] Laying the pipe, cut the straps one after the other, working from the outside inward, and unroll the coil in the trench or right next to it. Below 41 degrees Fahrenheit, store the coil in a heated space or warm up the jacket and lay the pipe immediately. Never bend the pipe tighter than its minimum bending radius.
+[00:48] Step one, get the components and your tools ready. You only need standard hand tools. The fitting is bolted together and seals with a graphite ring. No welding is required on the pipe.
+[01:01] Step 2. Mark a line around the jacket measured from the pipe end. 7.9 inches, 200 millimeters.
+[01:11] Step 3. Saw around the jacket along the line. Cut through the expanded metal mesh as well. No deeper than 0.2 inches 5 millimeters.
+[01:23] Step 4. Cut into the jacket lengthwise with the safety knife.
+[01:28] Step 5. Lift the jacket with the screwdriver and remove it by hand.
+[01:34] Step 6. The pipe end is now free of the jacket and the foam is exposed.
+[01:40] Step 7. Remove the foam where the expanded mesh overlaps on the side opposite the monitoring wires. Do not damage the monitoring wires.
+[01:52] Step 8. Carefully lever the expanded metal mesh loose with the screwdriver and remove it slowly.
+[01:59] Step 9, carefully expose the monitoring wires.
+[02:04] Step 10, bend the monitoring wires back and tape them to the outer jacket.
+[02:10] Step 11. Mark off the pipe length measured from the jacket, 2.75 inches, 70 millimeters.
+[02:19] Step 12, saw off the pipe at the mark.
+[02:23] Step 13. Remove the foam from the remaining pipe back to the outer jacket. Do not damage the corrugated pipe.
+[02:32] Step 14. Warm the pipe from the inside with the hot air blower and remove all foam residue with the stainless steel wire brush. No heat discoloration of the steel.
+[02:46] Step 15. The exposed pipe end must be clean bare metal.
+[02:51] Step 16. Screw on the pressure ring as a saw guide, larger face toward the pipe end. Set dimension L from the jacket. Set dimension L according to the pipe size. 35 millimeters for DN20 to 32, 45 millimeters for DN40 and 50, 70 millimeters for DN65, and 80 millimeters for DN80.
+[03:19] Step 17. Cut in a valley of the corrugation straight along the pressure ring. Hold the ring or fix it with tape. Remove the pressure ring after sawing.
+[03:30] Step 18, remove all burrs with a half round file. Do not damage the pipe inside or outside.
+[03:39] Step 19, remove all filings with the brush.
+[03:44] Step 20. Screw the pressure ring back on, larger face forward. The step of the ring is at the front.
+[03:52] Step 21. Screw the backup ring into the corrugated pipe.
+[03:57] Step 22. Screw in until the end of the thread is flush with the start of the pipe corrugation.
+[04:05] Step 23. Without the graphite ring, push the connection piece over the backup ring to the stop. Turn the pressure ring back to the gap shown. Mark the position on the jacket and on the pressure ring. The gap is half a millimeter.
+[04:22] Step 24, remove the connection piece and slide on the graphite sealing ring. Check dimension L2, the protrusion of the backup ring. DN20 to DN50, 1 to 2 millimeters DN65, 3 millimeters DN80, 9 millimeters.
+[04:43] Step 25, slide the connection piece over the graphite sealing ring. Do not turn the pressure ring.
+[04:51] Step 26. Apply graphite paste to the threads of the allen screws.
+[04:57] Step 27. Insert all screws and tighten them clockwise, one after the other, evenly and in several passes until fully seated. Do not turn the pressure ring.
+[05:10] Step 28. Separate the three monitoring wires, red, white, and green. Cut off the plastic core at the end of the foam and pull the wires straight.
+[05:21] Protection cap PN16 for building entries.
+[05:26] Cap step one, separate the three monitoring wires and pull them straight.
+[05:32] Cap step 2, cut off the three wires as shown.
+[05:36] Cap step 3, strip the insulation from the three wires about 1 centimeter.
+[05:43] Cap step 4. Crimp each wire on one side with the crimping pliers. Follow the color code on the tool. Use the green mark for the white wire. Push the wire in until its tip shows in the small hole.
+[05:58] Cap step 5.
+[06:00] Put the clear shrink tube to cover each wire, slide it on and shrink it with the hot air blower.
+[06:07] Cap step 6. Strip the red extension cable and its three ends. Cut three shrink tubes of equal length. Strip about 10 centimeters and one centimeter at the ends.
+[06:20] Cap step 7. Crimp the extension to each wire. Slide the longer shrink tubes over the sleeve with an overlap of about 2 centimeters and shrink them completely.
+[06:33] Cap step 8. Place the two half-shells around the fitting with the cable in the opening and fix them with the two pipe clamps.
+[06:42] That's it, a permanent, pressure-tight connection made with hand tools and without any welding on the pipe. For training and support, contact your BRUGG Pipes team.

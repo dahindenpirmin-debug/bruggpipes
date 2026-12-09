@@ -1,0 +1,17 @@
+# site/calpex/media/install-08.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions, connecting chamber.
+[00:05] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations.
+[00:24] where the chamber is used. Instead of several T-joints close together, direct connection of two single main lines, 20 to 110, with twin branch lines, 20 to 40. Blind end caps for easy network extension later. Suitable for jackets up to 185 millimeters outside diameter. Caution.
+[00:47] Carrier pipe joints of 125 mm and larger are generally not possible. The tools need working space. Check every variant at the planning stage.
+[00:59] The chamber nozzles are stepped. Saw off each nozzle at the step that matches your pipe jacket.
+[01:06] Slide on the shrink sleeve. Push the heat shrink sleeve onto the pipe first, then guide the pipe into the nozzle.
+[01:15] Fit the reduction ring. Where required, insert the two-piece reduction ring between jacket and nozzle.
+[01:23] Connect the carrier pipes. Join the carrier pipes inside the chamber, for example with T-pieces.
+[01:30] Close the lid. Place the flat gasket 29 by 12 millimeters in the flange. Bolt the lid down with M10 by 35 bolts.
+[01:41] Shrink the sleeves. Shrink the sleeve over nozzle and pipe jacket working evenly around the circumference.
+[01:49] finished chamber all nozzle sealed unused nozzle stay closed
+[01:55] Filling and insulation. Filling the chamber and insulating the pipes inside is optional. The decision is the customers. Options. Polystyrene bulk fill, armiflex or tubulate or PUR foam.
+[02:10] Reinforced Concrete Slab Install the reinforced protective slab wherever traffic is to be expected. Compact the sand bedding to 96% standard proctor density. For later access, lift the slab by its lifting loops and restore the fill between chamber and slab properly afterward.
+[02:33] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

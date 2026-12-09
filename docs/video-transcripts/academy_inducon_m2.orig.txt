@@ -1,0 +1,10 @@
+# site/academy/inducon/media/m2.mp4 - ORIGINAL vor der Neuvertonung (automatische Transkription, Whisper small.en; Produktnamen vereinheitlicht). M/F = Stimme.
+
+[00:00] M: Module 2 - Equipment, Consumables and Power
+[00:05] F: The rental equipment is the welding generator, the control cable with the start and stop button, and the coil tools. One generator of 19.8 pounds covers every size. The coil tool is chosen by casing diameter. All three remain BRUGG property and may not be sold or rented on.
+[00:25] M: The generator needs 230 volts at 50 Hz. Its protection class is IP20, so it has no protection against water. Keep it dry and shield it from rain and direct sun, for example with an umbrella.
+[00:41] F: The consumables are the welding band, PTFE tape, crepe tape, and the joint casing itself. Use welding band 20 for casings up to 22 inches, 560 millimeters, and welding band 30 from 24.8 inches, 630 millimeters, up.
+[01:00] M: Power in North America. The welding generator needs 230 volts at 50 Hz and draws about 2 kW. U.S. site generators deliver 60 Hz within specification user U.S.. Inverter generator of at least 5.5 kW plus a static frequency converter
+[01:21] M: that turns 240 volts at 60 hertz into 230 volts at 50 hertz, rated at least 5 kV-tampiers. Running directly on 60 hertz is allowed only after written approval from BRUGG.
+[01:36] F: On site, you also need ordinary tools. A cutter, snips and pliers, a folding rule and markers, Scotch bright pads, cloths and alcohol cleaner, a gas burner with a fire protection mat, and a pressure gauge with leak spray for the final test.
+[01:53] M: That is Module 2. Next. Safety and qualification.
