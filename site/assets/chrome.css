@@ -148,3 +148,7 @@ input[type=text],input[type=number],input[type=email],select{min-height:44px}
 .xp-hs::before{content:"";position:absolute;inset:-9px;border-radius:50%}
 }
 @media (max-width:900px){html .hd.stuck .util a{padding:0}.hd.stuck .tabs3 a{padding-top:0;padding-bottom:0}}
+
+/* pictures with a stated pixel size keep their proportions; the size only reserves the space while the picture loads */
+:where(img[width][height]){height:auto}
+.sysgrid img{width:auto}
