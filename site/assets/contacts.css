@@ -66,3 +66,4 @@
  .tgrid{grid-template-columns:1fr}.tgrid .ccard{grid-template-columns:96px minmax(0,1fr)}.tgrid .cb{padding:0 7px;font-size:13px}.tgrid .cbody{padding:12px}
  .ccard{grid-template-columns:56px minmax(0,1fr);padding:12px;gap:12px}.cres .cav{width:56px;height:66px}}
 @media (max-width:400px){.tgrid .cacts{flex-wrap:wrap}.tgrid .ccard{min-height:196px}}
+.chint{margin:0 0 8px;font-size:14px;color:var(--grey)}

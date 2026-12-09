@@ -9,7 +9,8 @@
 .subnav .wrap{display:flex;gap:28px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.subnav .wrap::-webkit-scrollbar{display:none}
 .subnav a{padding:14px 0 11px;font:600 14.5px Inter,Arial,sans-serif;color:#16181D;text-decoration:none;border-bottom:3px solid transparent}.subnav a:hover{color:#293D91;border-bottom-color:#293D91}
 .subnav span{padding:14px 0 11px;font:700 12.5px Inter,Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#4A5160}
-section[id]{scroll-margin-top:56px}
+/* jump targets clear the compact header and the "On this page" bar, also when the jump starts at the top of the page before the header is compact */
+[id]{scroll-margin-top:120px}
 .site-footer{font:400 14.5px/1.55 Inter,Arial,sans-serif;color:#4A5160;border-top:3px solid #293D91;background:#fff}
 .site-footer .fwrap{max-width:1400px;margin:0 auto;padding:0 32px}
 .site-footer .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:48px;padding:56px 0 48px}
@@ -18,7 +19,7 @@ section[id]{scroll-margin-top:56px}
 .site-footer .group{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;color:#293D91;margin:12px 0 16px}
 .site-footer a{color:#16181D;text-decoration:none}.site-footer a:hover{color:#293D91;text-decoration:underline}
 .site-footer .fcontact{display:flex;flex-direction:column;gap:4px;margin-top:18px;font-weight:600}
-.site-footer h4{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#293D91;margin:6px 0 16px;padding-bottom:10px;border-bottom:1px solid #C9CED8}
+.site-footer h4,.site-footer .fh{font:700 11.5px Inter,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#293D91;margin:6px 0 16px;padding-bottom:10px;border-bottom:1px solid #C9CED8}
 .site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{padding:5px 0}
 .site-footer .fbar{background:#EEF1F8}.site-footer .fbar .fwrap{display:flex;gap:16px 40px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
 .site-footer .fnote{font-size:12.5px;margin:0;max-width:90ch;flex:1 1 420px}
@@ -115,3 +116,71 @@ td i{color:#4A5160}
 @media print{.hd.stuck{position:static;box-shadow:none}}
 .hd.stuck .hrow{flex-direction:row!important;justify-content:space-between}.hd.stuck .hnav{flex:1 1 auto;flex-direction:row!important;justify-content:flex-end;align-items:center}
 @media (max-width:700px){.hd.stuck .hnav{justify-content:flex-start;overflow:hidden}.hd.stuck .tabs3{width:100%;display:flex}}
+
+/* phones: the compact header shows Products, Configurator, Academy and Contact in full; the external CAD / BIM library link stays in the full header and in the footer */
+@media (max-width:700px){.hd.stuck .tabs3 a.ext{display:none}.hd.stuck .tabs3 a{flex:1 1 auto;justify-content:center}}
+@media (max-width:520px){.hd.stuck .hrow{padding-left:12px;padding-right:12px;gap:8px}.hd.stuck .brand img{width:58px}.hd.stuck .tabs3 a{padding:0 6px;letter-spacing:.05em}}
+@media (max-width:380px){.hd.stuck .tabs3 a{padding:0 3px;font-size:11.5px;letter-spacing:.03em}.hd.stuck .hrow{padding-left:10px;padding-right:10px}}
+@media (max-width:340px){.hd.stuck .brand{display:none}}
+
+/* pressure and temperature charts on phones: axis numbers and labels stay readable when the chart is scaled down */
+@media (max-width:700px){.ptc{padding-left:12px;padding-right:12px}.ptc svg{font-size:17px}}
+@media (max-width:480px){.ptc{padding-left:8px;padding-right:8px}.ptc svg{font-size:24px}}
+
+/* cost comparison: the calculation box of the last chart opens to the left, so the page never becomes wider than the window */
+.cost>:last-child .bar .tip.tl{left:auto;right:0}
+@media (max-width:900px){.cost>:nth-child(2n) .bar .tip.tl{left:auto;right:0}}
+
+/* touch screens and narrow windows: every button and standalone link is at least 44 px high (look unchanged with a mouse on wide screens) */
+@media (pointer:coarse),(max-width:900px){
+html .btn,html .dl,html .go,html .cb,html .tgrid .cb,html .seg button,html .h3p{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+html .go,html .cq{display:flex}
+html .docs .dl{display:flex}
+html .rchg{min-height:44px;padding:0 4px}
+html .util a{padding-top:15px;padding-bottom:15px}.tabs3 a{padding-top:14px;padding-bottom:14px}
+.crumb a{display:inline-block;padding:14px 0;margin:-14px 0}
+.rng-all a{padding:14px 0}
+html .ptd summary{padding:14px 0}
+html .cb.li{min-width:44px}
+html #trange{height:44px;margin:-8px 0}
+.site-footer .fcontact a{padding:12px 0}.site-footer .social a:last-child{padding-left:16px;padding-right:16px;margin:0 -16px}
+input[type=text],input[type=number],input[type=email],select{min-height:44px}
+.xp-hs::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+}
+@media (max-width:900px){html .hd.stuck .util a{padding:0}.hd.stuck .tabs3 a{padding-top:0;padding-bottom:0}}
+
+/* pictures with a stated pixel size keep their proportions; the size only reserves the space while the picture loads */
+:where(img[width][height]){height:auto}
+.sysgrid img{width:auto}
+
+@media (max-width:560px){html .tgrid .cb{padding:0 5px}html .tgrid .cacts{gap:4px}}
+
+/* phones and tablets: two-column blocks with their own column widths (BIOFLEX complete system, sizing tool teaser) stack like all others instead of squeezing the text */
+@media (max-width:900px){.wrap.split{grid-template-columns:minmax(0,1fr)!important}}
+
+/* address and phone as plain text beside every quote button, for visitors without a mail program */
+.qline{display:block;margin-top:8px;font:500 14px/1.5 Inter,Arial,sans-serif;color:#4A5160}.qline a{color:#293D91;font-weight:600;white-space:nowrap}
+.hero .qline,.hero .qline a{color:#fff}
+@media (pointer:coarse),(max-width:900px){.qline a,.cta2 a{display:inline-block;padding:14px 0}.mmore summary{padding:14px 0}.qline{margin-top:0}}
+
+/* heading levels in document order: same look as before */
+h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
+
+/* installation: long manual lists fold after the first four; on phones and tablets the three steps come before the videos */
+.mmore{flex:1 0 100%}.mmore summary{cursor:pointer;display:inline-block;font:700 14px Inter,Arial,sans-serif;color:#293D91;text-decoration:underline;padding:12px 0;list-style:none}.mmore summary::-webkit-details-marker{display:none}.mmore[open] summary{display:none}.mmore .mlinks{margin-top:0}
+.tab em{white-space:nowrap}
+@media (max-width:900px){#installation>.wrap{display:flex;flex-direction:column}#installation .steps{order:1;margin-top:26px}#installation .inst{order:2;margin-top:34px}#installation .train{order:3}}
+
+/* phones: Menu button in the full header; the tabs open below it as a list that also holds the CAD / BIM library link */
+.mbtn{display:none}
+@media (max-width:700px){
+.hd .hrow{position:relative}
+.hd .mbtn{display:inline-flex;align-items:center;gap:10px;position:absolute;top:16px;right:24px;min-height:44px;padding:0 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;font:700 14.5px "Roboto Condensed",Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hd.open .mbtn{background:#293D91;color:#fff}.mbtn:focus-visible{outline:3px solid #293D91;outline-offset:2px}
+.mbars{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.hd:not(.open):not(.stuck) .tabs3{display:none}
+.hd:not(.stuck) .hnav{gap:0}.hd:not(.stuck) .util{padding-bottom:4px}
+.hd.open:not(.stuck) .tabs3{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:4px 0 14px}
+.hd.open:not(.stuck) .tabs3 a{flex:none;text-align:left;padding:15px 16px;font-size:15px}
+.hd.stuck .mbtn{display:none}
+}

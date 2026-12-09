@@ -74,7 +74,7 @@ CONTACT='https://www.bruggpipes.com/us/contact/'
 def chrome_head(root,active):
     main=[('Products',root,'products',0),('Configurator',root+'configurator/','configurator',0),('Academy',root+'academy/','academy',0),('CAD / BIM library',CAD,None,1),('Contact',root+'contact/','contact',0)]
     t=''.join(f'<a href="{h}"'+(' class="ext" target="_blank" rel="noopener"' if x else (' class="on" aria-current="page"' if k==active else ''))+f'>{l}</a>' for l,h,k,x in main)
-    return f'<div class="hnav"><nav class="util" aria-label="Contact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener">bruggpipes.com</a></nav><nav class="tabs3" aria-label="Main">{t}</nav></div></div></div>'
+    return f'<button type="button" class="mbtn" aria-expanded="false" aria-controls="mainnav"><span class="mbars" aria-hidden="true"></span><span class="mtxt">Menu</span></button><div class="hnav"><nav class="util" aria-label="Contact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener">bruggpipes.com</a></nav><nav class="tabs3" id="mainnav" aria-label="Main">{t}</nav></div></div></div>'
 def subnav(tabs):
     a=[(l,h) for l,h in tabs if h.startswith('#')]
     return ('<nav class="subnav" aria-label="On this page"><div class="wrap"><span>On this page</span>'+''.join(f'<a href="{h}">{l}</a>' for l,h in a)+'</div></nav>') if a else ''
@@ -86,12 +86,12 @@ def footer(root,note):
     return f'''<footer class="site-footer"><div class="fwrap"><div class="fgrid">
 <div class="fbrand"><a href="{root}"><img src="/media/logo.png" alt="BRUGG Pipes" width="150"></a><p class="group">A BRUGG GROUP COMPANY</p><p>Flexible and pre-insulated pipe systems for North America.</p>
 <p class="fcontact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/"{x}>bruggpipes.com</a></p></div>
-<nav aria-label="Products"><h4>Products</h4><ul>{prods}</ul></nav>
-<nav aria-label="Tools and training"><h4>Tools and training</h4><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173"{x}>CAD / BIM library</a></li></ul></nav>
-<nav aria-label="Company"><h4>Company</h4><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
+<nav aria-label="Products"><h2 class="fh">Products</h2><ul>{prods}</ul></nav>
+<nav aria-label="Tools and training"><h2 class="fh">Tools and training</h2><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173"{x}>CAD / BIM library</a></li></ul></nav>
+<nav aria-label="Company"><h2 class="fh">Company</h2><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
 </div></div><div class="fbar"><div class="fwrap"><p class="fnote">{note}</p>{SOCIAL}</div></div></footer>'''
 def headtags(title,desc):
-    return f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="BRUGG Pipes North America"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://bruggpipes-us.netlify.app/media/og.jpg"><link rel="stylesheet" href="/assets/chrome.css">'
+    return f'<link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="/favicon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="BRUGG Pipes North America"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="https://bruggpipes-us.netlify.app/media/og.jpg"><link rel="stylesheet" href="/assets/chrome.css"><noscript><style>.mbtn{{display:none!important}}.tabs3{{display:flex!important}}</style></noscript>'
 RANGE_CSS="""<style>
 details.rng{border-top:1px solid var(--line,#C9CED8);margin:0}details.rng:last-of-type{border-bottom:1px solid var(--line,#C9CED8)}
 details.rng>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 4px;font:700 19px/1.3 var(--body,Inter),sans-serif;color:var(--ink,#16181D)}
@@ -129,7 +129,9 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     f=re.search(r'<footer.*?</footer>',h,re.S).group(0); note=re.findall(r'<p>(.*?)</p>',f,re.S)[-1]
     h=h.replace(f,footer(root,note))
     h=re.sub(r'<link rel="icon"[^>]*>','',h)
-    return h.replace('</head>',headtags(title,desc)+'</head>',1)
+    # search engines and link previews show this line; same text as the og:description that was already there
+    md='' if '<meta name="description"' in h else f'<meta name="description" content="{e(desc)}">'
+    return h.replace('</head>',md+headtags(title,desc)+'</head>',1)
 def page(title,root,tabs,body,footline,desc):
     active='configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else ('contact' if title.startswith('Contact') else 'products'))
     body=body.replace('</header>','</header>\n'+subnav(tabs),1)
@@ -215,7 +217,7 @@ def explorer(h,slug):
         lis+=f'<li data-i="{n}"><button type="button"><span class="n">{n}</span><span><b>{e(t)}</b><span class="short">{e(line)}</span>'+(f'<span class="more"><span><dl>{dl}</dl></span></span>' if dl else '')+'</span></button></li>'
     rest=''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a,b in rows if html.unescape(re.sub(r'<[^>]+>','',a)).strip() not in used)
     out=sec.replace(im.group(0),'<div class="xp-stage">'+re.search(r'<img [^>]*>',im.group(0)).group(0)+spots+'</div>',1)
-    out=out.replace(tb.group(0),f'<ul class="xp-parts">{lis}</ul>'+(f'<h3 class="xp-h">Operating data</h3><table class="kv">{rest}</table>' if rest else ''),1)
+    out=out.replace(tb.group(0),f'<ul class="xp-parts">{lis}</ul>'+(f'<h2 class="xp-h">Operating data</h2><table class="kv">{rest}</table>' if rest else ''),1)
     out=re.sub(r'\s*<ol class="legend">.*?</ol>','',out,count=1,flags=re.S)
     wide=' wide' if slug in XP_WIDE else ''   # landscape pictures get a wider picture column
     out=out.replace('<div class="two">','<p class="xp-hint">Move the pointer over a number or a line, or tap it, to see what each part is.</p><div class="two xp'+wide+'">',1)
@@ -332,29 +334,41 @@ PT={
 def pt_section(h,slug):
     P=PT.get(slug)
     if not P or '<section id="range"' not in h: return h
-    W,H,L,R,T,B=760,360,56,20,16,44; (x0,x1),(y0,y1)=P['x'],P['y']
-    X=lambda v:L+(v-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(v-y0)/(y1-y0)*(H-T-B)
-    g=''
-    ystep=50 if y1<=200 else 100
-    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>'
-    xstep=20 if x1-x0<=180 else 40
-    v=(x0//xstep+1)*xstep
-    while v<=x1:
-        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+18}" text-anchor="middle">{v}</text>'; v+=xstep
-    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T+2}" font-weight="700">psi</text>'
-    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+16:.1f}" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+    W,H,L,R,T,B=760,390,56,20,30,60
+    c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
+    def chart(metric):
+        fx=(lambda v:(v-32)/1.8) if metric else (lambda v:v); fy=(lambda v:v/14.5038) if metric else (lambda v:v)
+        x0,x1=fx(P['x'][0]),fx(P['x'][1]); y0,y1=fy(P['y'][0]),fy(P['y'][1])
+        X=lambda v:L+(fx(v)-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(fy(v)-y0)/(y1-y0)*(H-T-B)
+        XX=lambda t:L+(t-x0)/(x1-x0)*(W-L-R); YY=lambda t:H-B-(t-y0)/(y1-y0)*(H-T-B)
+        g=''
+        if metric: ystep=2 if y1<=13 else 5; xstep=10 if x1-x0<=100 else 20
+        else: ystep=50 if y1<=200 else 100; xstep=20 if x1-x0<=180 else 40
+        v=0
+        while v<=y1+1e-9:
+            g+=f'<line x1="{L}" x2="{W-R}" y1="{YY(v):.1f}" y2="{YY(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{YY(v):.1f}" text-anchor="end" dominant-baseline="central">{v}</text>'; v+=ystep
+        v=(int(x0)//xstep+1)*xstep
+        while v<=x1+1e-9:
+            g+=f'<line x1="{XX(v):.1f}" x2="{XX(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{XX(v):.1f}" y="{H-B+8}" text-anchor="middle" dominant-baseline="hanging">{v}</text>'; v+=xstep
+        ux,uy=('°C','bar') if metric else ('°F','psi')
+        val=(lambda a,b:f'{b/14.5038:.1f} bar at {(a-32)/1.8:.0f} °C') if metric else (lambda a,b:f'{b} psi at {a:g} °F')
+        g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, {ux}</text><text x="{L-44}" y="{T-9}" font-weight="700">{uy}</text>'
+        if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+6:.1f}" dominant-baseline="hanging" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+        for name,col,pts,short in P['series']:
+            g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
+            for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {val(a,b)}</title></circle>'
+            for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {val(a,b)}, {e(t)}</title></circle>'
+        lbl='bar over temperature in degrees Celsius' if metric else 'psi over temperature in degrees Fahrenheit'
+        return f'<svg class="ptsvg" data-u="{"m" if metric else "i"}"{" hidden" if metric else ""} viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in {lbl}. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg>'
     leg='';rows=''
     for name,col,pts,short in P['series']:
-        g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
-        for a,b in pts: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="{col}" stroke="#fff" stroke-width="2"><title>{e(name)}: {b} psi at {a:g} °F</title></circle>'
-        for a,b,t in short: g+=f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="5.5" fill="#fff" stroke="{col}" stroke-width="3"><title>{e(name)}: {b} psi at {a:g} °F, {e(t)}</title></circle>'
         leg+=f'<span><i style="background:{col}"></i>{e(name)}</span>'
-        c2=lambda f:round((f-32)/1.8); b2=lambda q:f'{q/14.5038:.1f}'
         rows+=''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>{"Continuous" if not (slug=="armopex" and a>185) else "Peak conditions"}</td></tr>' for a,b in pts)+''.join(f'<tr><td>{e(name)}</td><td>{a:g} °F ({c2(a)} °C)</td><td>{b} psi ({b2(b)} bar)</td><td>Short term, {e(t)}</td></tr>' for a,b,t in short)
+    sw='<div class="ptsw" role="group" aria-label="Chart units" hidden><button type="button" class="tm on" data-u="i" aria-pressed="true">°F · psi</button><button type="button" class="tm" data-u="m" aria-pressed="false">°C · bar</button></div>'
     sec=(f'<section id="limits" class="tinted"><div class="wrap"><p class="eyebrow">Pressure and temperature</p><h2>{e(P["h"])}</h2><p class="lead">{e(P["lead"])}</p>'
-         f'<div class="ptc"><div class="ptleg">{leg}</div><svg viewBox="0 0 {W} {H}" role="img" aria-label="Chart of permitted pressure in psi over temperature in degrees Fahrenheit. The values are in the table below." font-family="Inter,Arial,sans-serif" font-size="12" fill="#4A5160">{g}</svg></div>'
-         f'<details class="ptd"><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
-         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}</style></section>\n')
+         f'<div class="ptc"><div class="pthead"><div class="ptleg">{leg}</div>{sw}</div>{chart(False)}{chart(True)}</div>'
+         f'<details class="ptd" open><summary>All values as a table, with °C and bar</summary><div class="scroll"><table class="kv ptt"><tr><th>Series</th><th>Temperature</th><th>Pressure</th><th>Condition</th></tr>{rows}</table></div></details><p class="fine">{e(P["note"])}</p></div>'
+         '<style>.ptc{background:#fff;padding:18px 20px 10px;margin-top:22px;border-top:4px solid #293D91}.ptc svg{display:block;width:100%;height:auto}.ptleg{display:flex;flex-wrap:wrap;gap:6px 22px;font:600 13.5px Inter,Arial,sans-serif;margin-bottom:8px}.ptleg i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:8px}.ptd{margin-top:14px}.ptd summary{cursor:pointer;font:700 14px Inter,Arial,sans-serif;color:#293D91;padding:8px 0}.ptt{width:100%;background:#fff}.ptt th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#4A5160;padding:8px 10px;border-bottom:2px solid #16181D}.ptt td{padding:7px 10px;width:auto!important;font-weight:500!important;color:#16181D!important;border-bottom:1px solid #C9CED8}.scroll{overflow-x:auto}.pthead{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;margin-bottom:8px}.ptsw{display:inline-flex}.ptsw[hidden],.ptsvg[hidden]{display:none}.ptsw .tm{font:700 13.5px Inter,Arial,sans-serif;padding:8px 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;cursor:pointer}.ptsw .tm+.tm{border-left:0}.ptsw .tm.on{background:#293D91;color:#fff}.ptsw .tm:focus-visible{outline:3px solid #293D91;outline-offset:2px}</style><script src="/assets/chart.js" defer></script></section>\n')
     return h.replace('<section id="range"',sec+'<section id="range"',1)
 
 # ---------- hero actions, delivery / service life / support block (values from BRUGG documents and bruggpipes.com) ----------
@@ -371,10 +385,24 @@ SUPPORT={
  'secon-x':{'ship':['1,000 ft (305 m) and more in one piece, no joints in the ground','Lengths and transport are planned with your order'],'life':[]},
  'flexwell-hl':{'ship':['Factory lengths up to 3,000 ft (914 m) in one piece','Lengths and transport are planned with your order'],'life':[]},
  'bioflex':{'ship':['Delivered in coils, one continuous pipe per heating circuit','Brackets and connection parts as a package from the sizing tool'],'life':['Carrier pipe in AISI 316L stainless steel (1.4404), no welds inside the digester']}}
+def install_tweaks(h,slug):
+    """installation section: file size beside the video length, long manual lists fold after four, cost chart titles one heading level up"""
+    def size(m):
+        f=SITE+m.group(1)
+        return m.group(0) if not os.path.isfile(f) else m.group(0)[:-5]+f' · {os.path.getsize(f)/1048576:.1f} MB</em>'
+    h=re.sub(r'data-src="([^"]+\.mp4)"[^>]*>(?:(?!</button>).)*?<em>[^<]*</em>',size,h,flags=re.S)
+    def fold(m):
+        a=re.findall(r'<a .*?</a>',m.group(2),re.S)
+        if len(a)<=4: return m.group(0)
+        return m.group(1)+''.join(a[:4])+f'<details class="mmore"><summary>Show all {len(a)} manuals</summary><div class="mlinks">'+''.join(a[4:])+'</div></details></div>'
+    h=re.sub(r'(<div class="mlinks">)((?:\s*<a .*?</a>)+)\s*</div>',fold,h,flags=re.S)
+    h=re.sub(r'(<div class="pair[^"]*">\s*)<h4>(.*?)</h4>',r'\1<h3>\2</h3>',h,flags=re.S)
+    return h
 def quote_href(name):
     from urllib.parse import quote
     body=f"Project name:\nLocation (city, state or province):\nSystem: {name}\nService or medium:\nSupply / return temperature:\nOperating pressure:\nPipe sizes and lengths:\nRequired on site by:\n\nCompany:\nName:\nPhone:\n"
     return 'mailto:sales.bpna@brugg.com?subject='+quote(f'Quote request: {name}')+'&amp;body='+quote(body)
+QLINE='<span class="qline">or <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a> · <a href="tel:+18159277355">+1 815 927 7355</a></span>'
 def support(h,slug):
     S=SUPPORT.get(slug); G=GROUPS.get(slug) or {}
     if not S: return h
@@ -390,7 +418,7 @@ def support(h,slug):
     sec=('<section id="support"><div class="wrap"><p class="eyebrow">Delivery, service life and support</p><h2>What you can plan with.</h2><div class="sup">'
       f'<div><h3>How it ships</h3><ul>{li(S["ship"])}<li>Lead time and freight are stated in your quote</li></ul></div>'
       f'<div><h3>Service life and warranty</h3><ul>{li(S["life"])}<li>{e(WARR)}</li></ul></div>'
-      f'<div><h3>Training and support</h3><ul><li>BRUGG Pipes trains your crew on site or live online</li><li>Videos and manuals at any time in the <a href="/academy/?product={slug}#installation">Academy</a></li><li>Sizing, routing and questions: <a href="tel:+18159277355">+1 815 927 7355</a>, <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a></li></ul><p><a class="btn solid" href="{q}">Request a quote</a></p></div>'
+      f'<div><h3>Training and support</h3><ul><li>BRUGG Pipes trains your crew on site or live online. <a href="/contact/#{slug}">Find your contact</a></li><li>Videos and manuals at any time in the <a href="/academy/?product={slug}#installation">Academy</a></li><li>Sizing, routing and questions: <a href="tel:+18159277355">+1 815 927 7355</a>, <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a></li></ul><p><a class="btn solid" href="{q}">Request a quote</a>{QLINE}</p></div>'
       '</div></div><style>.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.sup>div{border-top:4px solid var(--blue);background:var(--tint,#EEF1F8);padding:20px 22px 22px}.sup h3{font:700 18px var(--body);margin:0 0 10px}.sup ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.sup li{margin:0 0 7px}.sup p{margin:16px 0 0}@media (max-width:900px){.sup{grid-template-columns:1fr}}</style></section>\n')
     k=h.find('<section id="documents"')
     return h[:k]+sec+h[k:] if k>-1 else h
@@ -407,9 +435,16 @@ def slim_hero(h,slug):
     desc=re.split(r'\s[–-]\s',t,maxsplit=1)[1] if re.search(r'\s[–-]\s',t) else (G.get('tagline') or t)
     btns=re.findall(r'<a [^>]*>.*?</a>',cta.group(1),re.S)
     q=[x for x in btns if 'Request a quote' in x]; rest=[x.replace('btn solid','btn') for x in btns if 'Request a quote' not in x]
-    btns=[x.replace('class="btn"','class="btn solid"') for x in q]+rest
-    new=(f'<div class="hero-s"><div>{ey.group(0) if ey else ""}<h1>{e(name)}</h1><p class="sub">{e(html.unescape(desc))}</p></div><div class="cta">{"".join(btns)}</div></div></div>'
-         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:10px 16px;font-size:14.5px}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}}</style>')
+    lab=lambda x:re.sub(r'<[^>]+>','',x).strip()
+    dlb=[x for x in rest if lab(x)=='Downloads']; spec=[x for x in rest if lab(x)=='Get the spec']; other=[x for x in rest if x not in dlb and x not in spec]
+    if slug in ('secon-x','flexwell-hl'): third=[f'<a class="btn" href="/contact/#{slug}">Find your distributor</a>']; more=other+spec
+    elif spec: third=spec; more=other
+    else: third=other[:1]; more=other[1:]
+    btns=[x.replace('class="btn"','class="btn solid"') for x in q]+third+dlb
+    more=''.join(x.replace('class="btn"','') for x in more)
+    extra=(QLINE if q else '')+(f'<span class="cta2">{more}</span>' if more else '')
+    new=(f'<div class="hero-s"><div>{ey.group(0) if ey else ""}<h1>{e(name)}</h1><p class="sub">{e(html.unescape(desc))}</p></div><div class="cta">{"".join(btns)}{extra}</div></div></div>'
+         '<style>.hero-s{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:26px 0 22px}.hero-s h1{font-size:clamp(34px,4.4vw,56px);margin:4px 0 6px;color:var(--blue)}.hero-s .sub{margin:0;font-size:18px;max-width:52ch}.hero-s .cta{margin:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:520px}.hero-s .cta .btn{padding:10px 16px;font-size:14.5px}#system.first{padding-top:26px}#system.first>.wrap>.eyebrow,#system.first>.wrap>h2,#system.first>.wrap>.lead{display:none}.band.after{margin-top:0}.hero-s .cta .qline,.hero-s .cta .cta2{flex:1 0 100%;text-align:right}.cta2{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:flex-end;font:600 14px var(--body)}.cta2 a{color:var(--blue)}@media (max-width:900px){.hero-s{grid-template-columns:1fr;align-items:start}.hero-s .cta{justify-content:flex-start}.hero-s .cta .qline,.hero-s .cta .cta2{text-align:left;justify-content:flex-start}}</style>')
     band=h[b:hd] if 0<b<hd else ''
     h=h[:i]+new+h[hd:]
     m=re.search(r'<section id="system".*?</section>',h,re.S)
@@ -447,10 +482,10 @@ CFGPIC='<svg viewBox="0 0 300 190" role="img" aria-label="Route with boiler room
 CARDGRP.append('dhs'); cards.append('<article class="card tool"><a class="pic" href="configurator/" tabindex="-1" aria-hidden="true">'+CFGPIC+'</a><div class="txt"><span class="tag">Tool</span><h3><a href="configurator/">Configurator</a></h3><p class="line">Size your line in five steps, in imperial or metric units.</p><ul class="facts"><li><span>Units</span><b>Imperial or metric</b></li><li><span>Result</span><b>Sizes, fittings, trucks</b></li><li><span>Output</span><b>PDF and email draft</b></li><li><span>Steps</span><b>Five, guided</b></li></ul></div><div class="foot"><a class="go" href="configurator/">Open the configurator</a><p class="more"><a href="bioflex/sizing.html">BIOFLEX sizing tool</a><a href="academy/">Academy</a></p></div></article>')
 HERO2=os.environ.get('HERO2','1')=='1'   # set HERO2=0 for the old text-only hero
 body=(f'''<div class="hero3" id="hero3"><div class="s s1"></div><div class="s s2"></div><div class="s s3"></div><div class="s s4"></div><div class="s s5"></div><div class="wrap intro"><p class="eyebrow">BRUGG Pipes North America</p><h1>Flexible pipe systems for heating, cooling, biogas and fuel.</h1>
-<p class="sub">Pick your service or fuel and see which system fits. Or let the configurator size your line.</p><div class="cta"><a class="btn solid" href="#finder">Find your system</a><a class="btn" href="configurator/">Open the configurator</a></div></div><button type="button" class="h3p" id="h3p" aria-label="Pause background pictures" aria-pressed="false">II</button><style>.hero3{{position:relative;overflow:hidden;background:#16224f url(media/bg-1.jpg) center/cover;color:#fff;isolation:isolate}}.hero3 .s{{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;z-index:-2;animation:h3f 35s linear infinite,h3z 35s ease-in-out infinite;will-change:opacity,transform}}.hero3:after{{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,27,66,.9) 0,rgba(18,27,66,.72) 42%,rgba(18,27,66,.18) 100%)}}@keyframes h3f{{0%{{opacity:0}}3.5%{{opacity:1}}20.0%{{opacity:1}}23.5%{{opacity:0}}100%{{opacity:0}}}}@keyframes h3z{{0%{{transform:scale(1.03)}}23.5%{{transform:scale(1.15) translate(-1.6%,-1%)}}100%{{transform:scale(1.15) translate(-1.6%,-1%)}}}}@keyframes h3y{{0%{{transform:scale(1.15) translate(1.6%,1%)}}23.5%{{transform:scale(1.03)}}100%{{transform:scale(1.03)}}}}.hero3 .s1{{background-image:url(media/bg-1.jpg)}}.hero3 .s1,.h3cap .c1{{animation-delay:-1s}}.hero3 .s2{{background-image:url(media/bg-2.jpg)}}.hero3 .s2,.h3cap .c2{{animation-delay:6s}}.hero3 .s3{{background-image:url(media/bg-3.jpg)}}.hero3 .s3,.h3cap .c3{{animation-delay:13s}}.hero3 .s4{{background-image:url(media/bg-4.jpg)}}.hero3 .s4,.h3cap .c4{{animation-delay:20s}}.hero3 .s5{{background-image:url(media/bg-5.jpg)}}.hero3 .s5,.h3cap .c5{{animation-delay:27s}}.hero3 .s2,.hero3 .s4{{animation-name:h3f,h3y}}.hero3 .wrap{{padding-top:78px;padding-bottom:96px;position:relative}}.hero3 .eyebrow{{color:#fff;opacity:.85}}.hero3 h1{{color:#fff;max-width:19ch;font-size:clamp(32px,4.2vw,54px);text-shadow:0 2px 18px rgba(0,0,0,.35)}}.hero3 .wrap .sub{{color:#fff!important;max-width:46ch;opacity:1;font-size:18px;text-shadow:0 1px 10px rgba(0,0,0,.4)}}.hero3{{display:flex;align-items:center;min-height:clamp(430px,64vh,640px)}}.hero3>.wrap{{width:100%}}.hero3 .btn{{border-color:#fff;color:#fff}}.hero3 .btn.solid{{background:#fff;color:var(--blue)}}.hero3 .btn:hover{{background:#fff;color:var(--blue)}}.h3cap span{{position:absolute;right:46px;bottom:0;white-space:nowrap;background:var(--blue);color:#fff;font:500 13px var(--body);padding:10px 16px;opacity:0;animation:h3f 35s linear infinite}}.h3cap b{{font-weight:700;margin-right:10px;letter-spacing:.04em}}.h3p{{position:absolute;right:0;bottom:0;width:46px;height:38px;border:0;background:#16181D;color:#fff;font:700 12px var(--body);cursor:pointer}}.h3p:focus-visible{{outline:2px solid #fff;outline-offset:-4px}}.hero3.paused .s,.hero3.paused .h3cap span{{animation-play-state:paused}}@media (max-width:700px){{.hero3 .wrap{{padding-top:44px;padding-bottom:84px}}.hero3:after{{background:rgba(18,27,66,.74)}}.h3cap span{{font-size:12px;padding:10px 12px}}}}@media (prefers-reduced-motion:reduce){{.hero3 .s,.h3cap span{{animation:none}}.hero3 .s1,.h3cap .c1{{opacity:1}}.h3p{{display:none}}}}</style><div class="h3cap" aria-hidden="true"><span class="c1"><b>SECON-X and FLEXWELL-HL</b>Retail fuel station</span><span class="c2"><b>ARMOPEX</b>District heating trench</span><span class="c3"><b>CASAFLEX</b>Laid from the coil in one length</span><span class="c4"><b>SECON-X</b>Fuel lines to the dispenser sumps</span><span class="c5"><b>PREMANT</b>Pre-insulated steel pipe on site</span><div>''' if HERO2 else '''<div class="wrap intro"><p class="eyebrow">North America</p><h1>District Heating and Cooling Solutions</h1>
+<p class="sub">Pick your service or fuel and see which system fits. Or let the configurator size your line.</p><div class="cta"><a class="btn solid" href="#finder">Find your system</a><a class="btn" href="configurator/">Open the configurator</a></div></div><button type="button" class="h3p" id="h3p" aria-label="Pause background pictures" aria-pressed="false">II</button><style>.hero3{{position:relative;overflow:hidden;background:#16224f url(media/bg-1.jpg) center/cover;color:#fff;isolation:isolate}}.hero3 .s{{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;z-index:-2;animation:h3f 35s linear infinite,h3z 35s ease-in-out infinite;will-change:opacity,transform}}.hero3:after{{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(18,27,66,.9) 0,rgba(18,27,66,.72) 42%,rgba(18,27,66,.18) 100%)}}@keyframes h3f{{0%{{opacity:0}}3.5%{{opacity:1}}20.0%{{opacity:1}}23.5%{{opacity:0}}100%{{opacity:0}}}}@keyframes h3z{{0%{{transform:scale(1.03)}}23.5%{{transform:scale(1.15) translate(-1.6%,-1%)}}100%{{transform:scale(1.15) translate(-1.6%,-1%)}}}}@keyframes h3y{{0%{{transform:scale(1.15) translate(1.6%,1%)}}23.5%{{transform:scale(1.03)}}100%{{transform:scale(1.03)}}}}.hero3{{background-image:image-set(url(media/bg-1.webp) type("image/webp"),url(media/bg-1.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3{{background-image:image-set(url(media/bg-1-960.webp) type("image/webp"),url(media/bg-1.jpg) type("image/jpeg"))}}}}.hero3 .s1{{background-image:url(media/bg-1.jpg)}}.hero3 .s1{{background-image:image-set(url(media/bg-1.webp) type("image/webp"),url(media/bg-1.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3 .s1{{background-image:image-set(url(media/bg-1-960.webp) type("image/webp"),url(media/bg-1.jpg) type("image/jpeg"))}}}}.hero3 .s1,.h3cap .c1{{animation-delay:-1s}}.hero3 .s2{{background-image:url(media/bg-2.jpg)}}.hero3 .s2{{background-image:image-set(url(media/bg-2.webp) type("image/webp"),url(media/bg-2.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3 .s2{{background-image:image-set(url(media/bg-2-960.webp) type("image/webp"),url(media/bg-2.jpg) type("image/jpeg"))}}}}.hero3 .s2,.h3cap .c2{{animation-delay:6s}}.hero3 .s3{{background-image:url(media/bg-3.jpg)}}.hero3 .s3{{background-image:image-set(url(media/bg-3.webp) type("image/webp"),url(media/bg-3.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3 .s3{{background-image:image-set(url(media/bg-3-960.webp) type("image/webp"),url(media/bg-3.jpg) type("image/jpeg"))}}}}.hero3 .s3,.h3cap .c3{{animation-delay:13s}}.hero3 .s4{{background-image:url(media/bg-4.jpg)}}.hero3 .s4{{background-image:image-set(url(media/bg-4.webp) type("image/webp"),url(media/bg-4.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3 .s4{{background-image:image-set(url(media/bg-4-960.webp) type("image/webp"),url(media/bg-4.jpg) type("image/jpeg"))}}}}.hero3 .s4,.h3cap .c4{{animation-delay:20s}}.hero3 .s5{{background-image:url(media/bg-5.jpg)}}.hero3 .s5{{background-image:image-set(url(media/bg-5.webp) type("image/webp"),url(media/bg-5.jpg) type("image/jpeg"))}}@media (max-width:700px){{.hero3 .s5{{background-image:image-set(url(media/bg-5-960.webp) type("image/webp"),url(media/bg-5.jpg) type("image/jpeg"))}}}}.hero3 .s5,.h3cap .c5{{animation-delay:27s}}.hero3 .s2,.hero3 .s4{{animation-name:h3f,h3y}}.hero3 .wrap{{padding-top:78px;padding-bottom:96px;position:relative}}.hero3 .eyebrow{{color:#fff;opacity:.85}}.hero3 h1{{color:#fff;max-width:19ch;font-size:clamp(32px,4.2vw,54px);text-shadow:0 2px 18px rgba(0,0,0,.35)}}.hero3 .wrap .sub{{color:#fff!important;max-width:46ch;opacity:1;font-size:18px;text-shadow:0 1px 10px rgba(0,0,0,.4)}}.hero3{{display:flex;align-items:center;min-height:clamp(430px,64vh,640px)}}.hero3>.wrap{{width:100%}}.hero3 .btn{{border-color:#fff;color:#fff}}.hero3 .btn.solid{{background:#fff;color:var(--blue)}}.hero3 .btn:hover{{background:#fff;color:var(--blue)}}.h3cap span{{position:absolute;right:46px;bottom:0;white-space:nowrap;background:var(--blue);color:#fff;font:500 13px var(--body);padding:10px 16px;opacity:0;animation:h3f 35s linear infinite}}.h3cap b{{font-weight:700;margin-right:10px;letter-spacing:.04em}}.h3p{{position:absolute;right:0;bottom:0;width:46px;height:38px;border:0;background:#16181D;color:#fff;font:700 12px var(--body);cursor:pointer}}.h3p:focus-visible{{outline:2px solid #fff;outline-offset:-4px}}.hero3.paused .s,.hero3.paused .h3cap span{{animation-play-state:paused}}@media (max-width:700px){{.hero3 .wrap{{padding-top:44px;padding-bottom:84px}}.hero3:after{{background:rgba(18,27,66,.74)}}.h3cap span{{font-size:12px;padding:10px 12px}}}}@media (prefers-reduced-motion:reduce){{.hero3 .s,.h3cap span{{animation:none}}.hero3 .s1,.h3cap .c1{{opacity:1}}.h3p{{display:none}}}}</style><div class="h3cap" aria-hidden="true"><span class="c1"><b>SECON-X and FLEXWELL-HL</b>Retail fuel station</span><span class="c2"><b>ARMOPEX</b>District heating trench</span><span class="c3"><b>CASAFLEX</b>Laid from the coil in one length</span><span class="c4"><b>SECON-X</b>Fuel lines to the dispenser sumps</span><span class="c5"><b>PREMANT</b>Pre-insulated steel pipe on site</span><div>''' if HERO2 else '''<div class="wrap intro"><p class="eyebrow">North America</p><h1>District Heating and Cooling Solutions</h1>
 <p class="sub">Pre-insulated pipe systems for North America. Pick a product to open its page with data, videos and documents, or let the configurator size your line.</p><div class="cta"><a class="btn solid" href="configurator/">Open the configurator</a><a class="btn" href="https://www.bruggpipes.com/us/contact/" target="_blank" rel="noopener">Talk to sales</a>''')+f'''</div></div></header>
 <main>
-{'<div class="viewsw-wrap"><div class="viewsw" id="viewsw" role="tablist" aria-label="View"><button type="button" role="tab" data-v="finder" aria-selected="true" class="on">Find by service or fuel</button><button type="button" role="tab" data-v="products" aria-selected="false">All products</button></div></div><style>.viewsw-wrap{display:none;justify-content:center;padding:12px 16px;background:rgba(238,241,248,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}#finder,#products{scroll-margin-top:70px}.viewsw-wrap.js{display:flex}.viewsw-wrap.p{background:#fff}.viewsw{display:inline-flex;border:1.5px solid var(--blue);background:#fff}.viewsw button{font:700 14.5px var(--body);padding:12px 22px;border:0;background:none;color:var(--blue);cursor:pointer}.viewsw button.on{background:var(--blue);color:#fff}.viewsw button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}section[hidden]{display:none!important}@media (max-width:480px){.viewsw button{padding:11px 12px;font-size:13.5px}}</style>' if SHOW_FINDER else ''}{finder_html() if SHOW_FINDER else ''}<section id="products"><div class="wrap"><p class="eyebrow">Products</p><h2>Pipe systems for energy, biogas and fuel.</h2><h3 class="pgh" id="dhs">Heating and cooling</h3><div class="grid">{''.join(c for c,g in zip(cards,CARDGRP) if g=='dhs')}</div><h3 class="pgh" id="ins">Fuel and industry</h3><div class="grid">{''.join(c for c,g in zip(cards,CARDGRP) if g=='ins')}</div><style>.pgh{{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}}#products h2+.pgh{{margin-top:18px}}</style></div></section>
+{'<div class="viewsw-wrap"><div class="viewsw" id="viewsw" role="tablist" aria-label="View"><button type="button" role="tab" data-v="finder" aria-selected="true" class="on">Find by service or fuel</button><button type="button" role="tab" data-v="products" aria-selected="false">All products</button></div></div><style>.viewsw-wrap{display:none;justify-content:center;padding:12px 16px;background:rgba(238,241,248,.94);position:sticky;top:0;z-index:20;backdrop-filter:blur(6px)}#finder,#products{scroll-margin-top:150px}.viewsw-wrap.js{display:flex}.viewsw-wrap.p{background:#fff}.viewsw{display:inline-flex;border:1.5px solid var(--blue);background:#fff}.viewsw button{font:700 14.5px var(--body);padding:12px 22px;border:0;background:none;color:var(--blue);cursor:pointer}.viewsw button.on{background:var(--blue);color:#fff}.viewsw button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}section[hidden]{display:none!important}@media (max-width:480px){.viewsw button{padding:11px 12px;font-size:13.5px}}</style>' if SHOW_FINDER else ''}{finder_html() if SHOW_FINDER else ''}<section id="products"><div class="wrap"><p class="eyebrow">Products</p><h2>Pipe systems for energy, biogas and fuel.</h2><h3 class="pgh" id="dhs">Heating and cooling</h3><div class="grid">{''.join(c for c,g in zip(cards,CARDGRP) if g=='dhs')}</div><h3 class="pgh" id="ins">Fuel and industry</h3><div class="grid">{''.join(c for c,g in zip(cards,CARDGRP) if g=='ins')}</div><style>.pgh{{font:700 13px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:34px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}}#products h2+.pgh{{margin-top:18px}}</style></div></section>
 <section id="cad"><div class="wrap split cadrow"><div><p class="eyebrow">3D CAD and BIM</p><h2>Models for your drawings, straight from the BRUGG Pipes BIM library.</h2><p class="lead">3D CAD models and BIM objects of BRUGG Pipes products for download in your CAD format. The library opens in English in a new tab; a free account with your business email is required.</p></div><div><a class="btn solid" href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173" target="_blank" rel="noopener">Open the CAD / BIM library</a></div></div></section>'''
 open(f'{SITE}/index.html','w',encoding='utf-8').write(page('BRUGG Pipes North America: Product Overview','',[t for t in ([('Find your system','#finder')] if SHOW_FINDER else [])+[('Products','#products'),('Configurator','configurator/'),('Academy','academy/'),('CAD / BIM','#cad'),('Contact','https://www.bruggpipes.com/us/contact/')] if not (HERO2 and t[1].startswith('#'))],body,'Values as on the BRUGG Pipes product overview. Subject to technical changes.','BRUGG Pipes North America: pre-insulated pipe systems for district heating and cooling, with data, videos and documents.'))
 
@@ -626,6 +661,8 @@ for p,t in TITLE.items():
     h=pt_section(h,p)
     h=support(h,p)
     h=slim_hero(h,p)
+    h=install_tweaks(h,p)
+    if p=='inducon': h=h.replace('<div class="cta"><a class="btn solid" href="#video">Watch the video</a>','<div class="cta"><a class="btn solid" href="'+quote_href('INDUCON')+'">Request a quote</a><a class="btn" href="#video">Watch the video</a>',1).replace('Training and certification</a></div>','Training and certification</a>'+QLINE+'</div>',1)
     open(f'{SITE}/{p}/index.html','w',encoding='utf-8').write(h)
 # ---------- BIOFLEX sizing tool (calculates in the browser, same header and footer as all pages) ----------
 if os.path.exists(SRC+'/bioflex-sizing.html'):
@@ -640,6 +677,30 @@ if os.path.exists(SRC+'/bioflex-sizing.html'):
     open(f'{SITE}/bioflex/sizing.html','w',encoding='utf-8').write(h.replace('</body>','<script src="sizing.js" defer></script>\n</body>'))
 exec(open(ROOT+'/tools/configurator.py',encoding='utf-8').read())
 build_extra()
+def _imgsize(pth):
+    """pixel size of a PNG, JPEG, GIF or WebP file without any library (the Netlify build has none); (0,0) if unknown"""
+    import struct
+    try:
+        with open(pth,'rb') as f: b=f.read()
+    except OSError: return 0,0
+    try:
+        if b[:8]==b'\x89PNG\r\n\x1a\n': return struct.unpack('>II',b[16:24])
+        if b[:6] in (b'GIF87a',b'GIF89a'): return struct.unpack('<HH',b[6:10])
+        if b[:4]==b'RIFF' and b[8:12]==b'WEBP':
+            if b[12:16]==b'VP8X': return 1+int.from_bytes(b[24:27],'little'),1+int.from_bytes(b[27:30],'little')
+            if b[12:16]==b'VP8 ': w,h=struct.unpack('<HH',b[26:30]); return w&0x3fff,h&0x3fff
+            if b[12:16]==b'VP8L': v=int.from_bytes(b[21:25],'little'); return (v&0x3fff)+1,((v>>14)&0x3fff)+1
+        if b[:2]==b'\xff\xd8':
+            i=2
+            while i+9<len(b):
+                if b[i]!=0xFF: i+=1; continue
+                m=b[i+1]
+                if m in (0xD8,0x01) or 0xD0<=m<=0xD7: i+=2; continue
+                n=struct.unpack('>H',b[i+2:i+4])[0]
+                if 0xC0<=m<=0xCF and m not in (0xC4,0xC8,0xCC): h,w=struct.unpack('>HH',b[i+5:i+9]); return w,h
+                i+=2+n
+    except Exception: pass
+    return 0,0
 # picture zoom on every public page (products, academy, tools); the script skips logos, icons and pictures inside links
 import glob as _g
 for _f in _g.glob(SITE+'/**/*.html',recursive=True):
@@ -650,6 +711,17 @@ for _f in _g.glob(SITE+'/**/*.html',recursive=True):
     # pictures below the first section load only when the visitor scrolls near them (saves mobile data on long product pages)
     _i=[m.start() for m in re.finditer(r'<section\b',_h)]
     if len(_i)>1: _h=_h[:_i[1]]+re.sub(r'(?<!<div class="xp-stage">)<img (?![^>]*\bloading=)(?![^>]*logo)','<img loading="lazy" decoding="async" ',_h[_i[1]:])
+    # lazy pictures carry their pixel size, so the browser keeps their place free and the page does not jump while they load
+    def _dim(m,_f=_f):
+        t=m.group(0)
+        if ' width=' in t or ' height=' in t: return t
+        s_=re.search(r'\bsrc="([^"?#]+)"',t)
+        if not s_ or s_.group(1).startswith(('http','data:')): return t
+        pth=SITE+s_.group(1) if s_.group(1).startswith('/') else os.path.normpath(os.path.join(os.path.dirname(_f),s_.group(1)))
+        w_,h_=_imgsize(pth)
+        if not w_: return t
+        return t[:-1]+f' width="{w_}" height="{h_}">'
+    _h=re.sub(r'<img loading="lazy"[^>]*>',_dim,_h)
     if _h!=_o: open(_f,'w',encoding='utf-8').write(_h)
 import docadmin; _dn,_db=docadmin.build(); print('document management:',_dn,'documents,',_db,'need attention')
 # ---------- document list for the BRUGG Product Submittal Tool: the same public files the product pages link to ----------

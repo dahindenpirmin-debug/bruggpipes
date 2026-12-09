@@ -2,6 +2,40 @@
 
 Runs of the `cx-reviewer` agent (.claude/agents/cx-reviewer.md). Newest first.
 
+## 2026-12-09 · run 3 (website only, not pushed)
+
+Restore point before the run: `185ecd4`. Branch `bot/cx` only; no push, no deployment (owner releases later). Personas walked: consulting engineer, owner/operator, contractor, buyer/distributor, first-time phone visitor; Canada check. Pages: overview, eight product pages, BIOFLEX sizing tool, configurator, contact, academy, both courses, 404 at 1440 / 1024 / 820 / 390 / 360 px. Full write-up: `docs/cx-review-2026-12-09.md`.
+
+### Changed (presentation only)
+
+| # | Page | What a visitor now sees differently | Commit |
+|---|------|-------------------------------------|--------|
+| 1 | All | A jump to a section no longer hides its heading under the compact header; contact step 2 with the state list is visible after picking a product | `217ca24` |
+| 2 | All, phones | Compact header shows Products, Configurator, Academy, Contact in full | `39818ca` |
+| 3 | CALPEX, CASAFLEX, ARMOPEX | Pressure and temperature chart readable on phones | `cd22742` |
+| 4 | CASAFLEX, CALPEX, ARMOPEX | No sideways scrolling between about 940 and 1200 px | `184ba85` |
+| 5 | All, touch | Buttons and standalone links 44 px high | `a24bd62` |
+| 6 | Contact | List date in US format | `0d3f117` |
+| 7 | Product pages, sizing tool, CAS course | Meta description present | `4db9053` |
+| 8 | All | Lazy pictures reserve their space (width and height set by the build); jumps land on the heading | `e8081e0` |
+| 9 | BIOFLEX | Complete system and sizing tool teaser at full width on phones and tablets | `769990e` |
+
+Checks after the last change, all five widths: no console or page errors, no HTTP 4xx, `scrollWidth == clientWidth` on 16 pages, 660 internal links and anchors resolve, build prints `0 files referenced in data/ are not in site/`, `test_cfg.py` ISSUES 0 (run against port 8773).
+
+### Second pass the same day (owner: implement everything)
+
+Commits `e2eb4f9` (hero buttons, quote contact line, distributor button, INDUCON quote, support link, SECON-X note, Central Time), `1780d07` (chart unit switch and open table, installation section, heading levels), `3466243` (contact list always active), `c85d509` and `581c26e` (phone Menu button, contact styles in the head), `ce0de28` (WebP hero pictures, library-free picture sizes). Not implemented for lack of content: lead times, references. Status table in `docs/cx-review-2026-12-09.md`, section 3b.
+
+### Proposals for the owner (first pass)
+
+Ranked list in the first version of `docs/cx-review-2026-12-09.md` (see git history), now replaced by the status table. Top five: quote button that works without a mail program; "Find your distributor" on SECON-X and FLEXWELL-HL; °C and bar on the charts; typical lead time; references per product.
+
+Fixed since run 1 by other sessions, not listed again: °C and bar on overview cards, quote button in the hero, "How it ships", service life and warranty, training block, leak detection on the cards, "Get the spec" in the hero.
+
+### Not checked
+
+Live deployment, real phones, Safari, Firefox, external links, document and video content, test flows of the academy, keyboard-only walk. FLEXWELL-HL page height varies by up to 30 px between loads (before and after), cause open.
+
 ## 2026-12-06 · run 2 (document review)
 
 Scope: USP Page, Product Information, Technical Data Sheet(s) and Guide Specification (PDF and Word) of PREMANT, CASAFLEX, CALPEX, ARMOPEX, BIOFLEX, SECON-X, FLEXWELL-HL and INDUCON: 21 PDFs with 72 pages and 2 Word files. All pages read as text and viewed on contact sheets at 60 dpi; conversions recomputed by script and by hand. Only the two Guide Specifications with a .docx in the repo (PREMANT, CASAFLEX) can be regenerated; every other PDF has no source in the repo.

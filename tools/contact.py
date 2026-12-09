@@ -9,7 +9,7 @@ TEAM={'dhs':[{'person':'Thomas Brown','title':'National Sales Manager Pre-Insula
              {'person':'Griffith Sellnow','title':'National Sales Manager Pre-Insulated Pipesystems','loc':'Chicago, IL','phone':'+1 815 927 7358','email':'sales.bpna@brugg.com','img':'/media/team-griffith-sellnow.jpg','li':LI+'griffith-sellnow-043a81b4/'}],
       'ins':[{'person':'Jason Ruiz','title':'Director, Sales North America (Industry)','loc':'Pennsylvania','phone':'+1 815 927 7359','email':'sales.bpna@brugg.com','img':'/media/team-jason-ruiz.jpg','li':LI+'jasoneruiz/'}],
       'service':[{'person':'Brandon Lovering','title':'Service & Operations Manager','loc':'Georgia','phone':'+1 815 927 7360','email':'sales.bpna@brugg.com','img':'/media/team-brandon-lovering.jpg','li':''}]}
-HOURS='Monday to Thursday 6:30 AM to 4:00 PM, Friday closed'
+HOURS='Monday to Thursday 6:30 AM to 4:00 PM Central Time, Friday closed'
 PRODUCTS=[('premant','PREMANT','Rigid steel pipe, district heating mains','dhs','/media/premant.png'),
           ('casaflex','CASAFLEX','Flexible stainless steel, up to 302 °F','dhs','/media/casaflex.jpg'),
           ('calpex','CALPEX','Flexible PEX-a, heating and cooling','dhs','/media/calpex.png'),
@@ -18,6 +18,11 @@ PRODUCTS=[('premant','PREMANT','Rigid steel pipe, district heating mains','dhs',
           ('secon-x','SECON-X','Double-wall fuel pipe, underground','ins','/media/secon-x.png'),
           ('flexwell-hl','FLEXWELL-HL','Double-wall fuel pipe, above and below ground','ins','/media/flexwell-hl.png')]
 ISO='<svg viewBox="0 0 76 88" aria-hidden="true"><circle cx="38" cy="44" r="33" fill="#3A3F4B"/><circle cx="38" cy="44" r="28" fill="#E9DFC8"/><circle cx="38" cy="44" r="16" fill="#8C93A3"/><circle cx="38" cy="44" r="12" fill="#fff"/></svg>'
+def _usdate(iso):
+    """2026-11-09 -> November 9, 2026 (US date in the footer line)"""
+    import datetime
+    try: d=datetime.date.fromisoformat(iso); return f'{d.strftime("%B")} {d.day}, {d.year}'
+    except ValueError: return e(iso)
 def _tel(p): d=re.sub(r'\D','',p); return '+'+(d if len(d)==11 else '1'+d)
 def build(page):
     M=json.load(open(ROOT+'/data/map-na.json',encoding='utf-8')); C=json.load(open(ROOT+'/data/contacts.json',encoding='utf-8'))
@@ -56,8 +61,8 @@ def build(page):
 <section id="finder" class="cfind"><div class="wrap">
 <div class="cstep" id="s1"><p class="snum"><span>1</span>Which product are you interested in?</p>
 <div class="ptiles"><p class="pglab g1">District heating and cooling</p><p class="pglab g2">Industry, fuel and biogas</p>{tiles}</div></div>
-<div class="cstep off" id="s2"><p class="snum"><span>2</span>Where is your project?</p>
-<div class="cgrid"><div class="cmapbox"><label class="sr" for="csel">State or province</label><select id="csel" disabled><option value="">Select your state or province</option>{opts}</select>{svg}
+<div class="cstep" id="s2"><p class="snum"><span>2</span>Where is your project?</p>
+<div class="cgrid"><div class="cmapbox"><label class="sr" for="csel">State or province</label><select id="csel"><option value="">Select your state or province</option>{opts}</select><p class="chint">Choose your state or province from the list, or tap the map.</p>{svg}
 <ul class="clegend" id="clegend" hidden><li><i class="d"></i>Local distributor</li><li><i class="r"></i>Manufacturer's representative</li><li><i class="n"></i>BRUGG Pipes directly</li></ul></div>
 <aside class="cres" id="cres" aria-live="polite"><div class="cwait"><p class="wt">Your contact appears here.</p><p>Pick your product above, then your state on the map or in the list.</p></div></aside></div></div>
 </div></section>
@@ -66,9 +71,9 @@ def build(page):
 <div class="hqtxt"><p class="eyebrow">Headquarters, production and warehouse</p><h2>{e(HQ["company"])}</h2><p class="addr">{e(HQ["street"])}<br>{e(HQ["city"])}</p>
 <div class="hqlinks"><a class="hql" href="tel:{_tel(HQ["phone"])}"><small>Phone</small><b>{e(HQ["phone"])}</b></a><a class="hql" href="mailto:{e(HQ["email"])}"><small>Email</small><b>{e(HQ["email"])}</b></a><div class="hql"><small>Receiving hours</small><b>{e(HOURS)}</b></div></div></div></div></div></section>
 <script type="application/json" id="cdata">{data}</script>
-<script src="../assets/contacts.js" defer></script>
-<link rel="stylesheet" href="../assets/contacts.css">'''
-    h=page('Contact: BRUGG Pipes North America','../',[('Find your contact','#finder'),('Team','#team'),('Headquarters','#hq')],body,f'Distributor and representative list as of {e(C["source"][-15:-5])}.','Find the right BRUGG Pipes contact for your product and state: sales managers, distributors and manufacturer\'s representatives in the United States and Canada.')
+<script src="../assets/contacts.js" defer></script>'''
+    h=page('Contact: BRUGG Pipes North America','../',[('Find your contact','#finder'),('Team','#team'),('Headquarters','#hq')],body,f'Distributor and representative list as of {_usdate(C["source"][-15:-5])}.','Find the right BRUGG Pipes contact for your product and state: sales managers, distributors and manufacturer\'s representatives in the United States and Canada.')
+    h=h.replace('</head>','<link rel="stylesheet" href="../assets/contacts.css"></head>',1)   # in the head, so the page does not jump when the styles arrive
     h=re.sub(r'<section id="contact" class="contact">.*?</section>\n','',h,count=1,flags=re.S)
     os.makedirs(ROOT+'/site/contact',exist_ok=True)
     open(ROOT+'/site/contact/index.html','w',encoding='utf-8').write(h)
