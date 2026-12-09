@@ -184,3 +184,4 @@ h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
 .hd.open:not(.stuck) .tabs3 a{flex:none;text-align:left;padding:15px 16px;font-size:15px}
 .hd.stuck .mbtn{display:none}
 }
+@media (max-width:900px){.hdstuck .xp-stage{position:relative;top:auto}}
