@@ -332,17 +332,17 @@ PT={
 def pt_section(h,slug):
     P=PT.get(slug)
     if not P or '<section id="range"' not in h: return h
-    W,H,L,R,T,B=760,360,56,20,16,44; (x0,x1),(y0,y1)=P['x'],P['y']
+    W,H,L,R,T,B=760,390,56,20,30,60; (x0,x1),(y0,y1)=P['x'],P['y']
     X=lambda v:L+(v-x0)/(x1-x0)*(W-L-R); Y=lambda v:H-B-(v-y0)/(y1-y0)*(H-T-B)
     g=''
     ystep=50 if y1<=200 else 100
-    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v)+4:.1f}" text-anchor="end">{v}</text>'
+    for v in range(y0,y1+1,ystep): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="#C9CED8" stroke-width="1"/><text x="{L-8}" y="{Y(v):.1f}" text-anchor="end" dominant-baseline="central">{v}</text>'
     xstep=20 if x1-x0<=180 else 40
     v=(x0//xstep+1)*xstep
     while v<=x1:
-        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+18}" text-anchor="middle">{v}</text>'; v+=xstep
-    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T+2}" font-weight="700">psi</text>'
-    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+16:.1f}" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
+        g+=f'<line x1="{X(v):.1f}" x2="{X(v):.1f}" y1="{T}" y2="{H-B}" stroke="#EEF1F8" stroke-width="1"/><text x="{X(v):.1f}" y="{H-B+8}" text-anchor="middle" dominant-baseline="hanging">{v}</text>'; v+=xstep
+    g+=f'<text x="{W-R}" y="{H-6}" text-anchor="end" font-weight="700">Temperature, °F</text><text x="{L-44}" y="{T-9}" font-weight="700">psi</text>'
+    if P.get('cap'): g+=f'<line x1="{L}" x2="{W-R}" y1="{Y(P["cap"][0]):.1f}" y2="{Y(P["cap"][0]):.1f}" stroke="#16181D" stroke-width="2" stroke-dasharray="6 5"/><text x="{L+8}" y="{Y(P["cap"][0])+6:.1f}" dominant-baseline="hanging" font-weight="700" fill="#16181D">{e(P["cap"][1])}</text>'
     leg='';rows=''
     for name,col,pts,short in P['series']:
         g+=f'<polyline fill="none" stroke="{col}" stroke-width="3" stroke-linejoin="round" points="'+' '.join(f'{X(a):.1f},{Y(b):.1f}' for a,b in pts)+'"/>'
