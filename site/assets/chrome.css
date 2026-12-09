@@ -143,7 +143,7 @@ html .util a{padding-top:15px;padding-bottom:15px}.tabs3 a{padding-top:14px;padd
 html .ptd summary{padding:14px 0}
 html .cb.li{min-width:44px}
 html #trange{height:44px;margin:-8px 0}
-.site-footer .fcontact a{padding:12px 0}.site-footer .social a{min-width:44px;box-sizing:border-box;text-align:center}.site-footer .social a:first-child{text-align:left;min-width:0}
+.site-footer .fcontact a{padding:12px 0}.site-footer .social a:last-child{padding-left:16px;padding-right:16px;margin:0 -16px}
 input[type=text],input[type=number],input[type=email],select{min-height:44px}
 .xp-hs::before{content:"";position:absolute;inset:-9px;border-radius:50%}
 }
@@ -152,3 +152,8 @@ input[type=text],input[type=number],input[type=email],select{min-height:44px}
 /* pictures with a stated pixel size keep their proportions; the size only reserves the space while the picture loads */
 :where(img[width][height]){height:auto}
 .sysgrid img{width:auto}
+
+@media (max-width:560px){html .tgrid .cb{padding:0 5px}html .tgrid .cacts{gap:4px}}
+
+/* phones and tablets: two-column blocks with their own column widths (BIOFLEX complete system, sizing tool teaser) stack like all others instead of squeezing the text */
+@media (max-width:900px){.wrap.split{grid-template-columns:minmax(0,1fr)!important}}
