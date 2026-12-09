@@ -831,7 +831,7 @@
           "bendCol": "Min. bending radius",
           "coilCol": "Standard coil",
           "limits": {
-            "tContF": 203,
+            "tContF": 176,
             "tPeakF": 203
           },
           "pressureByTempF": [
@@ -848,7 +848,7 @@
               80
             ]
           ],
-          "note": "Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
+          "note": "Continuous operating temperature 176 °F (80 °C), maximum 203 °F (95 °C), fluctuating. Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
           "columns": [
             "Type",
             "Carrier OD",
@@ -1089,7 +1089,7 @@
           "bendCol": "Min. bending radius",
           "coilCol": "Standard coil",
           "limits": {
-            "tContF": 203,
+            "tContF": 176,
             "tPeakF": 203
           },
           "pressureByTempF": [
@@ -1106,7 +1106,7 @@
               80
             ]
           ],
-          "note": "Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
+          "note": "Continuous operating temperature 176 °F (80 °C), maximum 203 °F (95 °C), fluctuating. Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
           "columns": [
             "Type",
             "Carrier OD, each",
@@ -1266,7 +1266,7 @@
           "bendCol": "Min. bending radius",
           "coilCol": "Standard coil",
           "limits": {
-            "tContF": 203,
+            "tContF": 176,
             "tPeakF": 203
           },
           "pressureByTempF": [
@@ -1283,7 +1283,7 @@
               65
             ]
           ],
-          "note": "Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
+          "note": "Continuous operating temperature 176 °F (80 °C), maximum 203 °F (95 °C), fluctuating. Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
           "columns": [
             "Type",
             "Carrier OD",
@@ -1578,7 +1578,7 @@
           "bendCol": "Min. bending radius",
           "coilCol": "Standard coil",
           "limits": {
-            "tContF": 203,
+            "tContF": 176,
             "tPeakF": 203
           },
           "pressureByTempF": [
@@ -1595,7 +1595,7 @@
               65
             ]
           ],
-          "note": "Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
+          "note": "Continuous operating temperature 176 °F (80 °C), maximum 203 °F (95 °C), fluctuating. Pressure rating depends on temperature; the rating of the next higher temperature step is applied.",
           "columns": [
             "Type",
             "Carrier OD, each",

@@ -101,7 +101,7 @@
 
   // ---- step 3: systems ----
   function pLimitPsi(ser, z, s) {
-    if (ser.pByT) { var tf = C.cToF(s.thot); for (var i = 0; i < ser.pByT.length; i++) if (tf <= ser.pByT[i][0] + 0.05) return ser.pByT[i][1]; return null; }
+    if (ser.pByT) { var tf = C.cToF(s.tpeak == null ? s.thot : Math.max(s.thot, s.tpeak)); for (var i = 0; i < ser.pByT.length; i++) if (tf <= ser.pByT[i][0] + 0.05) return ser.pByT[i][1]; return null; }
     return z.lim.pPsi;
   }
   function why(ser, z, s) {

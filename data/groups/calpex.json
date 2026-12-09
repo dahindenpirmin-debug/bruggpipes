@@ -6,7 +6,7 @@
   "made_in_usa": true,
   "card_image": "/media/calpex.png",
   "card_bullets": [
-    "Temperature: 203 °F",
+    "Temperature: 176 °F, max. 203 °F",
     "Pressure: 100 psi at 180 °F",
     "Sizes: ¾\" to 5½\""
   ],
@@ -328,18 +328,18 @@
     }
   ],
   "finder": {
-    "t": 203,
+    "t": 176,
     "p": "100 psi at 180 °F",
     "kind": "Flexible, PEX-a",
     "service": [
       "ltw",
       "chw"
     ],
-    "peak": 210,
-    "peak_text": "Peak 210 °F (48 h, SDR 9) or 212 °F (100 h, SDR 11)"
+    "peak": 203,
+    "peak_text": "Maximum 203 °F (95 °C), fluctuating"
   },
   "card_metric": [
-    "95 °C",
+    "80 °C, max. 95 °C",
     "6.9 bar at 82 °C",
     "25 to 140 mm"
   ]

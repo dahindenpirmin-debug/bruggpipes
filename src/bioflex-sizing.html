@@ -234,7 +234,7 @@ function dpPerM(mdot,idmm,t){ // Darcy-Weisbach, Swamee-Jain, PEX roughness 0.00
   return {v:v,dp:f/d*w.rho*v*v/2};
 }
 function sizeCalpex(mdot,tin,tout,routeM){
-  if(tin>95) return {tooHot:true};
+  if(tin>80.01) return {tooHot:true};
   var tm=(tin+tout)/2, res={}, kinds=['UNO','DUO'];
   kinds.forEach(function(kind){
     var c=CALPEX.filter(function(r){return r[1]===kind}).map(function(r){var h=dpPerM(mdot,r[3],tm);return {type:r[0],sdr:r[2],id:r[3],coil:r[4],v:h.v,dp:h.dp}})
@@ -423,7 +423,7 @@ function run(){
   if(!(p.route>0)){ct.textContent='Enter the route length between heat source and digester to get the pre-insulated pipe for the connection.'}
   else{
     var c=sizeCalpex(r.flow,p.tin,k.tout,p.route);
-    if(c.tooHot){ct.textContent='Your supply temperature is above 203 °F (95 °C), the limit of CALPEX. Use CASAFLEX, the flexible stainless steel pre-insulated pipe rated for 302 °F (150 °C). BRUGG sizes it for you: '+f0(gpm)+' gpm over a route of '+f0(p.route*FT)+' ft.'}
+    if(c.tooHot){ct.textContent='Your supply temperature is above 176 °F (80 °C), the continuous operating temperature of CALPEX (maximum 203 °F (95 °C), fluctuating). Use CASAFLEX, the flexible stainless steel pre-insulated pipe rated for 302 °F (150 °C). BRUGG sizes it for you: '+f0(gpm)+' gpm over a route of '+f0(p.route*FT)+' ft.'}
     else if(!c.UNO&&!c.DUO){ct.textContent='The total flow of '+f0(gpm)+' gpm is above the CALPEX range at 200 Pa/m. BRUGG will propose PREMANT or parallel lines.'}
     else{
       ct.textContent='Sized for the total flow of '+f0(gpm)+' gpm at no more than 200 Pa/m (0.9 ft of head per 100 ft). Length is the route plus 5%, rounded up to the next 10 ft.';
