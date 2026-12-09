@@ -18,6 +18,11 @@ PRODUCTS=[('premant','PREMANT','Rigid steel pipe, district heating mains','dhs',
           ('secon-x','SECON-X','Double-wall fuel pipe, underground','ins','/media/secon-x.png'),
           ('flexwell-hl','FLEXWELL-HL','Double-wall fuel pipe, above and below ground','ins','/media/flexwell-hl.png')]
 ISO='<svg viewBox="0 0 76 88" aria-hidden="true"><circle cx="38" cy="44" r="33" fill="#3A3F4B"/><circle cx="38" cy="44" r="28" fill="#E9DFC8"/><circle cx="38" cy="44" r="16" fill="#8C93A3"/><circle cx="38" cy="44" r="12" fill="#fff"/></svg>'
+def _usdate(iso):
+    """2026-11-09 -> November 9, 2026 (US date in the footer line)"""
+    import datetime
+    try: d=datetime.date.fromisoformat(iso); return f'{d.strftime("%B")} {d.day}, {d.year}'
+    except ValueError: return e(iso)
 def _tel(p): d=re.sub(r'\D','',p); return '+'+(d if len(d)==11 else '1'+d)
 def build(page):
     M=json.load(open(ROOT+'/data/map-na.json',encoding='utf-8')); C=json.load(open(ROOT+'/data/contacts.json',encoding='utf-8'))
@@ -68,7 +73,7 @@ def build(page):
 <script type="application/json" id="cdata">{data}</script>
 <script src="../assets/contacts.js" defer></script>
 <link rel="stylesheet" href="../assets/contacts.css">'''
-    h=page('Contact: BRUGG Pipes North America','../',[('Find your contact','#finder'),('Team','#team'),('Headquarters','#hq')],body,f'Distributor and representative list as of {e(C["source"][-15:-5])}.','Find the right BRUGG Pipes contact for your product and state: sales managers, distributors and manufacturer\'s representatives in the United States and Canada.')
+    h=page('Contact: BRUGG Pipes North America','../',[('Find your contact','#finder'),('Team','#team'),('Headquarters','#hq')],body,f'Distributor and representative list as of {_usdate(C["source"][-15:-5])}.','Find the right BRUGG Pipes contact for your product and state: sales managers, distributors and manufacturer\'s representatives in the United States and Canada.')
     h=re.sub(r'<section id="contact" class="contact">.*?</section>\n','',h,count=1,flags=re.S)
     os.makedirs(ROOT+'/site/contact',exist_ok=True)
     open(ROOT+'/site/contact/index.html','w',encoding='utf-8').write(h)
