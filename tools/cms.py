@@ -50,6 +50,11 @@ def doc_lists(D,h3style=' style="margin-top:30px"'):
         if s: out+=f'<h3 class="sub"{h3style}>{e(s)}</h3>'
         out+='<ul class="docs"'+(' style="margin-top:14px"' if s else '')+'>'+''.join(_doc_li(x) for x in xs)+'</ul>'
     return out
+EXAMS_ON=False   # online tests of the academy courses: set to True once Netlify e-mail notifications for the forms are configured
+def exams_off(h):
+    """replace the online test of a course page with a notice; modules, photos and documents stay"""
+    note='<p class="lead">The online test is paused for the moment. To take the test, contact BRUGG Pipes: <a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a> or <a href="tel:+18159277355">+1 815 927 7355</a>. All modules remain available.</p>'
+    return re.sub(r'(<section id="test"[^>]*><div class="wrap"><p class="eyebrow">.*?</h2>).*?(</div></section>)',lambda m:m.group(1)+note+m.group(2),h,count=1,flags=re.S)
 def cert_list(G):
     """links to certificates published on bruggpipes.com (group key "certificates": intro, items with title, description, note, url)"""
     C=G.get('certificates') or {}; xs=[x for x in (C.get('items') or []) if str(x.get('url') or '').startswith('https://www.bruggpipes.com/')]
@@ -187,6 +192,7 @@ def build_extra():
             body+=f'<section id="modules"><div class="wrap"><p class="eyebrow">Modules</p><h2>{len(M)} video modules.</h2>{_figs(M)}</div></section>'
             if D: body+=f'<section id="documents"><div class="wrap"><p class="eyebrow">Documents</p><h2>Read more.</h2>{doc_lists(D)}</div></section>'
             h=page(f'{A["title"]}: BRUGG Pipes Academy','../../',[('Academy','../'),('Modules','#modules'),('Downloads','#documents'),('Contact','https://www.bruggpipes.com/us/contact/')],body,'Course content is general training material and does not replace project engineering or local codes.',A.get('description') or A['title'])
+        if not EXAMS_ON: h=exams_off(h)
         open(f'{SITE}/academy/{slug}/index.html','w',encoding='utf-8').write(h)
     open(SITE+'/robots.txt','w').write('User-agent: *\nDisallow: /admin/\n')
     body='<div class="wrap intro"><p class="eyebrow">Page not found</p><h1>This page does not exist.</h1><p class="sub">The address may have changed. Start again from the product overview.</p><div class="cta"><a class="btn solid" href="/">All products</a><a class="btn" href="/configurator/">Configurator</a></div></div></header>\n<main>'
