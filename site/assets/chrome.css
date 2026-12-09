@@ -130,3 +130,21 @@ td i{color:#4A5160}
 /* cost comparison: the calculation box of the last chart opens to the left, so the page never becomes wider than the window */
 .cost>:last-child .bar .tip.tl{left:auto;right:0}
 @media (max-width:900px){.cost>:nth-child(2n) .bar .tip.tl{left:auto;right:0}}
+
+/* touch screens and narrow windows: every button and standalone link is at least 44 px high (look unchanged with a mouse on wide screens) */
+@media (pointer:coarse),(max-width:900px){
+html .btn,html .dl,html .go,html .cb,html .tgrid .cb,html .seg button,html .h3p{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+html .go,html .cq{display:flex}
+html .docs .dl{display:flex}
+html .rchg{min-height:44px;padding:0 4px}
+html .util a{padding-top:15px;padding-bottom:15px}.tabs3 a{padding-top:14px;padding-bottom:14px}
+.crumb a{display:inline-block;padding:14px 0;margin:-14px 0}
+.rng-all a{padding:14px 0}
+html .ptd summary{padding:14px 0}
+html .cb.li{min-width:44px}
+html #trange{height:44px;margin:-8px 0}
+.site-footer .fcontact a{padding:12px 0}.site-footer .social a{min-width:44px;box-sizing:border-box;text-align:center}.site-footer .social a:first-child{text-align:left;min-width:0}
+input[type=text],input[type=number],input[type=email],select{min-height:44px}
+.xp-hs::before{content:"";position:absolute;inset:-9px;border-radius:50%}
+}
+@media (max-width:900px){html .hd.stuck .util a{padding:0}.hd.stuck .tabs3 a{padding-top:0;padding-bottom:0}}
