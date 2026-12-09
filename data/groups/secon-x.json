@@ -7,7 +7,7 @@
   "card_image": "/media/secon-x.png",
   "card_bullets": [
     "Temperature: −13 to +122 °F",
-    "Pressure: 145 psig",
+    "Pressure: 145 psig (3\": 50 psig)",
     "Sizes: 1\" to 3\""
   ],
   "legacy": true,
@@ -127,7 +127,7 @@
       "Jet fuel"
     ],
     "kind": "Stainless steel primary pipe in a plastic secondary pipe",
-    "where": "Underground, UL 971A, 145 psig",
+    "where": "Underground, UL 971A, 145 psig (3 in: 50 psig)",
     "apps": [
       "Retail gas station",
       "Marina",
@@ -137,8 +137,8 @@
   },
   "card_metric": [
     "−25 to +50 °C",
-    "10 bar",
-    "DN 25 to DN 80"
+    "10 bar (3\": 3.5 bar)",
+    "DN 25 to DN 100"
   ],
   "card_leak": "Double wall, monitored"
 }
