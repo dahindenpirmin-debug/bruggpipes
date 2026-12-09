@@ -116,3 +116,9 @@ td i{color:#4A5160}
 @media print{.hd.stuck{position:static;box-shadow:none}}
 .hd.stuck .hrow{flex-direction:row!important;justify-content:space-between}.hd.stuck .hnav{flex:1 1 auto;flex-direction:row!important;justify-content:flex-end;align-items:center}
 @media (max-width:700px){.hd.stuck .hnav{justify-content:flex-start;overflow:hidden}.hd.stuck .tabs3{width:100%;display:flex}}
+
+/* phones: the compact header shows Products, Configurator, Academy and Contact in full; the external CAD / BIM library link stays in the full header and in the footer */
+@media (max-width:700px){.hd.stuck .tabs3 a.ext{display:none}.hd.stuck .tabs3 a{flex:1 1 auto;justify-content:center}}
+@media (max-width:520px){.hd.stuck .hrow{padding-left:12px;padding-right:12px;gap:8px}.hd.stuck .brand img{width:58px}.hd.stuck .tabs3 a{padding:0 6px;letter-spacing:.05em}}
+@media (max-width:380px){.hd.stuck .tabs3 a{padding:0 3px;font-size:11.5px;letter-spacing:.03em}.hd.stuck .hrow{padding-left:10px;padding-right:10px}}
+@media (max-width:340px){.hd.stuck .brand{display:none}}
