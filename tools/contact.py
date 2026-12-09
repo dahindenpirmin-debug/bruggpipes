@@ -71,9 +71,9 @@ def build(page):
 <div class="hqtxt"><p class="eyebrow">Headquarters, production and warehouse</p><h2>{e(HQ["company"])}</h2><p class="addr">{e(HQ["street"])}<br>{e(HQ["city"])}</p>
 <div class="hqlinks"><a class="hql" href="tel:{_tel(HQ["phone"])}"><small>Phone</small><b>{e(HQ["phone"])}</b></a><a class="hql" href="mailto:{e(HQ["email"])}"><small>Email</small><b>{e(HQ["email"])}</b></a><div class="hql"><small>Receiving hours</small><b>{e(HOURS)}</b></div></div></div></div></div></section>
 <script type="application/json" id="cdata">{data}</script>
-<script src="../assets/contacts.js" defer></script>
-<link rel="stylesheet" href="../assets/contacts.css">'''
+<script src="../assets/contacts.js" defer></script>'''
     h=page('Contact: BRUGG Pipes North America','../',[('Find your contact','#finder'),('Team','#team'),('Headquarters','#hq')],body,f'Distributor and representative list as of {_usdate(C["source"][-15:-5])}.','Find the right BRUGG Pipes contact for your product and state: sales managers, distributors and manufacturer\'s representatives in the United States and Canada.')
+    h=h.replace('</head>','<link rel="stylesheet" href="../assets/contacts.css"></head>',1)   # in the head, so the page does not jump when the styles arrive
     h=re.sub(r'<section id="contact" class="contact">.*?</section>\n','',h,count=1,flags=re.S)
     os.makedirs(ROOT+'/site/contact',exist_ok=True)
     open(ROOT+'/site/contact/index.html','w',encoding='utf-8').write(h)

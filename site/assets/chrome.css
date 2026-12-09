@@ -161,7 +161,7 @@ input[type=text],input[type=number],input[type=email],select{min-height:44px}
 /* address and phone as plain text beside every quote button, for visitors without a mail program */
 .qline{display:block;margin-top:8px;font:500 14px/1.5 Inter,Arial,sans-serif;color:#4A5160}.qline a{color:#293D91;font-weight:600;white-space:nowrap}
 .hero .qline,.hero .qline a{color:#fff}
-@media (pointer:coarse),(max-width:900px){.qline a,.cta2 a{display:inline-block;padding:12px 0}.qline{margin-top:0}}
+@media (pointer:coarse),(max-width:900px){.qline a,.cta2 a{display:inline-block;padding:14px 0}.mmore summary{padding:14px 0}.qline{margin-top:0}}
 
 /* heading levels in document order: same look as before */
 h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
@@ -174,13 +174,13 @@ h2.xp-h{max-width:none}.pair h3{font:700 16px var(--body)}
 /* phones: Menu button in the full header; the tabs open below it as a list that also holds the CAD / BIM library link */
 .mbtn{display:none}
 @media (max-width:700px){
-.hd.hasmenu .hrow{position:relative}
-.hd.hasmenu .mbtn{display:inline-flex;align-items:center;gap:10px;position:absolute;top:16px;right:24px;min-height:44px;padding:0 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;font:700 14.5px "Roboto Condensed",Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.hd.hasmenu.open .mbtn{background:#293D91;color:#fff}.mbtn:focus-visible{outline:3px solid #293D91;outline-offset:2px}
+.hd .hrow{position:relative}
+.hd .mbtn{display:inline-flex;align-items:center;gap:10px;position:absolute;top:16px;right:24px;min-height:44px;padding:0 14px;border:1.5px solid #293D91;background:#fff;color:#293D91;font:700 14.5px "Roboto Condensed",Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hd.open .mbtn{background:#293D91;color:#fff}.mbtn:focus-visible{outline:3px solid #293D91;outline-offset:2px}
 .mbars{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
-.hd.hasmenu:not(.open):not(.stuck) .tabs3{display:none}
-.hd.hasmenu:not(.stuck) .hnav{gap:0}.hd.hasmenu:not(.stuck) .util{padding-bottom:4px}
-.hd.hasmenu.open:not(.stuck) .tabs3{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:4px 0 14px}
-.hd.hasmenu.open:not(.stuck) .tabs3 a{flex:none;text-align:left;padding:15px 16px;font-size:15px}
+.hd:not(.open):not(.stuck) .tabs3{display:none}
+.hd:not(.stuck) .hnav{gap:0}.hd:not(.stuck) .util{padding-bottom:4px}
+.hd.open:not(.stuck) .tabs3{flex-direction:column;flex-wrap:nowrap;gap:2px;margin:4px 0 14px}
+.hd.open:not(.stuck) .tabs3 a{flex:none;text-align:left;padding:15px 16px;font-size:15px}
 .hd.stuck .mbtn{display:none}
 }
