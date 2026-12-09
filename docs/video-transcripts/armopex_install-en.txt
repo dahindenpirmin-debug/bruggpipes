@@ -1,0 +1,31 @@
+# site/armopex/media/install-en.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] This video shows how to lay Armopex pipe and how to install the Armopex screw fitting. It applies to all seven sizes.
+[00:10] Safety first. Read the complete installation manual before you start. Installation is for authorized and trained personnel only, where personal protective equipment and follow all applicable installation and safety regulations. Remember that coils are under high tension and that tension straps can crush your hands. Keep your hands out of the danger zone.
+[00:35] Unroll the coil. Cut the straps one after the other working from the outside in. Then unroll the pipe in the trench or next to it. Take care. The coil is under high tension.
+[00:49] the minimum bend radius when uncoiling in the trench and at the building entry. It ranges from 1.9 feet for the smallest size to 4.6 feet for the largest. The value for each size is in the table.
+[01:06] When the outdoor temperature is below freezing, store the coil in a heated building if possible, or warm the outer jacket with heaters. Then lay the pipe immediately.
+[01:19] Straighten the pipe end. Clamp it to a straight piece of wood. Heat the outer jacket with a soft flame to about 140 degrees Fahrenheit until the surface turns shiny. Warm it slowly and with care.
+[01:34] cool while clamped then release it.
+[01:37] For the screw fitting you need, a white marking pen and a tape measure, an assembly knife, a plastic hammer and a metal hammer, a soft brass wire brush, a pipe cutter for plastic pipe and a deberer, a screw clamp, a wrench and a socket for the fastening bolts and a hex key for the opening screws, silicone grease and pressure-resistant assembly paste, and a powerful cordless impact wrench.
+[02:04] The fitting set contains the connection insert, the clamping sleeve, the fastening bolts, the opening screws, the O-rings, and a Teflon ring.
+[02:15] Step 1, mark the outer jacket 10 and 1/4 inches from the pipe end. This example shows the 90, 162 size.
+[02:26] Step 2. Cut through the jacket all the way around at the mark. Insert the knife no deeper than 3/16 of an inch, so you do not damage the carrier pipe.
+[02:38] Step 3. Slit the jacket open lengthwise. Again, cut no deeper than 3/16 of an inch.
+[02:46] Step 4. Peel off the jacket.
+[02:49] Step 5. Carefully remove the exposed insulation with a metal hammer. Do not damage the carrier pipe.
+[02:58] Step 6. Remove all foam residue with a soft brass wire brush. Never use sandpaper. The surface of the carrier pipe and the aramid fibers underneath must stay undamaged.
+[03:12] Step 7. Cut 1 3/16 inches off the carrier pipe with a pipe cutter. The cut must be straight and clean.
+[03:21] Step 8. deburr the inner edge of the carrier pipe.
+[03:26] Step 9. Remove the fastening bolts from the clamping sleeve. Then turn the hex opening screws all the way in so the sleeve spreads as far as it goes.
+[03:38] Step 10. Slide the clamping sleeve over the carrier pipe. If the pipe is too oval for the sleeve, straighten it with a screw clamp without damaging the pipe.
+[03:50] Step 11. Push the white Teflon ring fully onto the connection insert. Then fit every black O ring into its groove. The O ring grooves are the slightly deeper ones.
+[04:03] Step 12, generously grease the connection insert and the inside of the carrier pipe with silicone grease.
+[04:11] Step 13. Push the insert into the pipe as far as it will go until the white Teflon ring sits flush against the pipe. If necessary, drive it in carefully with a plastic hammer over a flat block of wood or plastic.
+[04:28] Step 14. Position the sleeve so that its claws engage in the groove of the insert. Then remove the hex opening screws.
+[04:38] Step 15. Generously coat the entire thread of the fastening bolts with pressure-resistant assembly paste. Also coat the contact surfaces of the bolt head and the washer.
+[04:51] Step 16, insert the bolts and tighten them slowly and alternately. Make sure the insert stays at the stop and the claws stay in the groove. Take breaks so the pipe can adjust. Larger sizes may need breaks of 30 minutes or more and a cordless impact wrench. Work slowly to avoid heat buildup and cold welding.
+[05:14] Step 17. Keep tightening until the two halves of the clamping sleeve touch and the gap is closed. On larger sizes, this takes a lot of force.
+[05:26] Step 18. If you have followed all the steps, the screw fitting is correctly installed.
+[05:32] This video is a summary. Always follow the complete Armopex installation manual. If anything is unclear, contact your BRUGG sales office before you start.

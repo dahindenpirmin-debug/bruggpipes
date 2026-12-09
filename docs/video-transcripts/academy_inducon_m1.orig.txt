@@ -1,0 +1,8 @@
+# site/academy/inducon/media/m1.mp4 - ORIGINAL vor der Neuvertonung (automatische Transkription, Whisper small.en; Produktnamen vereinheitlicht). M/F = Stimme.
+
+[00:00] M: Welcome to the INDUCON Training by BRUGG Pipes. Module 1, Why INDUCON and How it Works. This course prepares you for the hands-on training. It does not replace it.
+[00:12] F: A joint casing closes the gap between two PREMANT pipes after the steel weld. It holds the foam that insulates the joint and keeps water out for the life of the network. INDUCON is a polyethylene shrink casing that is welded to the jacket pipe at both ends.
+[00:30] M: Compare the three methods. An adhesive sealed casing uses sealing tape inside and shrink sleeves outside and relies on a hot melt adhesive. Electrofusion with heating wires needs cables through the seal which can short circuit, corrode and lead moisture into the joint. INDUCON has two welds, one at each end with no adhesive and no wires. It takes about 10% more installation time than an adhesive sealed joint.
+[00:56] F: The function is simple. A metal welding band sits between casing and jacket. The generator drives the coil tool at 25 to 100 kilohertz. The magnetic field induces a current in the band and heats it. The polyethylene of casing and jacket melts at the band and fuses 360 degrees around.
+[01:18] M: The INDUCON joint has passed the system test of EN 489 Part 1, version 2019. The joint is buried in sand and moved back and forth 100 times. On sight, each weld is numbered on the casing and recorded so every joint is traceable.
+[01:37] F: That is Module 1. Answer the quick check below the video, then continue with Module 2. Equipment, consumables, and power.

@@ -1,0 +1,48 @@
+# site/calpex/media/install-01.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions General installation
+[00:06] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Coils are under great tension. Keep clear when cutting straps. Do not damage the PEX carrier pipe or its EVOH oxygen barrier.
+[00:33] Unwind the coil. Cut the fixing straps one after the other working from the outside in. Unwind the coil in the trench or right next to it. Caution! Coils are under great tension.
+[00:46] When it is colder than 0 degrees Celsius, 32 degrees Fahrenheit, if possible, store the coil in a heated building before laying, or warm the outer jacket with a heater, then lay the pipe immediately.
+[01:02] Straighten the pipe end. Clamp the pipe end to a straight rail, for example a wooden beam. Heat the outer jacket to about 60 degrees Celsius, 140 degrees Fahrenheit with a soft flame until the surface turns shiny. Let it cool down while clamped using air or water. Then release the pipe from the rail. Caution! Soft flame only.
+[01:26] Mark the jacket. Measure the strip length X or Y plus one centimeter from the pipe end and mark the jacket all the way around. The strip length depends on the carrier pipe size. You will find the values in the table on screen.
+[01:43] Cut the jacket. Cut through the jacket around the circumference with a saw.
+[01:48] Slit the jacket lengthwise. Open the jacket along its length with a knife. Insert the blade no more than 5 millimeters deep. Caution, maximum cutting depth 5 millimeters. Protect the carrier pipe.
+[02:04] Peel off the jacket. Remove the jacket section.
+[02:09] Cut back the insulation. Cut back the foam over the length X or Y. Caution. Do not damage the PEX pipe with its EVOH barrier.
+[02:20] Remove the foam. Take the foam off the carrier pipe.
+[02:24] Clean the carrier pipe. Remove the remaining foam with abrasive cloth.
+[02:30] Trim the pipe end. If necessary, recut the pipe end square.
+[02:35] Fit the wall sealing ring. Slide the wall sealing ring onto the jacket.
+[02:41] Fit the end cap. Install the shrink cap according to the instructions enclosed with it.
+[02:48] Screw fitting. Spread the clamp sleeve with the Allen screw. Before fitting, warm the pipe to about 60 degrees Celsius, 140 degrees Fahrenheit, with a heat gun or torch, so the fitting pulls in and seals.
+[03:04] Insert the fitting. Push the fitting into the pipe until it stops. Slowly tighten the clamp sleeve.
+[03:12] Check the seating. The claw must engage in the groove. The pipe must sit flush against the screw connection.
+[03:19] Tighten. Tighten the screw until the two halves of the clamp sleeve are flush with each other.
+[03:26] Slide on the sleeve. Push the sliding sleeve over the pipe. The large chamfer must face the fitting.
+[03:34] Expand the pipe. Expand the pipe twice, offset by 30 degrees. The sliding sleeve must not sit in the expansion zone.
+[03:44] Insert the fitting. Push the fitting into the pipe. After a short time, it sits firmly. The PEX memory effect.
+[03:53] Press the sleeve. With lever strokes, press the sliding sleeve all the way up to the fitting collar.
+[04:00] Conditions for foaming work. Reinsulate joints according to AGFW guidelines. Foam only above +5 degrees Celsius, 41 degrees Fahrenheit, below 90% relative humidity, and in rain only with additional protection. The carrier pipe must be between 15 and 45 degrees Celsius. Protect the joint from strong sunlight.
+[04:24] Installers may interrupt the work in unsuitable weather.
+[04:29] Mark the strip length. Mark the length X plus one centimeter from the pipe end. X depends on the carrier pipe size as shown in the table. Then strip the jacket and the foam as shown before.
+[04:43] Slide on sleeve pipe and shrink tubes. Slide the shrink sleeve pipe and two heat shrink tubes onto the pipe. Leave the plastic film on the shrink tubes. CAUTION! Do this before joining the carrier pipes. It cannot be done afterward.
+[05:00] Join the carrier pipes. Install the press fitting as shown in the press fitting instructions.
+[05:06] Center the shrink sleeve pipe over the joint and shrink it on. Then drill a 24 mm hole with a plug drill, 32 at most 40 mm from the sleeve end.
+[05:19] Foam the joint. Hold the mixing bottle over the hole not in it. Immediately tap the plug in as far as the vent hole. After about one hour, drive the plug in completely.
+[05:32] Seal with shrink tubes. Center one shrink tube over each sleeve end. Two-thirds on the sleeve pipe, one-third on the CALPEX jacket. Shrink with a soft flame following the instructions enclosed with the tubes. Caution! Soft flame only.
+[05:50] Wall lead-through. Fit every core bore or liner pipe with a double sealing annular gasket, type C40. It is tight against water pressure up to 0.5 bar. For walls of 40 centimeters or more, add a single sealing gasket, type of 40, for centering. Always tighten the annular seals from the inside.
+[06:13] Core bores. Clean, accurate bores are essential. Seal the bore wall along its full length with a suitable sealant. Keep at least 80 millimeters between bores, more if the masonry requires it. Bore diameters and tightening torques are shown in the table.
+[06:31] Backfilling makes sure the pipe cannot settle and support or suspend the pipe inside the building.
+[06:38] Inside the building, anchor the PEX connecting piece at a fixed point. Size the fixed point for the forces listed in the manual. They depend on pipe size, temperature, and pressure. Finally, always flush the system and then pressure test it.
+[06:57] What you need, calibrated pressure gauge, accuracy 0.2 bar, range 0 to 16 bar, bleed valves at the correct points, fill water of the quality required by the applicable standard.
+[07:13] Visual inspection. Check all joints for fit, cleanliness and damage. Pipes must be accessible. Close open ends only with plugs or caps, never with open fittings. Connect the gauge at the lowest point of the system.
+[07:30] Fill and vent. Fill the system slowly to avoid air pockets. Open the vent valves until all air has escaped. Water must flow evenly without bubbles.
+[07:42] Build up the test pressure. Slowly raise the pressure to 1.1 times the maximum operating pressure evenly and without surges. Above 25 degrees Celsius, apply the temperature reduction factor from the manufacturer. Caution. If fill water and surroundings differ by more than 10 degrees Celsius, let the system rest for 30 minutes first.
+[08:08] Initial test. Hold the test pressure for 30 minutes and re-pump if necessary. Record the pressure after 30 minutes and inspect for leaks. Record it again after another 30 minutes. If the drop is less than 0.6 bar, about 8.7 psi, there are no obvious leaks. Continue without further pumping.
+[08:31] Long-term test. Continue for the next two hours without pumping and inspect all joints visually. A pressure drop of more than 0.2 bar, about 2.9 psi, indicates a leak. Hold the pressure and find the leak.
+[08:50] Document, record all pressures, times and observations. Use the pressure test report form in the manual.
+[08:58] Handle the test water. If the water meets requirements, the system can go into operation directly. Flush drinking water lines and disinfect if necessary. Dispose of contaminated water properly, then rinse and refill.
+[09:15] Restore the system. Remove the gauge and all temporary closures safely. Reinstall any fittings or meters that were removed. CAUTION! This procedure is a recommendation. It does not replace country-specific regulations.
+[09:33] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

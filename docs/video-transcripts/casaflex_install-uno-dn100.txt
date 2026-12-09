@@ -1,0 +1,31 @@
+# site/casaflex/media/install-uno-dn100.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CASAFLEX UNO Connection Fitting, DN100. This video takes you through the installation step by step.
+[00:09] Before you start, CASAFLEX may only be installed by personnel trained by BRUGG. Read the installation manual and wear your protective equipment. Keep in mind that the coils are under high tension.
+[00:24] Laying the pipe, cut the straps one after the other, working from the outside inward, and unroll the coil in the trench or right next to it. Below 41 degrees Fahrenheit, store the coil in a heated space or warm up the jacket and lay the pipe immediately. Never bend the pipe tighter than its minimum bending radius.
+[00:47] Step 1. Get the components and your tools ready. You only need standard hand tools. The fitting is bolted together and seals with a graphite ring. No welding is required on the pipe.
+[01:01] Step 2. Straighten about 1 meter of pipe with a bending device if necessary. Fix the pipe securely, for example on an assembly stand. Use protective jaws in a vice.
+[01:15] Step 3. Mark the stripping length on the casing. 4.7 inches, 120 millimeters.
+[01:23] Step 4, mark a line around the casing using the protection cap as a guide.
+[01:30] Step 5. Cut around the casing with the saw. Do not cut the monitoring wires.
+[01:37] Step 6. Cut the casing lengthwise with the knife.
+[01:41] Step 7. Remove the casing.
+[01:45] Remove the foam with the knife. Do not cut the monitoring wires.
+[01:51] Step 9, bend the monitoring wires backward out of the way.
+[01:57] Step 10, mark the corrugated pipe measured from the end of the casing, 3.5 inches, 90 millimeters.
+[02:06] Step 11. Fit the clamp at the mark and check the distance at three points around the pipe.
+[02:13] Step 12, saw through the corrugated pipe using the face of the clamp as a guide.
+[02:20] Step 13. Insert a cloth and remove all burrs from the inside of the pipe.
+[02:27] Step 14. Remove all burrs from the outside of the pipe.
+[02:32] Step 15. Clean the outer surface with a stainless steel brush and remove all traces of insulation.
+[02:40] Step 16. Remove the cloth and all shavings.
+[02:45] Step 17. Screw the backup ring into the corrugated pipe. It must protrude from the end of the pipe by about 30 millimeters.
+[02:56] Step 18. Screw the thrust collar onto the corrugated pipe over the full length of its thread until it is tight.
+[03:05] Step 19. Push the connection piece tightly against the backup ring. Screw the backup ring in or out until the gap between connection piece and thrust collar is correct. The gap must be 1.5 to 2 millimeters.
+[03:22] Step 20, remove the connection piece and push the graphite sealing ring over its whole length into the gap between backup ring and thrust collar.
+[03:33] Step 21. Push the connection piece against the thrust collar using the pre-installation bolts. Grease or oil the bolts so they do not break. Lubricate the bolts.
+[03:46] Step 22. Tighten the pre-installation bolts until the permanent bolts fit. Replace them one by one and tighten all permanent bolts clockwise until both flanges meet all the way round.
+[04:01] Step 23, if required, fit the O-ring.
+[04:06] Step 24, guide the connecting cable through the O-ring and connect it to the monitoring wires following the separate instruction. Seal the transition from the metal cap to the pipe with a shrink sleeve.
+[04:20] That's it, a permanent, pressure-tight connection made with hand tools and without any welding on the pipe. For training and support, contact your BRUGG Pipes team.

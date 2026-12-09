@@ -1,0 +1,15 @@
+# site/casaflex/media/product.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] COSSA Flex from BRUGG Pipes, the flexible, pre-insulated stainless steel pipe for district heating, high temperature networks, and steam condensate.
+[00:11] At its core is a helically corrugated stainless steel carrier pipe. It is insulated with PIR foam reinforced by an expanded metal mesh and protected by a tough polyethylene jacket. Three monitoring wires are built in for leak detection.
+[00:31] COSI-Flex is built for demanding networks. It runs continuously at up to 302 degrees Fahrenheit with peaks of 356 degrees at pressure ratings PN16 and PN25. That makes it suitable for district heating, high temperature hot water, and steam condensate return lines.
+[00:55] Advantage 1, Trench and Labor. Take 375 feet of trench with a 3-inch supply and return line. A rigid, welded system needs 30 field welds, 26 joint casings, and a trench 44 inches wide. CASAFLEX needs a trench of only 26 inches and no welding at all. At a union labor rate of $120 per hour.
+[01:21] That is about 70% less trench in labor cost.
+[01:26] Advantage 2, fast installation. The pipe is unrolled straight from the coil into the trench. There are no field welds and no joint casings in the ground. The end connections are bolted on with hand tools. In our reference case, that is one day of pipework instead of about a week.
+[01:47] Advantage 3, long lengths. COSA Flex is produced endlessly and delivered on coils cut to the length of your project. In 3/4 inch, a single coil holds more than 1,500 feet. 3 inch pipe comes in lengths of up to 377 feet. That means long runs with no joints buried in the ground.
+[02:11] Advantage 4, COSA Flex is self compensating. A rigid steel pipe grows by more than 5 inches over this distance when it heats up. It needs expansion loops, expansion pads and anchors. With COSA Flex, the corrugated carrier pipe takes up the expansion by itself. No loops, no anchors and no pipe statics for expansion.
+[02:36] Advantage 5, The Bending Radius. CASAFLEX bends with a radius from 3.3 feet. It passes over or under existing utilities and follows the shortest route without a single elbow to weld.
+[02:52] The connection is just as simple. The CASAFLEX fitting seals with a graphite ring and is bolted together with no welding on the pipe. The monitoring wires are carried through for continuous leak detection.
+[03:07] Why BRUGG? BRUGG Pipes is the only supplier with the whole portfolio. Rigid, pre-insulated systems and flexible systems from one source. About six and a half million feet of CASAFLEX are in the ground with more than 100,000 connections in service. And BRUGG supports your project with engineering and installer training.
+[03:31] CASAFLEX. Less trench and labor, fast to install, long lengths, self compensating and flexible. Talk to BRUGG Pipes about your next project.

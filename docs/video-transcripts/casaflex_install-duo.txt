@@ -1,0 +1,26 @@
+# site/casaflex/media/install-duo.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] COSI Flex Duo Connection Fitting, PN16. This video takes you through the installation step by step.
+[00:09] Before you start, CASAFLEX may only be installed by personnel trained by BRUGG. Read the installation manual and wear your protective equipment. Keep in mind that the coils are under high tension.
+[00:24] Laying the pipe, cut the straps one after the other, working from the outside inward, and unroll the coil in the trench or right next to it. Below 32 degrees Fahrenheit, store the coil in a heated space or warm up the jacket and lay the pipe immediately. Never bend the pipe tighter than its minimum bending radius.
+[00:47] Step 1. Get the components and your tools ready. You only need standard hand tools. The fitting is bolted together and seals with a graphite ring. No welding is required on the pipe.
+[01:01] Step 2. Mark the stripping length on the casing. DN20 and DN25. 50mm, DN32. 80mm, DN40 and DN50. 100mm. 50mm for DN20 and 25. 80mm for DN32. And 100mm for DN40 and 50.
+[01:27] Step 3, saw the casing along the mark. The cutting depth equals the height of the saw blade. Do not damage the carrier pipes or monitoring wires.
+[01:38] Step 4. Cut the casing lengthwise with a knife and peel off the P.E. jacket.
+[01:44] Step 5. Remove the expanded metal mesh and expose the carrier pipes and monitoring wires with the knife. The expanded metal mesh has sharp edges.
+[01:56] Step 6. Brush the outer surface of both carrier pipes to bear metal with a stainless steel brush. The pipe surface is the sealing surface.
+[02:07] Step 7. Clean the surfaces between the two pipes to bear metal with a twisted strip of abrasive cloth.
+[02:15] Step 8. Remove the burrs from the pipe ends inside and outside with a half-round file.
+[02:23] Step 9. Pull the pressure plate over the carrier pipes, spreading the pipes with the wooden wedge. The recesses must point toward the pipe end.
+[02:33] Step 10. Screw the pressure rings onto the carrier pipes. The larger diameter points toward the pressure plate.
+[02:42] Step 11. Screw the backup rings into the carrier pipes to the end of the thread. The cylindrical shoulder must be flush with the end of the corrugated pipe.
+[02:54] Step 12. Push the connection pieces against the backup rings. Turn the pressure rings in or out until the gap between connection piece and pressure ring is correct. The gap is about half a millimeter.
+[03:09] Step 13. Remove the connection pieces and push the pressure rings into the recesses of the pressure plate. Do not rotate the backup ring or the pressure ring.
+[03:20] Step 14. Place a graphite sealing ring onto each pipe end.
+[03:26] Step 15, refit the connection pieces.
+[03:30] Step 16. Push the cone plate over the connection pieces. The larger diameter points toward the pipe.
+[03:39] Step 17, lubricate and insert the screws. Pre-tighten the two inner screws, M8 to 30 Newton meters, M10 to 60 Newton meters, M12 to 100 Newton meters. Then tighten all screws crosswise in stages until the comb plate touches the pressure plate.
+[04:01] Step 18. If required, connect the monitoring wires. Fit the protection cap and fix it with clamps. For type 60 plus 60, the cap is shrunk on.
+[04:13] Step 19, the connection is complete.
+[04:17] That's it, a permanent, pressure-tight connection made with hand tools and without any welding on the pipe. For training and support, contact your BRUGG Pipes team.

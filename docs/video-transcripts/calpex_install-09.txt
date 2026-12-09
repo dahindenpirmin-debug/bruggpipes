@@ -1,0 +1,13 @@
+# site/calpex/media/install-09.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions, squeeze off tool.
+[00:05] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots, and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Risk of scalding. The line is under pressure and hot. Reduce pressure and temperature as far as possible before squeezing.
+[00:31] What it is for, temporarily shuts off PE and P/EX pipes even under pressure without a shut-off valve. For branch connections on networks that cannot be shut down and for repairs. Draining, refilling and venting are kept to a minimum. Saves time and cost and is easy to handle.
+[00:52] 2 tools. Manual squeeze tool 32-63mm. Hydraulic squeeze tool 75-160mm. One fixed and one movable clamp in a frame that safely absorbs the forces. Clamps are rounded and smooth and stay parallel.
+[01:13] Clean and select. Squeeze according to DVGW data sheet GW332. Clean dirt from the squeeze point. Select the tool for the pipe outside diameter.
+[01:27] Set the limit stop for the nominal wall thickness. The clamp distance for each carrier pipe size is shown in the table. Keep a distance of about five pipe diameters from the nearest connection.
+[01:41] Squeeze, attach the tool. Squeeze swiftly until the limit stop is reached. CAUTION! Do not squeeze at outside temperatures below 5 degrees Celsius.
+[01:53] Release. When the work on the line is finished, release and remove the tool. Thanks to the memory effect, the pipe returns to its original shape. Rerounding is usually not required.
+[02:07] Inspect and mark. Visually check the squeeze point for damage. Perform a leak test. Mark the squeeze point permanently, for example with a PE band or clamp.
+[02:19] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.

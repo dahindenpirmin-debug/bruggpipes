@@ -1,0 +1,7 @@
+# site/academy/inducon/media/m3.mp4 - ORIGINAL vor der Neuvertonung (automatische Transkription, Whisper small.en; Produktnamen vereinheitlicht). M/F = Stimme.
+
+[00:00] F: Module 3, Safety and Qualification.
+[00:04] M: The magnetic field is strongest near the coil. While welding, people with pacemakers and pregnant women keep at least 3.3 feet, one meter, away. Jewelry, watches, phones and implants can heat up in the field, so take them off or keep them away. The occupational exposure limit is met at 12 inches, 30 centimeters, from the coil.
+[00:27] F: Use the equipment only for INDUCON joints on PREMANT pipe and only with casings and jackets approved or certified by BRUGG. Other brands can give faulty welds and no guarantee is given for them. Never open the generator. Return a faulty unit to BRUGG and follow local codes and OSHA rules on site.
+[00:48] M: Only trained and certified installers may weld. Level 3 Installer After a joint installation course and practice to AGFW worksheet FW603 or equivalent. Level 2 Installer Plus At least 100 INDUCON welds and may train level 3. Level 1 Expert At least 500 welds and may train levels 2 and 3. No certificate, no INDUCON and no warranty claims without certified installers.
+[01:15] F: That is module 3. Next, preparing the joint.

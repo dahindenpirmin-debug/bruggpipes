@@ -1,0 +1,9 @@
+# site/academy/inducon/media/m6.mp4 - ORIGINAL vor der Neuvertonung (automatische Transkription, Whisper small.en; Produktnamen vereinheitlicht). M/F = Stimme.
+
+[00:00] F: Module 6 – Finishing, Testing, and Troubleshooting.
+[00:05] M: When the casing has cooled to 104 degrees Fahrenheit, 40 degrees Celsius, remove the tapes. Discard the crepe tape and keep the PTFE tape. Check the weld numbers next to each seam and photograph the whole casing for the record.
+[00:22] F: To perfect each seam, it must be even and closed all the way round. Then leak test the casing with air at 2.9 psi, 0.2 bar for 3 minutes without pressure drop and check all sealing points with leak spray. After that, the joint is foamed and closed as in the joint installation instructions.
+[00:43] M: The programs fit most jobs. Adjust only when the first weld or the conditions tell you to and never by more than 10%. Too firm in the finger test means too cold. Raise power or time. A dark brown cover strip means too warm. Shorten the time.
+[01:02] F: The most common error codes, 10 means the mains voltage is out of range. 16 and 17 point to the coil tool. 22 means the coil does not sit over the welding band. For any generator fault, return the unit to BRUGG. Do not open it.
+[01:18] M: You have completed the INDUCON online training.
+[01:22] M: take the certification test below. Your result is sent to BRUGG Pipes and with the hands-on training, it leads to your INDUCON certificate.

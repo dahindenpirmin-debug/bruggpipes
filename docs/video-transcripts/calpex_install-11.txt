@@ -1,0 +1,28 @@
+# site/calpex/media/install-11.mp4
+# Automatische Transkription (Whisper small.en, lokal), Produktnamen vereinheitlicht; kann einzelne Hoerfehler enthalten. Zeit = Start des Abschnitts.
+
+[00:00] CALPEX installation instructions. Electrofusion coupler for PEXA.
+[00:07] Safety first. Read the full instruction manual before you start. Wear a hard hat, safety glasses, safety boots, and gloves. Installation by trained and authorized personnel only. Follow all national and local codes and safety regulations. Only trained staff with proof of training may weld electro fusion fittings. Keep fittings in their PE bag, dry and away from light.
+[00:32] at about 20 degrees Celsius until just before welding.
+[00:37] How it works. The fittings are made of orange UV stabilized cross-linked polyethylene with an integrated resistance wire. A recognition resistor in every fitting sets the welding parameters automatically on the BRUGG Mono-Matic welding unit. The unit monitors the weld and reports faults with a warning tone and on the display.
+[01:01] Power supply. Start the generator first, then plug in the welding unit and connect no other loads. Unplug the welding unit before you stop the generator. Never extend the welding cable.
+[01:13] Fitting and welding unit must be between minus 10 and plus 45 degrees Celsius. Generator sizes and extension cable cross sections are shown in the table. For the 110 volt version, ask your drug sales office about generator requirements.
+[01:31] Inspect. Checkpipe ends and fitting for damage and crushing. Press oval pipes back into a round shape.
+[01:39] Cut to length. The cut must be straight, square to the pipe axis and free of burrs.
+[01:46] cut angle. Observe the permissible deviation of the cut face from square. The limits for each pipe size are shown in the table.
+[01:56] Mark the scraping area with a pen in a contrasting color. The scraping length for each size is shown in the table. Do not use the fitting itself for marking.
+[02:08] Scrape the pipe twice using a rotary scraper. A hand scraper is for touch-up only. The minimum outside diameter after scraping is shown in the table.
+[02:19] Remove residues and check. Remove all remaining color completely with a hand scraper. Check the minimum outside diameter with a circumference tape.
+[02:30] Clean the weld zone. The scraped area must be free of dust and grease. Clean with plenty of tangent cleaner or 99% ethyl alcohol and let it evaporate completely. Use only clean, unused, undied, lint-free absorbent wipes. Caution. Do not touch the weld zones. They must be dry and clean.
+[02:53] Unpack the fitting. Take the coupler out of its bag only now. If necessary, clean it with tangent.
+[03:01] Push on the coupler. Push the coupler completely onto the first pipe end. If it does not go on by hand, never use a steel hammer.
+[03:11] Fit the pipe clamp. Mount the universal pipe clamp as close to the coupler as possible.
+[03:18] Insert the second pipe. Prepare the second pipe end the same way. Push it completely into the coupler. Fix it with the pipe clamps. Caution! Never weld pipes that are not fully inserted and never weld without pipe clamps.
+[03:34] Connect the welding unit, red cable to the red contact. The welding parameters are detected automatically.
+[03:42] Press Start and Verify. Press the Start button. Compare the welding parameters on the display with the values printed on the fitting.
+[03:52] Check alignment. The joint must be aligned and free of tension. Check the insertion depth. If needed, release and clamp again.
+[04:02] Start the weld. Press the start button again to start welding. CAUTION! Do not move the pipes or pull the power plug during welding.
+[04:12] Welding finished. An acoustic signal sounds when welding is complete. Now remove the plugs.
+[04:19] Cooling time. Do not load the joint mechanically during the cooling time printed on the fitting. Remove the pipe clamp only after that time. For pipes under tension, such as coiled pipe, wait for the longer cooling times shown in the table.
+[04:36] If something goes wrong, fault message, power interruption or manual abort, cut out the joint and replace it. The same applies if the joint was loaded during welding or cooling. Never reuse an electro fusion fitting. Weld scraped pipe ends promptly. Pressure test the installation when it is complete.
+[04:58] Always follow the complete instruction manual supplied with the product. For questions, contact your BRUGG Pipes sales office.
