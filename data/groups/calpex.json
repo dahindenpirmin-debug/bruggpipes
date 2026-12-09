@@ -8,7 +8,7 @@
   "card_bullets": [
     "Temperature: 176 °F, max. 203 °F",
     "Pressure: 100 psi at 180 °F",
-    "Sizes: ¾\" to 5½\""
+    "Sizes: ¾\" to 2\" ASTM"
   ],
   "legacy": true,
   "tagline": "CALPEX – Flexible Pre-Insulated PEX Pipe for District Heating and Cooling",
@@ -341,6 +341,6 @@
   "card_metric": [
     "80 °C, max. 95 °C",
     "6.9 bar at 82 °C",
-    "25 to 140 mm"
+    "25 to 140 mm metric"
   ]
 }
