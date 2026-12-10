@@ -116,5 +116,19 @@
     "10 bar",
     "DN 25 to DN 80"
   ],
-  "card_leak": "Double wall, monitored"
+  "card_leak": "Double wall, monitored",
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Germany",
+        "year": "2026",
+        "title": "Coolant lines at a hydrogen filling station",
+        "text": "The coolant for the dispensers is classified as hazardous to water. Two sections of FLEXWELL safety pipe FSR 48/71, each about 50 m (164 ft) long, carry it in a double-wall system.",
+        "image": "/media/refs/flexwell-hl-hydrogen.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/double-walled-cooling-pipes-for-hydrogen-filling-station-in-germany/"
+      }
+    ]
+  }
 }

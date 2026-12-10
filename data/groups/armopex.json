@@ -180,5 +180,27 @@
     "85 °C",
     "12 bar",
     "40 to 125 mm"
-  ]
+  ],
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Grobbendonk, Belgium",
+        "year": "2026",
+        "title": "Installed in two days",
+        "text": "A rigid pre-insulated steel system was planned. ARMOPEX UNO 125/182 (DN 100), rated 12 bar (174 psi), replaced it and simplified the installation.",
+        "image": "/media/refs/armopex-grobbendonk.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/heating-pipe-installed-in-two-days-in-grobbendonk-belgium/"
+      },
+      {
+        "place": "Olomouc, Czech Republic",
+        "year": "2026",
+        "title": "560 m (1,837 ft) through a zoo",
+        "text": "ARMOPEX 63/126 connects a new aquarium building to the heating station. The route passes animal enclosures and 70 m (230 ft) of woodland.",
+        "image": "/media/refs/armopex-olomouc.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/efficient-heat-supply-for-zoo-olomouc-with-armopex/"
+      }
+    ]
+  }
 }

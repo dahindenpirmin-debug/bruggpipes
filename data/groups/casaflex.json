@@ -198,5 +198,59 @@
     "16 or 25 bar",
     "DN 20 to DN 100"
   ],
-  "card_leak": "Monitoring wires"
+  "card_leak": "Monitoring wires",
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Zurich Airport, Switzerland",
+        "year": "2026",
+        "title": "New heating line during flight operations",
+        "text": "Two CASAFLEX lines DN 100, each 78 m (256 ft) long, were routed through existing infrastructure between two buildings, around bends and height changes, while the airport kept running.",
+        "image": "/media/refs/casaflex-zurich-airport.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/new-heating-pipeline-at-zurich-airport-during-flight-operations/"
+      },
+      {
+        "place": "Pfaffnau, Switzerland",
+        "year": "2025",
+        "title": "270 m (886 ft) of DN 100 in one delivery",
+        "text": "CASAFLEX UNO 127/202 for the Roggwil to St. Urban network, delivered on two oversized reel trailers and installed with fittings and joint casings by BRUGG Pipes.",
+        "image": "/media/refs/casaflex-st-urban.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/270-m-casaflex-for-the-roggwil-st-urban-district-heating-network-switzerland/"
+      },
+      {
+        "place": "Grächen, Switzerland",
+        "year": "2025",
+        "title": "Steep slope at 1,600 m (5,250 ft)",
+        "text": "70 m (230 ft) of CASAFLEX 60+60/162 laid on very steep mountain terrain with a crawler cable winch.",
+        "image": "/media/refs/casaflex-graechen.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/challenging-installation-in-the-mountains-casaflex-for-graechen/"
+      },
+      {
+        "place": "St. Moritz, Switzerland",
+        "year": "2024",
+        "title": "Laid at night, road open by day",
+        "text": "The CASAFLEX line was installed between 8 p.m. and 2 a.m., so an important road in the resort did not have to close during the day.",
+        "image": "/media/refs/casaflex-st-moritz.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/night-time-operation-for-pipe-laying-in-st-moritz/"
+      },
+      {
+        "place": "Zofingen, Switzerland",
+        "year": "2024",
+        "title": "House connections in a historic old town",
+        "text": "CASAFLEX DUO and PREMANT connect several buildings in narrow streets to the existing network of StWZ Energie AG.",
+        "image": "/media/refs/casaflex-zofingen.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/efficient-district-heating-supply-for-the-old-town-of-zofingen/"
+      },
+      {
+        "place": "Kirchleerau, Switzerland",
+        "year": "2024",
+        "title": "1.8 km (1.1 mi) along the village road",
+        "text": "CASAFLEX was chosen for a village heating line with little room beside the road and many house connections.",
+        "image": "/media/refs/casaflex-kirchleerau.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/flexible-casaflex-for-efficient-district-heating-networks-in-kirchleerau-switzerland/"
+      }
+    ]
+  }
 }

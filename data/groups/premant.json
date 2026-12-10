@@ -282,5 +282,59 @@
         "url": "https://www.bruggpipes.com/fileadmin/user_upload/downloads/produkte/01-nah-und-fernwaerme/premant/zertifikate/20250613_BRUGG-Pipes_Freigabe_Pressverbindungssystem_FIPE.pdf"
       }
     ]
+  },
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Münster, Germany",
+        "year": "2026",
+        "title": "Two DN 600 lines pulled through microtunnels",
+        "text": "Two PREMANT lines DN 600 with an 800 mm (31.5 in) jacket, each 116 m (381 ft) long, were pulled through concrete microtunnels about 5 m (16 ft) below a built-up street. No trench had to be opened across the road.",
+        "image": "/media/refs/premant-muenster.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/district-heating-in-muenster-germany-pipe-pulling-in-microtunnels/"
+      },
+      {
+        "place": "Rotkreuz, Switzerland",
+        "year": "2026",
+        "title": "District heating across the A4 motorway",
+        "text": "PREMANT runs over a 48 m (157 ft) truss bridge across the motorway and connects the Ennetsee heating network of WWZ AG.",
+        "image": "/media/refs/premant-a4-bridge.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/when-pipes-cross-bridges-district-heating-over-switzerlands-a4/"
+      },
+      {
+        "place": "Upper Bavaria, Germany",
+        "year": "2025",
+        "title": "2.7 km (1.7 mi) for a biomass heating network",
+        "text": "About 160 households get their heat from a 20 MW biomass plant. BRUGG Pipes supplied the PREMANT pipe and insulated the joints on site.",
+        "image": "/media/refs/premant-upper-bavaria.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/2-7-km-of-premant-pipes-for-district-heating-in-upper-bavaria/"
+      },
+      {
+        "place": "Dielsdorf, Switzerland",
+        "year": "2025",
+        "title": "Waste heat from a data center",
+        "text": "First phase of a network that uses data center waste heat: more than 1.5 km (0.9 mi) of PREMANT in 126 lengths of 12 m (39 ft), with a diameter above 70 cm (28 in).",
+        "image": "/media/refs/premant-dielsdorf.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/turning-waste-heat-into-heating-premant-pipe-system-for-a-district-heating-network-at-a-data-centre/"
+      },
+      {
+        "place": "Cologne, Germany",
+        "year": "2025",
+        "title": "1,400 m (4,593 ft) of DN 350 for RheinEnergie",
+        "text": "PREMANT DN 350/500 with ball valves, tied into the existing DN 250 network of the city.",
+        "image": "/media/refs/premant-cologne.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/expansion-of-the-district-heating-network-in-cologne-precision-in-a-major-project/"
+      },
+      {
+        "place": "Inwil, Switzerland",
+        "year": "2024",
+        "title": "Under the river Reuss and the A14 highway",
+        "text": "A 2.5 km (1.6 mi) section of the Ennetsee network. PREMANT crosses below the river and the highway; the heat comes from a waste incineration plant.",
+        "image": "/media/refs/premant-inwil.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/under-the-reuss-and-a14-highway-premant-pipe-laying-for-the-ennetsee-heating-network/"
+      }
+    ]
   }
 }

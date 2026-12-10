@@ -123,6 +123,8 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     """give a hand-built page the common header, section navigation and footer"""
     old=re.search(r'<nav class="tabs3".*?</nav>',h,re.S).group(0)
     tabs=[(html.unescape(l),u) for u,l in re.findall(r'<a href="(#[^"]+)">(.*?)</a>',old) if u!='#contact']
+    if 'id="references"' in h and not any(u=='#references' for _,u in tabs):
+        k=next((i for i,t in enumerate(tabs) if t[1]=='#documents'),len(tabs)); tabs.insert(k,('References','#references'))
     if 'id="video"' in h and not any(u=='#video' for _,u in tabs):
         k=next((i for i,t in enumerate(tabs) if t[1]=='#documents'),len(tabs)); tabs.insert(k,('Video','#video'))
     h=re.sub(r'<div class="hnav">.*?</nav></div></div></div>',lambda m:chrome_head(root,active),h,count=1,flags=re.S)

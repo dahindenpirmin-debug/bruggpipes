@@ -333,5 +333,51 @@
     "80 °C, max. 95 °C",
     "6.9 bar at 82 °C",
     "25 to 140 mm metric"
-  ]
+  ],
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Les Sables d'Olonne, France",
+        "year": "2025",
+        "title": "Heat from the sea",
+        "text": "1,230 m (4,035 ft) of CALPEX PUR-KING on six drums of 205 m (673 ft) each, for a district heating network that takes its energy from seawater.",
+        "image": "/media/refs/calpex-les-sables.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/from-beach-to-heat-source-calpex-pur-king-for-thalassothermal-project-in-france/"
+      },
+      {
+        "place": "Mettmenstetten, Switzerland",
+        "year": "2024",
+        "title": "250 m (820 ft) for a school",
+        "text": "CALPEX PUR-KING DUO connects the new buildings of an elementary school, building to building, across the school grounds.",
+        "image": "/media/refs/calpex-mettmenstetten.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/efficient-heat-supply-for-mettmenstetten-elementary-school/"
+      },
+      {
+        "place": "Aeugst am Albis, Switzerland",
+        "year": "2024",
+        "title": "Four lines for a farm energy network",
+        "text": "Four CALPEX PUR-KING lines from a woodchip heating plant; the longest section is 113 m (371 ft).",
+        "image": "/media/refs/calpex-goetschihof.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/four-calpex-pur-king-pipe-systems-for-the-goetschihof-energy-network/"
+      },
+      {
+        "place": "Lostorf, Switzerland",
+        "year": "2024",
+        "title": "Training campus of suissetec",
+        "text": "Four CALPEX PUR-KING pipes, supply and return, connect a new building on the campus of the Swiss building technology association.",
+        "image": "/media/refs/calpex-lostorf.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/brugg-pipes-installs-calpex-pur-king-for-suissetec/"
+      },
+      {
+        "place": "Riehen, Switzerland",
+        "year": "2024",
+        "title": "Fondation Beyeler museum",
+        "text": "About 800 m (2,625 ft) of CALPEX in three stages connect the new museum building and a pavilion to district heating.",
+        "image": "/media/refs/calpex-beyeler.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/pre-insulated-and-efficient-calpex-for-the-fondation-beyeler/"
+      }
+    ]
+  }
 }

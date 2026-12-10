@@ -100,5 +100,35 @@
       "file": "/inducon/docs/operating-instructions.pdf",
       "download_name": "8_PRE_INDUCON Operating Instructions_2026 Feb.pdf"
     }
-  ]
+  ],
+  "references": {
+    "source": "https://www.bruggpipes.com/en/news/",
+    "checked": "2026-12-10",
+    "items": [
+      {
+        "place": "Euskirchen, Germany",
+        "year": "2026",
+        "title": "4,300 m (14,100 ft) of PREMANT with welded casings",
+        "text": "INDUCON joints on DN 250/450 and DN 200/355 pipe, including two horizontal directional drilling sections of 132 m (433 ft) each.",
+        "image": "/media/refs/inducon-euskirchen.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/euskirchen-germany-inducon-welding-for-district-heating-pipes/"
+      },
+      {
+        "place": "Sempach, Switzerland",
+        "year": "2025",
+        "title": "Transfer line in groundwater",
+        "text": "A 2.2 km (1.4 mi) line between two heating plants. In groundwater-bearing layers the joints were sealed with INDUCON induction welding.",
+        "image": "/media/refs/inducon-sempach.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/technically-demanding-transfer-line-in-sempach-switzerland/"
+      },
+      {
+        "place": "Buchs SG, Switzerland",
+        "year": "2024",
+        "title": "DN 350 culvert below a watercourse",
+        "text": "PREMANT pipe with INDUCON casings, installed underground through a local stream to clear the site of a new building.",
+        "image": "/media/refs/inducon-buchs.jpg",
+        "url": "https://www.bruggpipes.com/en/news/article/successful-installation-of-a-dn-350-culvert-under-gruenaustrasse-in-buchs-sg/"
+      }
+    ]
+  }
 }

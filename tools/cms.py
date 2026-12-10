@@ -63,6 +63,18 @@ def cert_list(G):
     for x in xs:
         out+=f'<li><div><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span></div><em>{e(x.get("note"))}</em><a class="dl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Open PDF on bruggpipes.com: {e(x.get("title"))}">Open PDF</a></li>'
     return out+'</ul>'
+REF_CSS='<style>.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}.refc{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line)}.refc img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#E6E9F1}.refb{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}.refm{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}.refc h3{font:700 19px/1.25 var(--display);margin:0 0 8px}.refc p.reft{font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 14px}.refc a{margin-top:auto;font:600 14.5px var(--body);color:var(--blue);min-height:44px;display:inline-flex;align-items:center}.refmore{margin-top:22px}.refmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--blue);color:var(--blue);font:600 15px var(--body)}.refmore>summary::-webkit-details-marker{display:none}.refmore[open]>summary{display:none}.refmore .refs{margin-top:0}.refnote{margin:18px 0 0;font-size:14px;color:var(--grey)}@media (max-width:1000px){.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.refs{grid-template-columns:1fr}}</style>'
+def ref_section(G):
+    """reference projects of a product group (key "references": items with place, year, title, text, image, url)"""
+    xs=[x for x in ((G.get('references') or {}).get('items') or []) if str(x.get('url') or '').startswith('https://www.bruggpipes.com/')]
+    if not xs: return ''
+    def card(x): return (f'<article class="refc"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb"><p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
+                         f'<a href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Project report on bruggpipes.com: {e(x.get("title"))}">Project report on bruggpipes.com</a></div></article>')
+    first,rest=xs[:3],xs[3:]
+    more=(f'<details class="refmore"><summary>Show {len(rest)} more project{"s" if len(rest)!=1 else ""}</summary><div class="refs">'+''.join(card(x) for x in rest)+'</div></details>') if rest else ''
+    n=G.get('name') or ''
+    return (REF_CSS+f'<section id="references"><div class="wrap"><p class="eyebrow">Reference projects</p><h2>{e(n)} in the ground.</h2>'
+            f'<div class="refs">'+''.join(card(x) for x in first)+'</div>'+more+'<p class="refnote">Projects in Europe, from the project reports of the BRUGG Group. The reports open on bruggpipes.com in a new tab.</p></div></section>')
 def apply_group(h,G,p):
     V=items(G,'videos'); D=items(G,'documents'); inst=[x for x in V if x['id']!='product']
     have={x['id'] for x in D}
@@ -74,6 +86,8 @@ def apply_group(h,G,p):
         h=re.sub(r'<div class="inst"><div class="videobox">.*?</div>\s*<div><div class="tabs"[^>]*>.*?</div>(?=<div class="mlinks">)','<div><div>',h,count=1,flags=re.S)
         h=re.sub(r'(<section id="installation".*?<p class="lead">)(.*?)(</p>)',lambda m:m.group(1)+' '.join(x for x in re.split(r'(?<=[.!?])\s+',m.group(2)) if 'video' not in x.lower() and x.strip()!='Pick yours.')+m.group(3),h,count=1,flags=re.S)
     if D: h=re.sub(r'(<h2>Everything you need, one file each\.</h2>).*?(<p id="dlmsg")',lambda m:m.group(1)+doc_groups(D,G)+m.group(2),h,count=1,flags=re.S)
+    rs=ref_section(G)
+    if rs and 'id="references"' not in h: h=re.sub(r'(<section id="documents")',lambda m:rs+m.group(1),h,count=1)
     if inst:
         tabs=''.join(f'<button type="button" class="tab{" on" if i==0 else ""}" id="tab-{e(x["id"])}" data-v="{e(x["id"])}" data-src="{e(x["file"])}" data-poster="{e(x.get("poster"))}" aria-pressed="{"true" if i==0 else "false"}"><b>{e(x.get("title"))}</b><span>{e(x.get("description"))}</span><em>{e(x.get("duration"))}</em></button>' for i,x in enumerate(inst))
         h=re.sub(r'(<div class="tabs" role="group" aria-label="[^"]*">).*?(</div>\s*<div class="mlinks">)',lambda m:m.group(1)+tabs+m.group(2),h,count=1,flags=re.S)
