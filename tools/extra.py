@@ -12,7 +12,7 @@ def groups():
 def refcard(x,slug,name):
     return (f'<article class="refc" data-p="{slug}"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb">'
             f'<p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
-            f'<p class="refp"><a href="../{slug}/">{e(name)}</a></p><a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Project report on bruggpipes.com: {e(x.get("title"))}">Project report on bruggpipes.com</a></div></article>')
+            f'<p class="refp"><a href="../{slug}/">{e(name)}</a></p><a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(x.get("link") or "Project report on bruggpipes.com")}: {e(x.get("title"))}">{e(x.get("link") or "Project report on bruggpipes.com")}</a></div></article>')
 APPS=[
  ('heating','District heating','Hot water networks for campuses, cities and utilities. Rigid steel for the mains, flexible pipe from the coil for branches and house connections.',
   [('premant','Rigid, steel','Up to 291 °F (144 °C)'),('casaflex','Flexible, stainless steel','Up to 302 °F (150 °C), also steam condensate'),('calpex','Flexible, PEX-a','176 °F (80 °C) continuous'),('armopex','Flexible, reinforced PE-Xa','185 °F (85 °C), 174 psi (12 bar)')],
@@ -37,7 +37,7 @@ def build(page):
     chips='<button type="button" class="chip on" data-f="all" aria-pressed="true">All ('+str(len(allrefs))+')</button>'+''.join(f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{e(G[s].get("name"))} ({sum(1 for a,_,_ in allrefs if a==s)})</button>' for s in prods)
     body=(f'<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / References</p><h1>Reference projects.</h1><p class="sub">{len(allrefs)} projects built with BRUGG pipe systems. Choose a product to narrow the list.</p></div></header>\n<main>'
           f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n) for s,n,x in allrefs)+
-          '</div><p class="refnote">Projects in Europe, from the project reports of the BRUGG Group. The reports open on bruggpipes.com in a new tab.</p></div></section>'
+          '</div><p class="refnote">Projects in Europe, from the project reports and case studies of the BRUGG Group. Reports and case studies open in a new tab.</p></div></section>'
           '<script src="../assets/extra.js" defer></script>')
     h=page('References: BRUGG Pipes North America','../',[('Projects','#projects')],body,'Reference projects from the project reports on bruggpipes.com.','Reference projects built with PREMANT, CASAFLEX, CALPEX, ARMOPEX, FLEXWELL-HL and INDUCON.')
     h=h.replace('</head>','<link rel="stylesheet" href="../assets/extra.css"></head>',1)
