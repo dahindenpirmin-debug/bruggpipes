@@ -87,7 +87,7 @@ def footer(root,note):
 <div class="fbrand"><a href="{root}"><img src="/media/logo.png" alt="BRUGG Pipes" width="150"></a><p class="group">A BRUGG GROUP COMPANY</p><p>Flexible and pre-insulated pipe systems for North America.</p>
 <p class="fcontact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/"{x}>bruggpipes.com</a></p></div>
 <nav aria-label="Products"><h2 class="fh">Products</h2><ul>{prods}</ul></nav>
-<nav aria-label="Tools and training"><h2 class="fh">Tools and training</h2><ul><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173&amp;languageIso=en"{x}>CAD / BIM library</a></li></ul></nav>
+<nav aria-label="Tools and training"><h2 class="fh">Tools and training</h2><ul><li><a href="{root}applications/">Applications</a></li><li><a href="{root}references/">References</a></li><li><a href="{root}configurator/">Configurator</a></li><li><a href="{root}bioflex/sizing.html">BIOFLEX sizing tool</a></li><li><a href="{root}academy/">Academy</a></li><li><a href="{root}academy/#installation">Installation library</a></li><li><a href="https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173&amp;languageIso=en"{x}>CAD / BIM library</a></li></ul></nav>
 <nav aria-label="Company"><h2 class="fh">Company</h2><ul><li><a href="{root}contact/">Contact and distributors</a></li><li><a href="https://www.bruggpipes.com/us/legal-notice/"{x}>Legal notice</a></li><li><a href="https://www.bruggpipes.com/us/privacy-policy/"{x}>Privacy policy</a></li><li><a href="https://www.bruggpipes.com/us/compliance/"{x}>Compliance</a></li><li><a href="https://www.bruggpipes.com/us/t-c/"{x}>Terms and conditions</a></li></ul></nav>
 </div></div><div class="fbar"><div class="fwrap"><p class="fnote">{note}</p>{SOCIAL}</div></div></footer>'''
 def headtags(title,desc):
@@ -743,6 +743,7 @@ def _doclist():
     return len(docs)
 print('document list for the submittal tool:',_doclist(),'documents')
 import contact; contact.build(page); print('contact page: ok')
+import extra; extra.build(page); print('applications and references pages: ok')
 print('built;',len(set(MISSING)),'files referenced in data/ are not in site/ and are hidden')
 
 # ---------- every page with the site header gets the compact sticky header script ----------

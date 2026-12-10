@@ -1,0 +1,55 @@
+"""Applications overview and reference collection. Built from data/groups/*.json; no facts of its own."""
+import json, os, html, glob
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+e=lambda s: html.escape(str(s or ''))
+ORDER=['premant','casaflex','calpex','armopex','bioflex','secon-x','flexwell-hl','inducon']
+def groups():
+    G={}
+    for s in ORDER:
+        p=f'{ROOT}/data/groups/{s}.json'
+        if os.path.isfile(p): G[s]=json.load(open(p,encoding='utf-8'))
+    return G
+def refcard(x,slug,name):
+    return (f'<article class="refc" data-p="{slug}"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb">'
+            f'<p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
+            f'<p class="refp"><a href="../{slug}/">{e(name)}</a></p><a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="Project report on bruggpipes.com: {e(x.get("title"))}">Project report on bruggpipes.com</a></div></article>')
+APPS=[
+ ('heating','District heating','Hot water networks for campuses, cities and utilities. Rigid steel for the mains, flexible pipe from the coil for branches and house connections.',
+  [('premant','Rigid, steel','Up to 291 °F (144 °C)'),('casaflex','Flexible, stainless steel','Up to 302 °F (150 °C), also steam condensate'),('calpex','Flexible, PEX-a','176 °F (80 °C) continuous'),('armopex','Flexible, reinforced PE-Xa','185 °F (85 °C), 174 psi (12 bar)')],
+  [('Find your system','../#finder'),('Open the configurator','../configurator/')]),
+ ('cooling','District cooling and chilled water','Chilled water lines between plant and buildings, pre-insulated at the factory.',
+  [('calpex','Flexible, PEX-a','Heating and chilled water'),('premant','Rigid, steel','Heating and cooling mains')],
+  [('Open the configurator','../configurator/')]),
+ ('biogas','Biogas and digester heating','Heating pipe inside the digester and the insulated line from the heat source to the tank.',
+  [('bioflex','Flexible stainless steel heating pipe','For digesters'),('calpex','Flexible, PEX-a','From the heat source to the digester')],
+  [('Size your digester heating','../bioflex/sizing.html')]),
+ ('fuel','Fuel systems','Double-wall fuel pipe for retail gas stations, marinas, generators, DEF and industry.',
+  [('secon-x','Stainless steel in a plastic secondary pipe','Underground, UL 971A'),('flexwell-hl','Two stainless steel pipes, one inside the other','Above and below ground, 2 h fire rating (UL 1369)')],
+  [('Find your distributor','../contact/')]),
+]
+APPREF={'heating':['premant','casaflex','calpex','armopex','inducon'],'cooling':[],'biogas':[],'fuel':['flexwell-hl']}
+def build(page):
+    G=groups()
+    allrefs=[(s,G[s].get('name') or s.upper(),x) for s in ORDER if s in G for x in ((G[s].get('references') or {}).get('items') or [])]
+    allrefs.sort(key=lambda t:-int(t[2].get('year') or 0))
+    # ---------- references ----------
+    prods=[s for s in ORDER if any(a==s for a,_,_ in allrefs)]
+    chips='<button type="button" class="chip on" data-f="all" aria-pressed="true">All ('+str(len(allrefs))+')</button>'+''.join(f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{e(G[s].get("name"))} ({sum(1 for a,_,_ in allrefs if a==s)})</button>' for s in prods)
+    body=(f'<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / References</p><h1>Reference projects.</h1><p class="sub">{len(allrefs)} projects built with BRUGG pipe systems. Choose a product to narrow the list.</p></div></header>\n<main>'
+          f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n) for s,n,x in allrefs)+
+          '</div><p class="refnote">Projects in Europe, from the project reports of the BRUGG Group. The reports open on bruggpipes.com in a new tab.</p></div></section>'
+          '<script src="../assets/extra.js" defer></script>')
+    h=page('References: BRUGG Pipes North America','../',[('Projects','#projects')],body,'Reference projects from the project reports on bruggpipes.com.','Reference projects built with PREMANT, CASAFLEX, CALPEX, ARMOPEX, FLEXWELL-HL and INDUCON.')
+    h=h.replace('</head>','<link rel="stylesheet" href="../assets/extra.css"></head>',1)
+    os.makedirs(ROOT+'/site/references',exist_ok=True); open(ROOT+'/site/references/index.html','w',encoding='utf-8').write(h)
+    # ---------- applications ----------
+    secs=''
+    for key,title,lead,ps,btns in APPS:
+        cards=''.join(f'<a class="apc" href="../{s}/"><span class="apim"><img src="{e(G[s].get("card_image"))}" alt="" loading="lazy"></span><b>{e(G[s].get("name"))}</b><span>{e(kind)}</span><small>{e(val)}</small></a>' for s,kind,val in ps if s in G)
+        n=sum(1 for a,_,_ in allrefs if a in APPREF[key])
+        links=''.join(f'<a class="btn" href="{u}">{e(t)}</a>' for t,u in btns)+(f'<a class="btn" href="../references/">{n} reference project{"s" if n!=1 else ""}</a>' if n else '')
+        secs+=f'<section id="{key}" class="xsec apsec"><div class="wrap"><h2>{e(title)}</h2><p class="lead">{e(lead)}</p><div class="apgrid">{cards}</div><div class="aplinks">{links}</div></div></section>'
+    body=('<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / Applications</p><h1>Find the pipe system for your application.</h1><p class="sub">Start from what you are building. Each application lists the BRUGG systems that fit.</p></div></header>\n<main>'+secs)
+    h=page('Applications: BRUGG Pipes North America','../',[(t,'#'+k) for k,t,_,_,_ in APPS],body,'','Pipe systems by application: district heating, district cooling, biogas and fuel systems.')
+    h=h.replace('</head>','<link rel="stylesheet" href="../assets/extra.css"></head>',1)
+    os.makedirs(ROOT+'/site/applications',exist_ok=True); open(ROOT+'/site/applications/index.html','w',encoding='utf-8').write(h)

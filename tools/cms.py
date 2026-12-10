@@ -74,7 +74,7 @@ def ref_section(G):
     more=(f'<details class="refmore"><summary>Show {len(rest)} more project{"s" if len(rest)!=1 else ""}</summary><div class="refs">'+''.join(card(x) for x in rest)+'</div></details>') if rest else ''
     n=G.get('name') or ''
     return (REF_CSS+f'<section id="references"><div class="wrap"><p class="eyebrow">Reference projects</p><h2>{e(n)} in the ground.</h2>'
-            f'<div class="refs">'+''.join(card(x) for x in first)+'</div>'+more+'<p class="refnote">Projects in Europe, from the project reports of the BRUGG Group. The reports open on bruggpipes.com in a new tab.</p></div></section>')
+            f'<div class="refs">'+''.join(card(x) for x in first)+'</div>'+more+'<p class="refnote">Projects in Europe, from the project reports of the BRUGG Group. The reports open on bruggpipes.com in a new tab. <a href="../references/">All reference projects</a></p></div></section>')
 def apply_group(h,G,p):
     V=items(G,'videos'); D=items(G,'documents'); inst=[x for x in V if x['id']!='product']
     have={x['id'] for x in D}
