@@ -1,7 +1,7 @@
 import re,os,html,json,math
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC=ROOT+'/src'; SITE=ROOT+'/site'; DATA=json.load(open(ROOT+'/data/products.json',encoding='utf-8'))
-CAD='https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173'
+CAD='https://brugg.partcommunity.com/3d-cad-models/brugg-pipes?info=brugg&amp;cwid=6173&amp;languageIso=en'
 def esc(x): return html.escape(x,quote=False)
 def render_table(s):
     def td(c,first):
