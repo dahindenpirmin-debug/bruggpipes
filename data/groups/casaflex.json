@@ -287,6 +287,50 @@
         "url": "/casaflex/docs/refs/Case_Study_CASAFLEX_Regensberg_2011.pdf",
         "link": "Case study (PDF)"
       }
-    ]
+    ],
+    "featured": {
+      "place": "Maine, United States",
+      "eyebrow": "U.S. reference project",
+      "title": "University of Maine: steam condensate lines replaced in days, not weeks.",
+      "text": "The university replaced its buried steam condensate lines with CASAFLEX. The pipe is direct-buried and came to site in coils, so the crew laid long runs in a narrow trench with no pipe welds along the route. The connection fittings have a weld end for the tie-in inside the buildings.",
+      "facts": [
+        [
+          "Days",
+          "instead of weeks on site"
+        ],
+        [
+          "About 70%",
+          "less cost for installation and labor"
+        ],
+        [
+          "3 in and 4 in",
+          "316L stainless steel service pipe"
+        ],
+        [
+          "Up to 400 ft (122 m)",
+          "in one coil"
+        ]
+      ],
+      "note": "Installed by a local contractor, trained and certified by BRUGG Pipes.",
+      "images": [
+        [
+          "/media/refs/umaine-coil.jpg",
+          "CASAFLEX is unrolled from the coil along the trench"
+        ],
+        [
+          "/media/refs/umaine-trench.jpg",
+          "CASAFLEX in a narrow trench beside a campus building"
+        ],
+        [
+          "/media/refs/umaine-wall-entry.jpg",
+          "Sealed wall entry into the building"
+        ],
+        [
+          "/media/refs/umaine-mechanical-room.jpg",
+          "Connection in the mechanical room"
+        ]
+      ],
+      "product": "casaflex"
+    }
   }
 }

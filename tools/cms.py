@@ -67,13 +67,14 @@ REF_CSS='<style>.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))
 def ref_section(G):
     """reference projects of a product group (key "references": items with place, year, title, text, image, url)"""
     xs=[x for x in ((G.get('references') or {}).get('items') or []) if str(x.get('url') or '').startswith(('https://www.bruggpipes.com/','/'))]
-    if not xs: return ''
+    import extra; feat=extra.feature(G,'../',str(G.get('_slug') or (G.get('name') or '').lower().split()[0]))
+    if not xs and not feat: return ''
     def card(x): return (f'<article class="refc"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb"><p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
                          f'<a href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(x.get("link") or "Project report on bruggpipes.com")}: {e(x.get("title"))}">{e(x.get("link") or "Project report on bruggpipes.com")}</a></div></article>')
     first,rest=xs[:3],xs[3:]
     more=(f'<details class="refmore"><summary>Show {len(rest)} more project{"s" if len(rest)!=1 else ""}</summary><div class="refs">'+''.join(card(x) for x in rest)+'</div></details>') if rest else ''
     n=G.get('name') or ''
-    return (REF_CSS+f'<section id="references"><div class="wrap"><p class="eyebrow">Reference projects</p><h2>{e(n)} in the ground.</h2>'
+    return (feat.replace('id="us-reference"','id="references"',1)+REF_CSS+f'<section id="references-more">' if feat else REF_CSS+f'<section id="references">')+(f'<div class="wrap"><p class="eyebrow">Reference projects</p><h2>{e(n)} in the ground.</h2>'
             f'<div class="refs">'+''.join(card(x) for x in first)+'</div>'+more+'<p class="refnote">Projects in Europe, from the project reports and case studies of the BRUGG Group. Reports and case studies open in a new tab. <a href="../references/">All reference projects</a></p></div></section>')
 def apply_group(h,G,p):
     V=items(G,'videos'); D=items(G,'documents'); inst=[x for x in V if x['id']!='product']

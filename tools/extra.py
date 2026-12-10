@@ -13,6 +13,18 @@ def refcard(x,slug,name):
     return (f'<article class="refc" data-p="{slug}"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb">'
             f'<p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
             f'<p class="refp"><a href="../{slug}/">{e(name)}</a></p><a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(x.get("link") or "Project report on bruggpipes.com")}: {e(x.get("title"))}">{e(x.get("link") or "Project report on bruggpipes.com")}</a></div></article>')
+FEAT_CSS='<style>.feat{padding:44px 0 46px;background:var(--tint)}.featg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:start}.featpics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:8px}.featpics img{display:block;width:100%;height:100%;object-fit:cover;background:#E6E9F1}.featpics .big{grid-column:1;grid-row:1/4;min-height:0}.featpics .sm{grid-column:2;aspect-ratio:1/1}.feat .flag{display:inline-block;background:var(--blue);color:#fff;font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.feat h2{margin:0 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.15}.feat .ftxt{font-size:16.5px;line-height:1.55;margin:0 0 18px}.ffacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}.ffacts li{background:#fff;border-left:4px solid var(--blue);padding:11px 14px}.ffacts b{display:block;font:700 21px/1.2 var(--display);color:var(--blue)}.ffacts span{display:block;font-size:14px;color:var(--ink);margin-top:2px}.feat .fnote{font-size:15px;font-weight:600;margin:0 0 18px}.feat .cta{display:flex;flex-wrap:wrap;gap:10px}@media (max-width:900px){.featg{grid-template-columns:1fr;gap:22px}}@media (max-width:420px){.ffacts{grid-template-columns:1fr}}</style>'
+def feature(G,root,slug,home=False):
+    """featured U.S. reference of a product group (references.featured); home=True adds the link to the product page"""
+    F=(G.get('references') or {}).get('featured')
+    if not F: return ''
+    im=F.get('images') or []
+    pics=''.join(f'<img class="{"big" if i==0 else "sm"}" src="{e(u)}" alt="{e(a)}" loading="lazy" width="768" height="1024">' for i,(u,a) in enumerate(im[:4]))
+    facts=''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a,b in F.get('facts') or [])
+    btn=(f'<a class="btn solid" href="{root}{slug}/#references">See the {e(G.get("name"))} system</a>' if home else '')+f'<a class="btn" href="{root}contact/#{slug}">Find your contact</a>'
+    H='h2'
+    return (FEAT_CSS+f'<section class="feat" id="us-reference"><div class="wrap featg"><div class="featpics">{pics}</div><div><p class="flag">{e(F.get("eyebrow"))} · {e(G.get("name"))}</p><{H}>{e(F.get("title"))}</{H}>'
+            f'<p class="ftxt">{e(F.get("text"))}</p><ul class="ffacts">{facts}</ul><p class="fnote">{e(F.get("note"))}</p><div class="cta">{btn}</div></div></div></section>')
 APPS=[
  ('heating','District heating','Hot water networks for campuses, cities and utilities. Rigid steel for the mains, flexible pipe from the coil for branches and house connections.',
   [('premant','Rigid, steel','Up to 291 °F (144 °C)'),('casaflex','Flexible, stainless steel','Up to 302 °F (150 °C), also steam condensate'),('calpex','Flexible, PEX-a','176 °F (80 °C) continuous'),('armopex','Flexible, reinforced PE-Xa','185 °F (85 °C), 174 psi (12 bar)')],
@@ -36,12 +48,14 @@ def build(page):
     prods=[s for s in ORDER if any(a==s for a,_,_ in allrefs)]
     chips='<button type="button" class="chip on" data-f="all" aria-pressed="true">All ('+str(len(allrefs))+')</button>'+''.join(f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{e(G[s].get("name"))} ({sum(1 for a,_,_ in allrefs if a==s)})</button>' for s in prods)
     body=(f'<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / References</p><h1>Reference projects.</h1><p class="sub">{len(allrefs)} projects built with BRUGG pipe systems. Choose a product to narrow the list.</p></div></header>\n<main>'
-          f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n) for s,n,x in allrefs)+
+          ''.join(feature(G[x],'../',x,True) for x in ORDER if x in G)+f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n) for s,n,x in allrefs)+
           '</div><p class="refnote">Projects in Europe, from the project reports and case studies of the BRUGG Group. Reports and case studies open in a new tab.</p></div></section>'
           '<script src="../assets/extra.js" defer></script>')
     h=page('References: BRUGG Pipes North America','../',[('Projects','#projects')],body,'Reference projects from the project reports on bruggpipes.com.','Reference projects built with PREMANT, CASAFLEX, CALPEX, ARMOPEX, FLEXWELL-HL and INDUCON.')
     h=h.replace('</head>','<link rel="stylesheet" href="../assets/extra.css"></head>',1)
     os.makedirs(ROOT+'/site/references',exist_ok=True); open(ROOT+'/site/references/index.html','w',encoding='utf-8').write(h)
+    hp=ROOT+'/site/index.html'; t=open(hp,encoding='utf-8').read(); fx=''.join(feature(G[x],'',x,True) for x in ORDER if x in G)
+    if fx and 'id="us-reference"' not in t: open(hp,'w',encoding='utf-8').write(t.replace('<main>','<main>\n'+fx,1))
     # ---------- applications ----------
     secs=''
     for key,title,lead,ps,btns in APPS:
