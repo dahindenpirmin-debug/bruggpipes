@@ -257,8 +257,89 @@
         "title": "Trenchless below a listed hospital",
         "text": "300 m (984 ft) of CASAFLEX DN 80 for the Veneto Institute of Oncology. The lines were laid without trenches to protect the historic foundations, with one continuous pull of 190 m (623 ft) inside a jacket pipe.",
         "image": "/media/refs/casaflex-padua.jpg",
-        "url": "/casaflex/docs/refs/Case_Study_CASAFLEX_Padua_2015.pdf",
-        "link": "Case study (PDF)"
+        "id": "padua-oncology-institute",
+        "name": "Veneto Institute of Oncology, Padua",
+        "application": "Heating and cooling network",
+        "facts": [
+          [
+            "300 m (984 ft)",
+            "of CASAFLEX DN 80"
+          ],
+          [
+            "190 m (623 ft)",
+            "continuous inside the jacket pipe"
+          ],
+          [
+            "Trenchless",
+            "below listed historic foundations"
+          ],
+          [
+            "Heating and cooling",
+            "renovated for the institute"
+          ]
+        ],
+        "sections": [
+          [
+            "Project",
+            "The district heating network of the Veneto Institute of Oncology (IOV) in the historic center of Padua was renovated. The work covered the entire heating and cooling system of the institute and the adjoining building, the former Ospedale Busonera. This part of the building was connected to the heating system in the eastern part of the hospital premises, and a new cooling system was installed there."
+          ],
+          [
+            "Challenge",
+            "The listed historic foundations and the existing infrastructure lines were not to be damaged. For this reason the pipes were laid without trenches."
+          ],
+          [
+            "Solution",
+            "300 m (984 ft) of CASAFLEX DN 80 were used. The eastern branch reaches the oncology building, where the existing heating plant on the roof was upgraded. The western branch connects to a new heating sub-system built in existing rooms."
+          ],
+          [
+            "Result",
+            "Brugg Pipe Systems Piacenza planned and coordinated the trenchless installation. The supply lines were laid underground without damage to the foundations of the listed historic walls of Padua."
+          ]
+        ],
+        "table": [
+          [
+            "Location",
+            "Padua, Veneto, Italy"
+          ],
+          [
+            "Year",
+            "2015"
+          ],
+          [
+            "Pipe system",
+            "CASAFLEX DN 80"
+          ],
+          [
+            "Length",
+            "300 m (984 ft)"
+          ],
+          [
+            "Installation",
+            "Trenchless, inside a PE-HD jacket pipe"
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/cs-padua-1.jpg",
+            "CASAFLEX between the trees of the hospital grounds"
+          ],
+          [
+            "/media/refs/cs-padua-2.jpg",
+            "The PE-HD jacket pipe, ready for trenchless laying"
+          ],
+          [
+            "/media/refs/cs-padua-3.jpg",
+            "CASAFLEX leaves the jacket pipe after a continuous 190 m (623 ft)"
+          ],
+          [
+            "/media/refs/cs-padua-4.jpg",
+            "The pipes before they are pulled into the PE-HD jacket pipe"
+          ]
+        ],
+        "source": "Source: BRUGG Pipes case study, 2015.",
+        "pdf": "/references/docs/reference-padua-oncology-institute.pdf",
+        "download": "1_CFL_Reference Padua_2026 Dec.pdf",
+        "headline": "Trenchless below a listed hospital."
       },
       {
         "place": "Garbsen-Havelse, Germany",
@@ -266,8 +347,85 @@
         "title": "Five apartment blocks on one heating plant",
         "text": "About 60 apartments changed from gas boilers in each building to central heat. 464 m (1,522 ft) of CASAFLEX UNO in three sizes, partly through the basements, installed in two weeks.",
         "image": "/media/refs/casaflex-havelse.jpg",
-        "url": "/casaflex/docs/refs/Case_Study_CASAFLEX_Garbsen-Havelse_2019_DE.pdf",
-        "link": "Case study (PDF, German)"
+        "id": "garbsen-havelse-apartment-blocks",
+        "name": "Garbsen-Havelse apartment blocks",
+        "application": "Central heat supply for apartment blocks",
+        "facts": [
+          [
+            "About 60 apartments",
+            "in five blocks on one heating plant"
+          ],
+          [
+            "464 m (1,522 ft)",
+            "of CASAFLEX UNO in three sizes"
+          ],
+          [
+            "2 weeks",
+            "from the start of laying to backfilling"
+          ],
+          [
+            "Narrow trenches",
+            "between the building fronts"
+          ]
+        ],
+        "sections": [
+          [
+            "Project",
+            "The meravis real estate group owns several apartment blocks in Garbsen-Havelse, about 30 km (19 mi) west of Hanover. As part of a modernization, meravis Bauservice GmbH decided to change five of these blocks, with about 60 apartments in total, from gas central heating in each building to a central heat supply."
+          ],
+          [
+            "Challenge",
+            "Four of the buildings stand one behind the other. One block stands to the side, separated by a garage court, and the access to the garage court had to stay open during the whole construction period. The main route runs between the building fronts and partly through the entrance areas, and the residents were to be disturbed as little as possible. meravis chose CASAFLEX: comparatively little civil work, narrow trenches between the blocks and the short laying time were decisive."
+          ],
+          [
+            "Execution",
+            "Laying started on August 6 at the heating plant with CASAFLEX 60/142 (DN 50) as the main line. It runs through the basements of the first two buildings. For each of these buildings a reduced branch was installed in front of the wall, and CASAFLEX 39/126 (DN 32) leads into the boiler room. A tee between buildings 2 and 3 connects the block at the side; the run of the tee is reduced to CASAFLEX 48/126 (DN 40). The branch to the side building is about 60 m (197 ft) of CASAFLEX 60/142, of which about 8 m (26 ft) lie in a protective pipe below a row of garages. Two weeks after the start of laying, the BRUGG part of the work was finished and backfilling could begin."
+          ]
+        ],
+        "table": [
+          [
+            "Location",
+            "Garbsen-Havelse, Germany"
+          ],
+          [
+            "Year",
+            "2019"
+          ],
+          [
+            "CASAFLEX UNO 39/126",
+            "156 m (512 ft)"
+          ],
+          [
+            "CASAFLEX UNO 48/126",
+            "30 m (98 ft)"
+          ],
+          [
+            "CASAFLEX UNO 60/142",
+            "278 m (912 ft)"
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/cs-havelse-1.jpg",
+            "CASAFLEX on the drum"
+          ],
+          [
+            "/media/refs/cs-havelse-2.jpg",
+            "The trench between the building fronts"
+          ],
+          [
+            "/media/refs/cs-havelse-3.jpg",
+            "Laying along the buildings"
+          ],
+          [
+            "/media/refs/cs-havelse-4.jpg",
+            "CASAFLEX at the wall entry of a building"
+          ]
+        ],
+        "source": "Source: BRUGG Pipes case study, 2019.",
+        "pdf": "/references/docs/reference-garbsen-havelse-apartment-blocks.pdf",
+        "download": "1_CFL_Reference Garbsen-Havelse_2026 Dec.pdf",
+        "headline": "Five apartment blocks on one heating plant."
       },
       {
         "place": "Münster, Germany",
@@ -275,8 +433,89 @@
         "title": "House connection through a forest",
         "text": "Two lines of 360 m (1,181 ft) CASAFLEX 60/142 in a narrow trench along a forest road, across two streams, without bell holes or expansion loops. Pipe laid in two days, connected on the third.",
         "image": "/media/refs/casaflex-muenster.jpg",
-        "url": "/casaflex/docs/refs/Case_Study_CASAFLEX_Muenster_2015_DE.pdf",
-        "link": "Case study (PDF, German)"
+        "id": "muenster-house-connection",
+        "name": "House connection, Münster",
+        "application": "District heating house connection",
+        "facts": [
+          [
+            "2 × 360 m (1,181 ft)",
+            "CASAFLEX 60/142, DN 50"
+          ],
+          [
+            "3 days",
+            "from delivery to the finished connections"
+          ],
+          [
+            "2 streams",
+            "crossed along the route"
+          ],
+          [
+            "Narrow trench",
+            "no joint pits, no expansion loops"
+          ]
+        ],
+        "sections": [
+          [
+            "Project",
+            "Stadtwerke Münster had the task of connecting a former farm café to the district heating supply."
+          ],
+          [
+            "Challenge",
+            "The café, which is being converted into a high-quality residence with about 1,300 m² (14,000 sq ft) of floor area, lies just outside Münster near the Loddenbachsee lake in a small wood. The house connection was longer than usual, and the route was to run as gently as possible along the edge of the Erbdrostenweg road through the wood. From the pre-insulated steel main, 360 m (1,181 ft) had to be laid along the narrow road, and two streams had to be crossed. The impact on nature was to be as small as possible, so the decision went to CASAFLEX."
+          ],
+          [
+            "Solution",
+            "A narrow trench was dug, without joint pits and without extra excavation for U or Z expansion loops. The drum with the CASAFLEX pipe was delivered on June 1, and the first length was pulled in the same day. The second length followed the next day. By June 3 the connections were fitted and the BRUGG part of the work was complete."
+          ],
+          [
+            "Result",
+            "Short installation times mean less disruption of public road traffic. The route is gentle on the environment because the trenches are narrower and no expansion compensation is needed."
+          ]
+        ],
+        "table": [
+          [
+            "Location",
+            "Münster, Germany"
+          ],
+          [
+            "Year",
+            "2015"
+          ],
+          [
+            "Client",
+            "Stadtwerke Münster"
+          ],
+          [
+            "Pipe system",
+            "CASAFLEX 60/142, DN 50"
+          ],
+          [
+            "Length",
+            "2 × 360 m (1,181 ft)"
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/cs-muenster-1.jpg",
+            "The narrow trench beside the road"
+          ],
+          [
+            "/media/refs/cs-muenster-2.jpg",
+            "CASAFLEX in the narrow trench"
+          ],
+          [
+            "/media/refs/cs-muenster-3.jpg",
+            "The route along the forest road"
+          ],
+          [
+            "/media/refs/cs-muenster-4.jpg",
+            "The drum at the start of the route"
+          ]
+        ],
+        "source": "Source: BRUGG Pipes case study, 2015.",
+        "pdf": "/references/docs/reference-muenster-house-connection.pdf",
+        "download": "1_CFL_Reference Muenster_2026 Dec.pdf",
+        "headline": "House connection through a forest."
       },
       {
         "place": "Regensberg, Switzerland",
@@ -284,8 +523,81 @@
         "title": "Up the castle hill and through the town wall",
         "text": "670 m (2,198 ft) of CASAFLEX and FLEXWELL for a wood chip heating plant. The lines climb a steep embankment and a stairway and pass through a small opening in the historic town wall.",
         "image": "/media/refs/casaflex-regensberg.jpg",
-        "url": "/casaflex/docs/refs/Case_Study_CASAFLEX_Regensberg_2011.pdf",
-        "link": "Case study (PDF)"
+        "id": "regensberg-heating-network",
+        "name": "Regensberg heating network",
+        "application": "Local heating network",
+        "facts": [
+          [
+            "670 m (2,198 ft)",
+            "of CASAFLEX and FLEXWELL"
+          ],
+          [
+            "About 90%",
+            "of the base load from local wood chips"
+          ],
+          [
+            "2 × 9,000 L (2,378 US gal)",
+            "heat storage tanks"
+          ],
+          [
+            "September 2011",
+            "planned start of operation"
+          ]
+        ],
+        "sections": [
+          [
+            "Project",
+            "Several partners in Regensberg, in the canton of Zurich, joined forces to build a new central heating plant. It runs mainly on wood chips, with a small share of oil. About 90 percent of the base load is to be covered by wood chips from the region. A modern oil boiler supplies the remaining 10 percent, for example at very low outside temperatures, and is the back-up when the wood boiler fails or is serviced. Two heat storage tanks of 9,000 L (2,378 US gal) each hold the reserve."
+          ],
+          [
+            "Challenge",
+            "The pipes run a good 50 m (164 ft) up a steep embankment and over the stairway to the castle. From the top they run down again through a small opening in the historic town wall to the connection with the heating plant."
+          ],
+          [
+            "Schedule",
+            "The system was due to start operation in September 2011, in time for the heating season."
+          ]
+        ],
+        "table": [
+          [
+            "Location",
+            "Regensberg, Switzerland"
+          ],
+          [
+            "Year",
+            "2011"
+          ],
+          [
+            "FLEXWELL DN 65",
+            "200 m (656 ft)"
+          ],
+          [
+            "CASAFLEX UNO DN 25",
+            "150 m (492 ft)"
+          ],
+          [
+            "CASAFLEX UNO DN 50",
+            "200 m (656 ft)"
+          ],
+          [
+            "CASAFLEX DUO DN 40",
+            "120 m (394 ft)"
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/cs-regensberg-1.jpg",
+            "Regensberg with the castle tower"
+          ],
+          [
+            "/media/refs/cs-regensberg-2.jpg",
+            "The trench up the embankment"
+          ]
+        ],
+        "source": "Source: BRUGG Pipes case study, 2011.",
+        "pdf": "/references/docs/reference-regensberg-heating-network.pdf",
+        "download": "1_CFL_Reference Regensberg_2026 Dec.pdf",
+        "headline": "Up the castle hill and through the town wall."
       }
     ],
     "us": [

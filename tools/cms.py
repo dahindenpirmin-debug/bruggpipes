@@ -67,12 +67,12 @@ def ref_section(G):
     """reference projects of a product group: U.S. projects first, every card from extra.refcard"""
     import extra
     slug=str(G.get('_slug') or (G.get('name') or '').lower().split()[0]); n=G.get('name') or ''
-    cards=[extra.refcard(x,slug,n,'../',True,False) for x in extra.us_items(G)]+[extra.refcard(x,slug,n,'../',False,False) for x in extra.eu_items(G)]
+    cards=[extra.refcard(x,slug,n,'../',True,False) for x in extra.us_items(G,slug)]+[extra.refcard(x,slug,n,'../',False,False) for x in extra.eu_items(G)]
     if not cards: return ''
     first,rest=cards[:3],cards[3:]
     more=(f'<details class="refmore"><summary>Show {len(rest)} more project{"s" if len(rest)!=1 else ""}</summary><div class="refs">'+''.join(rest)+'</div></details>') if rest else ''
     return (extra.REF_CSS+f'<section id="references"><div class="wrap"><p class="eyebrow">Reference projects</p><h2>{e(n)} in the ground.</h2><div class="refs">'+''.join(first)+'</div>'+more+
-            '<p class="refnote">U.S. projects are listed first. The projects in Europe are from the project reports and case studies of the BRUGG Group; they open in a new tab. <a href="../references/">All reference projects</a></p></div></section>')
+            '<p class="refnote">U.S. projects are listed first. Project reports on bruggpipes.com open in a new tab. <a href="../references/">All reference projects</a></p></div></section>')
 def apply_group(h,G,p):
     V=items(G,'videos'); D=items(G,'documents'); inst=[x for x in V if x['id']!='product']
     have={x['id'] for x in D}

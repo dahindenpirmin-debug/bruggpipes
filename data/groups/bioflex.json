@@ -104,5 +104,101 @@
     "",
     "5 bar",
     ""
-  ]
+  ],
+  "references": {
+    "us": [
+      {
+        "id": "farm-digester-kansas",
+        "name": "Farm digester, Kansas",
+        "place": "Kansas",
+        "also": [
+          "calpex"
+        ],
+        "label": "BIOFLEX and CALPEX",
+        "title": "Digester heating with BIOFLEX and CALPEX",
+        "text": "BIOFLEX heats the anaerobic digesters of a farm in Kansas, with the wall-through connection at the tank wall. CALPEX connects the digester heating to the boiler room. A project together with CWAS Renewables.",
+        "application": "Digester heating",
+        "facts": [
+          [
+            "BIOFLEX",
+            "digester heating with the wall-through connection"
+          ],
+          [
+            "CALPEX",
+            "from the digesters to the boiler room"
+          ],
+          [
+            "Kansas",
+            "anaerobic digester plant on a farm"
+          ],
+          [
+            "CWAS Renewables",
+            "project partner"
+          ]
+        ],
+        "sections": [
+          [
+            "The project",
+            "A farm in Kansas runs an anaerobic digester plant. BRUGG Pipes supplied the pipe for the digester heating together with CWAS Renewables."
+          ],
+          [
+            "The pipe systems",
+            "BIOFLEX is the heating pipe for the digesters. It passes the tank wall with the BIOFLEX wall-through connection. CALPEX connects the digester heating to the boiler room of the farm."
+          ]
+        ],
+        "table": [
+          [
+            "Location",
+            "Kansas, United States"
+          ],
+          [
+            "Application",
+            "Digester heating, anaerobic digestion on a farm"
+          ],
+          [
+            "Digester heating",
+            "BIOFLEX with wall-through connection"
+          ],
+          [
+            "Line to the boiler room",
+            "CALPEX"
+          ],
+          [
+            "Project partner",
+            "CWAS Renewables"
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/kansas-digesters.jpg",
+            "The two digesters of the farm in Kansas"
+          ],
+          [
+            "/media/refs/kansas-tank.jpg",
+            "Heating pipe on the inside wall of the digester tank"
+          ],
+          [
+            "/media/refs/kansas-wall-through.jpg",
+            "Wall-through connections"
+          ],
+          [
+            "/media/refs/kansas-boiler-room.jpg",
+            "CALPEX lines enter the boiler room"
+          ],
+          [
+            "/media/refs/kansas-dusk.jpg",
+            "Digesters and farm buildings"
+          ],
+          [
+            "/media/refs/kansas-farm.jpg",
+            "The farm with its two digester domes"
+          ]
+        ],
+        "sheet_image": "/media/refs/kansas-dusk.jpg",
+        "source": "Source: BRUGG Pipes North America.",
+        "pdf": "/references/docs/reference-farm-digester-kansas.pdf",
+        "download": "1_BFX_Reference Farm Digester Kansas_2026 Dec.pdf"
+      }
+    ]
+  }
 }

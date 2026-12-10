@@ -72,7 +72,7 @@ open(f'{SITE}/assets/site.css','w',encoding='utf-8').write(ff+css+extra)
 
 CONTACT='https://www.bruggpipes.com/us/contact/'
 def chrome_head(root,active):
-    main=[('Products',root,'products',0),('Configurator',root+'configurator/','configurator',0),('Academy',root+'academy/','academy',0),('CAD / BIM library',CAD,None,1),('Contact',root+'contact/','contact',0)]
+    main=[('Products',root,'products',0),('Configurator',root+'configurator/','configurator',0),('Academy',root+'academy/','academy',0),('References',root+'references/','references',0),('CAD / BIM library',CAD,None,1),('Contact',root+'contact/','contact',0)]
     t=''.join(f'<a href="{h}"'+(' class="ext" target="_blank" rel="noopener"' if x else (' class="on" aria-current="page"' if k==active else ''))+f'>{l}</a>' for l,h,k,x in main)
     return f'<button type="button" class="mbtn" aria-expanded="false" aria-controls="mainnav"><span class="mbars" aria-hidden="true"></span><span class="mtxt">Menu</span></button><div class="hnav"><nav class="util" aria-label="Contact"><a href="tel:+18159277355">+1 815 927 7355</a><a href="mailto:sales.bpna@brugg.com">sales.bpna@brugg.com</a><a href="https://www.bruggpipes.com/us/" target="_blank" rel="noopener">bruggpipes.com</a></nav><nav class="tabs3" id="mainnav" aria-label="Main">{t}</nav></div></div></div>'
 def subnav(tabs):
@@ -137,7 +137,7 @@ def restyle(h,root,active,title,desc,extra_tabs=()):
     md='' if '<meta name="description"' in h else f'<meta name="description" content="{e(desc)}">'
     return h.replace('</head>',md+headtags(title,desc)+'</head>',1)
 def page(title,root,tabs,body,footline,desc):
-    active='configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else ('contact' if title.startswith('Contact') else 'products'))
+    active='references' if ('References' in title or 'reference project' in title) else 'configurator' if 'Configurator' in title else ('academy' if 'Academy' in title else ('contact' if title.startswith('Contact') else 'products'))
     body=body.replace('</header>','</header>\n'+subnav(tabs),1)
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">{CSPMETA}<meta name="viewport" content="width=device-width,initial-scale=1">
