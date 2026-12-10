@@ -288,12 +288,124 @@
         "link": "Case study (PDF)"
       }
     ],
-    "featured": [
+    "us": [
       {
-        "place": "Maine, United States",
-        "eyebrow": "U.S. reference project",
-        "title": "University of Maine: steam condensate lines replaced in days, not weeks.",
-        "text": "The university replaced its buried steam condensate lines with CASAFLEX. The pipe is direct-buried and came to site in coils, so the crew laid long runs in a narrow trench with no pipe welds along the route. The connection fittings have a weld end for the tie-in inside the buildings.",
+        "id": "cornell-university",
+        "name": "Cornell University",
+        "place": "Cornell University, Ithaca, New York",
+        "title": "From steam to hot water in under three months",
+        "text": "Four buildings changed from steam to hot water heat in the 88 days between graduation and student move-in. The CASAFLEX supply and return lines run in the route of a former steam tunnel, with no field joints.",
+        "application": "Steam to hot water conversion",
+        "facts": [
+          [
+            "88 days",
+            "between spring graduation and student move-in"
+          ],
+          [
+            "4 buildings",
+            "served by the new hot water piping"
+          ],
+          [
+            "No field joints",
+            "and no expansion compensation"
+          ],
+          [
+            "Former steam tunnel",
+            "reused as the route for the new lines"
+          ]
+        ],
+        "sections": [
+          [
+            "The task",
+            "There are just 88 days between spring graduation and student move-in at Cornell University. In this window the university set out to convert several buildings from steam to hot water heat."
+          ],
+          [
+            "The solution",
+            "A new steam to hot water energy transfer station in Baker Hall South feeds hot water distribution piping to Baker Hall South, Baker Hall North, Baker Hall Tower and Founders Hall. A structurally failing steam utility tunnel was repurposed as the pathway for the new direct-buried utilities. That limited the disruption at the surface and reduced cost. The hot water supply and return lines are CASAFLEX: prefabricated, pre-insulated, corrugated stainless steel pipe. It was a new application at Cornell."
+          ],
+          [
+            "The result",
+            "CASAFLEX eliminated field joints and expansion compensation and sped up the installation. The pipe was shipped in long lengths and moved into position by hand by teams of laborers. Hundreds of feet of new supply and return pipe were installed in a fraction of the time of conventional welded steel. The conversion was successful within the 88 days."
+          ]
+        ],
+        "table": [
+          [
+            "Owner",
+            "Cornell University"
+          ],
+          [
+            "Location",
+            "Ithaca, New York"
+          ],
+          [
+            "Application",
+            "Steam to hot water conversion; hot water supply and return"
+          ],
+          [
+            "Pipe system",
+            "CASAFLEX, pre-insulated corrugated stainless steel pipe"
+          ],
+          [
+            "Buildings",
+            "Baker Hall South, Baker Hall North, Baker Hall Tower, Founders Hall"
+          ],
+          [
+            "Installation",
+            "Direct-buried, in the route of a former steam utility tunnel"
+          ],
+          [
+            "Time window",
+            "88 days"
+          ],
+          [
+            "Engineering",
+            "RMF Engineering, Inc."
+          ]
+        ],
+        "images": [
+          [
+            "/media/refs/cornell-coil.jpg",
+            "CASAFLEX coil on the Cornell campus"
+          ],
+          [
+            "/media/refs/cornell-tunnel.jpg",
+            "CASAFLEX supply and return (black) in the route of the former steam tunnel"
+          ],
+          [
+            "/media/refs/cornell-route.jpg",
+            "The lines follow the former steam tunnel across the lawn"
+          ],
+          [
+            "/media/refs/cornell-building.jpg",
+            "CASAFLEX supply and return at a building"
+          ],
+          [
+            "/media/refs/cornell-wall-entry.jpg",
+            "Wall entry with the end fittings inside a building"
+          ],
+          [
+            "/media/refs/cornell-tunnel-end.jpg",
+            "CASAFLEX lines leaving the tunnel route"
+          ]
+        ],
+        "videos": [
+          [
+            "/media/refs/cornell-trench.mp4",
+            "/media/refs/cornell-trench-poster.jpg",
+            "CASAFLEX is pulled into the route of the former steam tunnel. Video without sound."
+          ]
+        ],
+        "source": "Source: project description by RMF Engineering, Cornell University and BRUGG Pipes.",
+        "pdf": "/references/docs/reference-cornell-university.pdf",
+        "download": "1_CFL_Reference Cornell University_2026 Dec.pdf"
+      },
+      {
+        "id": "university-of-maine",
+        "name": "University of Maine",
+        "place": "University of Maine",
+        "title": "Steam condensate lines replaced in days, not weeks",
+        "text": "Direct-buried CASAFLEX in 3 in and 4 in with a 316L stainless steel service pipe, from coils of up to 400 ft (122 m). About 70% less cost for installation and labor.",
+        "application": "Steam condensate replacement",
         "facts": [
           [
             "Days",
@@ -312,7 +424,54 @@
             "in one coil"
           ]
         ],
-        "note": "Installed by a local contractor, trained and certified by BRUGG Pipes.",
+        "sections": [
+          [
+            "The task",
+            "The University of Maine replaced its steam condensate lines."
+          ],
+          [
+            "The solution",
+            "CASAFLEX is a direct-buried pipe system. The service pipe is 316L stainless steel, here in 3 in and 4 in. The pipe came to site in coils of up to 400 ft (122 m). The fittings have a weld-on end."
+          ],
+          [
+            "The result",
+            "The work was done within days instead of weeks. The fast and easy installation saves about 70% of the installation and labor cost, with smaller trenches and no welding along the route. A local contractor, trained and certified by BRUGG Pipes, installed the pipe."
+          ]
+        ],
+        "table": [
+          [
+            "Owner",
+            "University of Maine"
+          ],
+          [
+            "Location",
+            "Maine, United States"
+          ],
+          [
+            "Application",
+            "Steam condensate replacement"
+          ],
+          [
+            "Pipe system",
+            "CASAFLEX, direct-buried"
+          ],
+          [
+            "Service pipe",
+            "316L stainless steel, 3 in and 4 in"
+          ],
+          [
+            "Delivery",
+            "Coils of up to 400 ft (122 m)"
+          ],
+          [
+            "Fittings",
+            "With weld-on end"
+          ],
+          [
+            "Installer",
+            "Local contractor, trained and certified by BRUGG Pipes"
+          ]
+        ],
         "images": [
           [
             "/media/refs/umaine-coil.jpg",
@@ -331,55 +490,9 @@
             "Connection in the mechanical room"
           ]
         ],
-        "product": "casaflex",
-        "short": "Steam condensate lines replaced in days, not weeks.",
-        "name": "University of Maine"
-      },
-      {
-        "name": "Cornell University",
-        "short": "Four buildings converted from steam to hot water in under three months.",
-        "place": "New York, United States",
-        "eyebrow": "U.S. reference project",
-        "title": "Cornell University: from steam to hot water in under three months.",
-        "text": "In the 88 days between graduation and student move-in, Cornell converted four buildings from steam to hot water heat. A new energy transfer station in Baker Hall South feeds Baker Hall South, Baker Hall North, Baker Hall Tower and Founders Hall. A structurally failing steam tunnel became the route for the new direct-buried lines. CASAFLEX for hot water supply and return arrived in long coils that crews moved into place by hand.",
-        "facts": [
-          [
-            "88 days",
-            "between graduation and move-in"
-          ],
-          [
-            "4 buildings",
-            "on one new hot water system"
-          ],
-          [
-            "No field joints",
-            "and no expansion compensation along the route"
-          ],
-          [
-            "Old steam tunnel",
-            "reused as the route for the new lines"
-          ]
-        ],
-        "note": "Hundreds of feet of supply and return pipe installed in a fraction of the time of welded steel. Engineering: RMF Engineering, Inc.",
-        "images": [
-          [
-            "/media/refs/cornell-coil.jpg",
-            "CASAFLEX coil on the Cornell campus"
-          ],
-          [
-            "/media/refs/cornell-tunnel-route.jpg",
-            "CASAFLEX supply and return in the route of the former steam tunnel"
-          ],
-          [
-            "/media/refs/cornell-wall-entry.jpg",
-            "CASAFLEX lines at the building entry of Baker Hall South"
-          ],
-          [
-            "/media/refs/cornell-mechanical-room.jpg",
-            "Hot water supply and return connected inside the building"
-          ]
-        ],
-        "product": "casaflex"
+        "source": "Source: BRUGG Pipes North America.",
+        "pdf": "/references/docs/reference-university-of-maine.pdf",
+        "download": "1_CFL_Reference University of Maine_2026 Dec.pdf"
       }
     ]
   }

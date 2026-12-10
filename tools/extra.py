@@ -9,28 +9,59 @@ def groups():
         p=f'{ROOT}/data/groups/{s}.json'
         if os.path.isfile(p): G[s]=json.load(open(p,encoding='utf-8'))
     return G
-def refcard(x,slug,name):
-    return (f'<article class="refc" data-p="{slug}"><img src="{e(x["image"])}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy"><div class="refb">'
-            f'<p class="refm">{e(x.get("place"))} · {e(x.get("year"))}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>'
-            f'<p class="refp"><a href="../{slug}/">{e(name)}</a></p><a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(x.get("link") or "Project report on bruggpipes.com")}: {e(x.get("title"))}">{e(x.get("link") or "Project report on bruggpipes.com")}</a></div></article>')
-FEAT_CSS='<style>.feat{padding:44px 0 46px;background:var(--tint)}.featg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:34px;align-items:start}.featpics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);gap:8px}.featpics img{display:block;width:100%;height:100%;object-fit:cover;background:#E6E9F1}.featpics .big{grid-column:1;grid-row:1/4;min-height:0}.featpics .sm{grid-column:2;aspect-ratio:1/1}.feat .flag{display:inline-block;background:var(--blue);color:#fff;font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;margin:0 0 12px}.feat h2{margin:0 0 12px;font-size:clamp(26px,2.6vw,36px);line-height:1.15}.feat .ftxt{font-size:16.5px;line-height:1.55;margin:0 0 18px}.ffacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px;padding:0;list-style:none}.ffacts li{background:#fff;border-left:4px solid var(--blue);padding:11px 14px}.ffacts b{display:block;font:700 21px/1.2 var(--display);color:var(--blue)}.ffacts span{display:block;font-size:14px;color:var(--ink);margin-top:2px}.feat .fnote{font-size:15px;font-weight:600;margin:0 0 18px}.feat .cta{display:flex;flex-wrap:wrap;gap:10px}.feat.alt{background:#fff}.feat.alt .featg>.featpics{order:2}.feat.alt .ffacts li{background:var(--tint)}.featmore{background:var(--tint);padding:0 0 34px}.fmrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:10px}.fmc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1.5px solid var(--line);padding:10px;text-decoration:none;color:var(--ink)}.fmc:hover{border-color:var(--blue)}.fmc img{width:96px;height:96px;object-fit:cover;display:block}.fmc b{display:block;font:700 18px var(--display);color:var(--blue);margin-bottom:3px}.fmc span{font-size:15px;line-height:1.4}@media (max-width:900px){.featg{grid-template-columns:1fr;gap:22px}.feat.alt .featg>.featpics{order:0}.fmrow{grid-template-columns:1fr}}@media (max-width:420px){.ffacts{grid-template-columns:1fr}}</style>'
-def _feat(F,G,root,slug,home,n):
-    im=F.get('images') or []
-    pics=''.join(f'<img class="{"big" if i==0 else "sm"}" src="{e(u)}" alt="{e(a)}" loading="lazy" width="768" height="1024">' for i,(u,a) in enumerate(im[:4]))
-    facts=''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a,b in F.get('facts') or [])
-    btn=(f'<a class="btn solid" href="{root}{slug}/#references">See the {e(G.get("name"))} system</a>' if home else '')+f'<a class="btn" href="{root}contact/#{slug}">Find your contact</a>'
-    return (f'<section class="feat{" alt" if n%2 else ""}" id="us-reference{"" if n==0 else "-"+str(n+1)}"><div class="wrap featg"><div class="featpics">{pics}</div><div><p class="flag">{e(F.get("eyebrow"))} · {e(G.get("name"))}</p><h2>{e(F.get("title"))}</h2>'
-            f'<p class="ftxt">{e(F.get("text"))}</p><ul class="ffacts">{facts}</ul><p class="fnote">{e(F.get("note"))}</p><div class="cta">{btn}</div></div></div></section>')
-def feature(G,root,slug,home=False):
-    """featured U.S. references of a product group (references.featured, one or a list). home=True: the first one in full, the others as a short row."""
-    F=(G.get('references') or {}).get('featured')
-    if not F: return ''
-    F=F if isinstance(F,list) else [F]
-    if not home: return FEAT_CSS+''.join(_feat(x,G,root,slug,False,n) for n,x in enumerate(F))
-    out=FEAT_CSS+_feat(F[0],G,root,slug,True,0)
-    if len(F)>1:
-        out+='<section class="featmore"><div class="wrap"><p class="eyebrow">More U.S. projects</p><div class="fmrow">'+''.join(f'<a class="fmc" href="{root}{slug}/#us-reference-{n+2}"><img src="{e(x["images"][0][0])}" alt="" loading="lazy" width="120" height="120"><span><b>{e(x.get("name"))}</b>{e(x.get("short"))}</span></a>' for n,x in enumerate(F[1:]))+'</div></div></section>'
-    return out
+REF_CSS='<style>.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}.refc{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line)}.refc[hidden]{display:none}.refi{position:relative}.refi img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#E6E9F1}.refus{position:absolute;left:0;top:14px;background:var(--blue);color:#fff;font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 11px}.refb{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}.refp{margin:0 0 10px;font-size:13.5px}.refp a,.refp span{display:inline-block;background:var(--tint);color:var(--blue);font-weight:700;padding:4px 9px;text-decoration:none}.refm{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}.refc h3{font:700 19px/1.25 var(--display);margin:0 0 8px}.reft{font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 12px}.refl{margin-top:auto;font:600 14.5px var(--body);color:var(--blue);min-height:44px;display:inline-flex;align-items:center}.refmore{margin-top:22px}.refmore>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid var(--blue);color:var(--blue);font:600 15px var(--body)}.refmore>summary::-webkit-details-marker{display:none}.refmore[open]>summary{display:none}.refmore .refs{margin-top:0}.refnote{margin:18px 0 0;font-size:14px;color:var(--grey)}.reflines{margin:30px 0 0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}.reflines a{display:grid;grid-template-columns:170px 110px minmax(0,1fr);gap:14px;align-items:baseline;padding:11px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}.reflines a:hover{background:var(--tint)}.reflines b{color:var(--blue);font:700 16px var(--body)}.reflines em{font-style:normal;font-size:14px;color:var(--grey)}.reflines span{font-size:15px;line-height:1.4}.refall{margin-top:22px}@media (max-width:1000px){.refs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:620px){.refs{grid-template-columns:1fr}.reflines a{grid-template-columns:1fr;gap:2px}}</style>'
+def us_items(G): return list((G.get('references') or {}).get('us') or [])
+def eu_items(G): return [x for x in ((G.get('references') or {}).get('items') or []) if str(x.get('url') or '').startswith(('https://www.bruggpipes.com/','/'))]
+def all_refs(G):
+    """every reference as (slug, product name, item, is_us): U.S. projects first, then newest first"""
+    out=[(s,G[s].get('name') or s.upper(),x,True) for s in ORDER if s in G for x in us_items(G[s])]
+    eu=[(s,G[s].get('name') or s.upper(),x,False) for s in ORDER if s in G for x in eu_items(G[s])]
+    eu.sort(key=lambda t:-int(t[2].get('year') or 0))
+    return out+eu
+def refcard(x,slug,name,root,us=False,plink=True):
+    """one card for every reference, on every page"""
+    img=x['images'][0][0] if us else x['image']
+    meta=e(x.get('place'))+(' · '+e(x.get('year')) if x.get('year') else '')
+    prod=f'<a href="{root}{slug}/">{e(name)}</a>' if plink else f'<span>{e(name)}</span>'
+    if us: link=f'<a class="refl" href="{root}references/{e(x["id"])}/" aria-label="Read the reference: {e(x.get("name"))}">Read the reference</a>'
+    else:
+        lab=x.get('link') or 'Project report on bruggpipes.com'
+        link=f'<a class="refl" href="{e(x["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{e(lab)}: {e(x.get("title"))}">{e(lab)}</a>'
+    return (f'<article class="refc" data-p="{slug}"><div class="refi"><img src="{e(img)}" alt="{e(x.get("title"))}, {e(x.get("place"))}" width="396" height="264" loading="lazy">{"<span class=refus>U.S. project</span>" if us else ""}</div><div class="refb">'
+            f'<p class="refp">{prod}</p><p class="refm">{meta}</p><h3>{e(x.get("title"))}</h3><p class="reft">{e(x.get("text"))}</p>{link}</div></article>')
+def home_section(G):
+    """reference section of the home page: U.S. projects first, then the newest project, then one line per product line"""
+    A=all_refs(G)
+    if not A: return ''
+    top=[t for t in A if t[3]]; seen={t[0] for t in top}
+    for t in A:
+        if len(top)>=3: break
+        if not t[3] and t[0] not in seen: top.append(t); seen.add(t[0])
+    prods=[s for s in ORDER if any(a==s for a,_,_,_ in A)]
+    lines=''
+    for s in prods:
+        xs=[t for t in A if t[0]==s]
+        lines+=f'<li><a href="references/#{s}"><b>{e(xs[0][1])}</b><em>{len(xs)} project{"s" if len(xs)!=1 else ""}</em><span>{" · ".join(e(t[2].get("title")) for t in xs[:2])}</span></a></li>'
+    return (REF_CSS+f'<section id="references"><div class="wrap"><p class="eyebrow">Reference projects</p><h2>{len(A)} projects built with BRUGG pipe systems.</h2><div class="refs">'+''.join(refcard(x,s,n,'',u) for s,n,x,u in top)+
+            f'</div><ul class="reflines" aria-label="Reference projects by product line">{lines}</ul><div class="cta refall"><a class="btn solid" href="references/">All {len(A)} reference projects</a></div></div></section>')
+def detail(page,G,slug,x):
+    """own page of a U.S. reference"""
+    name=G.get('name') or slug.upper(); im=x.get('images') or []
+    facts=''.join(f'<li><b>{e(a)}</b><span>{e(b)}</span></li>' for a,b in x.get('facts') or [])
+    secs=''.join(f'<h2>{e(h)}</h2><p>{e(t)}</p>' for h,t in x.get('sections') or [])
+    rows=''.join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a,b in x.get('table') or [])
+    pics=''.join(f'<figure><img src="{e(u)}" alt="{e(a)}" loading="lazy" width="900" height="1200"><figcaption>{e(a)}</figcaption></figure>' for u,a in im[1:])
+    vids=''.join(f'<figure class="rdvid"><video controls muted playsinline preload="none" poster="{e(po)}" src="{e(f)}"></video><figcaption>{e(c)}</figcaption></figure>' for f,po,c in x.get('videos') or [])
+    pdf=f'<a class="btn solid" href="{e(x["pdf"])}" download="{e(x.get("download"))}">Download the reference sheet (PDF)</a>' if x.get('pdf') and os.path.isfile(ROOT+'/site'+x['pdf']) else ''
+    t=x.get('title') or ''
+    body=(f'<div class="wrap intro"><p class="crumb"><a href="../../">Products</a> / <a href="../">References</a> / {e(x.get("name"))}</p><p class="rdflag">U.S. reference project · {e(name)}</p><h1>{e(x.get("name"))}: {e(t[0].lower()+t[1:])}.</h1><p class="sub">{e(x.get("text"))}</p></div></header>\n<main>'
+          f'<section id="project" class="xsec"><div class="wrap rdg"><div class="rdhero"><img src="{e(im[0][0])}" alt="{e(im[0][1])}" width="900" height="1200"></div><div><ul class="rdfacts">{facts}</ul><div class="rdtxt">{secs}</div><div class="cta">{pdf}<a class="btn" href="../../contact/#{slug}">Find your contact</a></div></div></div></section>'
+          f'<section id="data" class="xsec rdalt"><div class="wrap"><p class="eyebrow">Project data</p><table class="rdtab"><tbody>{rows}</tbody></table><p class="refnote">{e(x.get("source"))}</p></div></section>'
+          f'<section id="photos" class="xsec"><div class="wrap"><p class="eyebrow">On site</p><div class="rdpics">{pics}{vids}</div><div class="cta" style="margin-top:26px"><a class="btn" href="../../{slug}/">The {e(name)} system</a><a class="btn" href="../">All reference projects</a></div></div></section>')
+    desc=f'{x.get("name")}: {t}. Reference project with {name}.'
+    h=page(f'{x.get("name")}: {name} reference project','../../',[('Project','#project'),('Project data','#data'),('On site','#photos')],body,'',desc)
+    h=h.replace('</head>','<link rel="stylesheet" href="../../assets/extra.css"></head>',1)
+    os.makedirs(f'{ROOT}/site/references/{x["id"]}',exist_ok=True); open(f'{ROOT}/site/references/{x["id"]}/index.html','w',encoding='utf-8').write(h)
 APPS=[
  ('heating','District heating','Hot water networks for campuses, cities and utilities. Rigid steel for the mains, flexible pipe from the coil for branches and house connections.',
   [('premant','Rigid, steel','Up to 291 °F (144 °C)'),('casaflex','Flexible, stainless steel','Up to 302 °F (150 °C), also steam condensate'),('calpex','Flexible, PEX-a','176 °F (80 °C) continuous'),('armopex','Flexible, reinforced PE-Xa','185 °F (85 °C), 174 psi (12 bar)')],
@@ -48,20 +79,20 @@ APPS=[
 APPREF={'heating':['premant','casaflex','calpex','armopex','inducon'],'cooling':[],'biogas':[],'fuel':['flexwell-hl']}
 def build(page):
     G=groups()
-    allrefs=[(s,G[s].get('name') or s.upper(),x) for s in ORDER if s in G for x in ((G[s].get('references') or {}).get('items') or [])]
-    allrefs.sort(key=lambda t:-int(t[2].get('year') or 0))
-    # ---------- references ----------
+    A=all_refs(G); allrefs=[(a,b,c) for a,b,c,_ in A]
+    for s_,n_,x_,u_ in A:
+        if u_: detail(page,G[s_],s_,x_)
     prods=[s for s in ORDER if any(a==s for a,_,_ in allrefs)]
-    chips='<button type="button" class="chip on" data-f="all" aria-pressed="true">All ('+str(len(allrefs))+')</button>'+''.join(f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{e(G[s].get("name"))} ({sum(1 for a,_,_ in allrefs if a==s)})</button>' for s in prods)
-    body=(f'<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / References</p><h1>Reference projects.</h1><p class="sub">{len(allrefs)} projects built with BRUGG pipe systems. Choose a product to narrow the list.</p></div></header>\n<main>'
-          ''.join(feature(G[x],'../',x,False) for x in ORDER if x in G)+f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n) for s,n,x in allrefs)+
-          '</div><p class="refnote">Projects in Europe, from the project reports and case studies of the BRUGG Group. Reports and case studies open in a new tab.</p></div></section>'
+    chips='<button type="button" class="chip on" data-f="all" aria-pressed="true">All ('+str(len(A))+')</button>'+''.join(f'<button type="button" class="chip" data-f="{s}" aria-pressed="false">{e(G[s].get("name"))} ({sum(1 for a,_,_ in allrefs if a==s)})</button>' for s in prods)
+    body=(f'<div class="wrap intro"><p class="crumb"><a href="../">Products</a> / References</p><h1>Reference projects.</h1><p class="sub">{len(A)} projects built with BRUGG pipe systems. U.S. projects come first. Choose a product to narrow the list.</p></div></header>\n<main>'
+          +REF_CSS+f'<section id="projects" class="xsec"><div class="wrap"><div class="chips" role="group" aria-label="Filter by product">{chips}</div><div class="refs" id="reflist">'+''.join(refcard(x,s,n,'../',u) for s,n,x,u in A)+
+          '</div><p class="refnote">U.S. projects are listed first. The projects in Europe are from the project reports and case studies of the BRUGG Group; they open in a new tab.</p></div></section>'
           '<script src="../assets/extra.js" defer></script>')
-    h=page('References: BRUGG Pipes North America','../',[('Projects','#projects')],body,'Reference projects from the project reports on bruggpipes.com.','Reference projects built with PREMANT, CASAFLEX, CALPEX, ARMOPEX, FLEXWELL-HL and INDUCON.')
+    h=page('References: BRUGG Pipes North America','../',[('Projects','#projects')],body,'','Reference projects built with PREMANT, CASAFLEX, CALPEX, ARMOPEX, FLEXWELL-HL and INDUCON.')
     h=h.replace('</head>','<link rel="stylesheet" href="../assets/extra.css"></head>',1)
     os.makedirs(ROOT+'/site/references',exist_ok=True); open(ROOT+'/site/references/index.html','w',encoding='utf-8').write(h)
-    hp=ROOT+'/site/index.html'; t=open(hp,encoding='utf-8').read(); fx=''.join(feature(G[x],'',x,True) for x in ORDER if x in G)
-    if fx and 'id="us-reference"' not in t: open(hp,'w',encoding='utf-8').write(t.replace('<main>','<main>\n'+fx,1))
+    hp=ROOT+'/site/index.html'; t=open(hp,encoding='utf-8').read(); fx=home_section(G)
+    if fx and 'id="references"' not in t: open(hp,'w',encoding='utf-8').write(t.replace('<main>','<main>\n'+fx,1))
     # ---------- applications ----------
     secs=''
     for key,title,lead,ps,btns in APPS:
